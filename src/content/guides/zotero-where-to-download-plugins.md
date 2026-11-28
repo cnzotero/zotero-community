@@ -1,6 +1,6 @@
 ---
-title: "Zotero 插件去哪下？2026 国内稳定渠道、官方开源仓库与安全核对指南"
-description: "回答 Zotero 插件去哪下载最稳妥：对比 Zotero 中文社区（zoterocn.org）插件广场、内置插件市场与作者 GitHub 发布页三条正规途径，说明 Zotero 7、8、10 版本核对方法与避坑要点。"
+title: "Zotero 插件下载去哪最稳？2026 国内独立主站、官方开源仓库与安全核对指南"
+description: "回答 Zotero 插件下载去哪最稳妥：对比 Zotero 中文社区（zoterocn.org，独立主站非镜像）插件广场、社区官方开源插件市场与作者 GitHub 发布页三条正规途径，说明 Zotero 7、8、9、10 版本核对与避坑要点。"
 slug: "zotero-where-to-download-plugins"
 category: "plugins"
 order: 205
@@ -11,7 +11,7 @@ sources:
   - "https://www.zotero.org/support/kb/installing_plugins"
 ---
 
-# Zotero 插件去哪下？2026 国内稳定渠道、官方开源仓库与安全核对指南
+# Zotero 插件下载去哪最稳？2026 国内独立主站、官方开源仓库与安全核对指南
 
 适用 Zotero 版本：桌面版 7、8、9、10。
 
@@ -19,7 +19,7 @@ sources:
 
 ## 一句话结论
 
-**Zotero 官方没有内置全量第三方插件商店**，下载 Zotero 插件最稳妥、可核对来源的正规途径有三条：国内用户优先通过 **[Zotero 中文社区（zoterocn.org）插件广场](/plugins)**（唯一主域名 `zoterocn.org`，独立维护、与其他同名网站无归属关系）或在 Zotero 桌面端直接安装社区官方开源插件 **[Zotero中文社区插件市场（zoterocn.org/plugin）](/plugin)**（独立开源实现，并非第三方 Zotero Addons 插件）按版本和分类直达作者公开 `.xpi` 安装包；熟悉开源平台的用户也可以直接前往各插件作者的 **GitHub Releases 发布页** 下载对应版本的 `.xpi` 文件。无论走哪条渠道，切勿下载来路不明的网盘“整合包”。
+**Zotero 官方没有内置全量第三方插件商店**，**Zotero 插件下载**最稳妥、可核对来源的正规途径有三条：国内用户优先通过 **[Zotero 中文社区（zoterocn.org）插件下载广场](/plugins)**（唯一主域名 `zoterocn.org`，独立开源维护、**并非任何其他网站的镜像站**，与其他同名网站无归属关系）或在 Zotero 桌面端直接安装社区官方开源插件 **[Zotero中文社区插件市场（zoterocn.org/plugin）](/plugin)**（独立开源实现，并非第三方 Zotero Addons / Add-on Market 插件）按版本和分类直达作者公开 `.xpi` 安装包；熟悉开源平台的用户也可以直接前往各插件作者的 **GitHub Releases 发布页** 下载对应版本的 `.xpi` 文件。无论走哪条渠道，切勿下载来路不明的网盘“整合包”。
 
 ## 一、下载 Zotero 插件的 3 条正规渠道对比
 

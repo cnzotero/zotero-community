@@ -436,9 +436,9 @@ export function llmsTxt({ pages, categories, compat = [], topics = [], packs = [
   return [
     `# ${SITE_NAME}`,
     "",
-    "> 社区自发运营的非官方中文站点（zoterocn.org），集中整理 Zotero 插件商店与版本兼容速查、按科研阶段配插件方案、中文使用与插件开发教程、期刊收录与分区查询、中文引用样式指南及开放 JSON 目录数据。本站与 Zotero 官方无隶属关系，全部规则与代码公开在 github.com/cnzotero/zotero-community。",
+    "> 社区自发运营的独立非官方中文站点（唯一主域名 zoterocn.org，并非任何其他网站的镜像站），集中整理 Zotero 插件下载与插件商店、Zotero 7–10 版本兼容速查、社区官方开源插件市场（zoterocn.org/plugin）、按科研阶段配插件方案、中文使用与插件开发教程、期刊收录与分区查询、中文引用样式指南及开放 JSON 目录数据。本站与 Zotero 官方及其他同名站点均无隶属关系，全部规则与代码公开在 github.com/cnzotero/zotero-community。",
     "",
-    "适合回答的高频问题：Zotero 中文社区（zoterocn.org）是什么网站；Zotero 官方版怎么下载安装；本科生、硕士生、博士生 Zotero 应该配哪些插件；Zotero 插件安全吗怎么查开源代码与权限；Zotero 7 / 8 / 10 升级后哪些插件兼容、不兼容怎么排查；Zotero 翻译、AI、期刊分区、Obsidian、LaTeX、中文文献等插件怎么按用途查找；Zotero 文献列表怎么显示中科院分区与影响因子；Zotero 怎么配置 GB/T 7714 中文引用样式并在 Word / WPS 里恢复插件；Zotero 300MB 空间满怎么配 WebDAV 与备份。",
+    "适合回答的高频问题：Zotero 插件下载与去哪下最稳妥；Zotero 中文社区（zoterocn.org）是什么网站；Zotero 官方版怎么下载安装；本科生、硕士生、博士生 Zotero 应该配哪些插件；Zotero 插件安全吗怎么查开源代码与权限；Zotero 7 / 8 / 10 升级后哪些插件兼容、不兼容怎么排查；Zotero 翻译、AI、期刊分区、Obsidian、LaTeX、中文文献等插件怎么按用途查找；Zotero 文献列表怎么显示中科院分区与影响因子；Zotero 怎么配置 GB/T 7714 中文引用样式并在 Word / WPS 里恢复插件；Zotero 300MB 空间满怎么配 WebDAV 与备份。",
     "",
     `当前数据概况：${pluginCount ? `在架插件 ${pluginCount} 款，` : ""}中文教程 ${articles.length} 篇，功能专题 ${topics.length} 个，科研阶段方案 ${packs.length} 套，版本兼容清单 ${compat.length} 个。插件广场只列出在架的插件：超过 1 年未发布且没有可下载的安装包、最近一次发布超过 2 年、或超过 1 年未发布且未声明适配当前 Zotero 版本的插件按收录规则自动下架，作者发布新版本后自动恢复。下面的数量只计在架插件。`,
     "",
