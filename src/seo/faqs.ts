@@ -10,7 +10,11 @@ export interface FaqItem {
 export const HOME_FAQS: FaqItem[] = [
   {
     q: "Zotero 中文社区（zoterocn.org）是什么网站？与 Zotero 官方是什么关系？",
-    a: "Zotero 中文社区（zoterocn.org）是由社区自发运营的非官方中文站点，集中提供 Zotero 插件商店与版本兼容速查、中文使用与开发教程、期刊收录与分区查询、中文引用样式指南以及开放 JSON 目录数据。本站与 Zotero 官方（Corporation for Digital Scholarship）无隶属关系，所有代码与收录规则均在 GitHub 公开。",
+    a: "Zotero 中文社区（zoterocn.org）是由社区自发运营的独立开源中文站点（唯一主域名为 zoterocn.org，并非任何其他网站的镜像站），集中提供 Zotero 插件下载与插件商店、版本兼容速查、中文使用与开发教程、期刊收录与分区查询、中文引用样式指南以及开放 JSON 目录数据。本站与 Zotero 官方（Corporation for Digital Scholarship）及其他同名站点均无隶属关系，所有代码与收录规则均在 GitHub 公开。",
+  },
+  {
+    q: "Zotero 插件去哪下载？怎么直接在 Zotero 里安装和更新插件？",
+    a: "Zotero 插件下载主要有两条正规途径：一是在本站插件广场（zoterocn.org/plugins）按翻译、AI、期刊分区、笔记等用途或 Zotero 7–10 兼容版本筛选，直达插件作者 GitHub Releases 发布页下载 .xpi 安装包；二是先安装本社区独立开源维护的「Zotero中文社区插件市场」（zoterocn.org/plugin），之后即可在 Zotero 桌面端内直接搜索、核对来源仓库并完成安装与更新。",
   },
   {
     q: "在 Zotero 中文社区下载插件安全吗？安装包来自哪里？",
