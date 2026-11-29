@@ -174,7 +174,7 @@ export function PluginCard({ p, now, zv, onAuthor, compact = false, siteFirst = 
       </Link>
       <div className="card-actions">
         {dl ? (
-          <a className="btn btn-sm" href={dl.u} target="_blank" rel="noopener noreferrer" title={`下载 v${dl.v}`} {...downloadLinkHandlers(p.id, dl.v)}>
+          <a className="btn btn-sm" href={dl.u} target="_blank" rel="noopener noreferrer nofollow ugc" title={`下载 v${dl.v}`} {...downloadLinkHandlers(p.id, dl.v)}>
             <DownloadIcon size={14} /> 下载
           </a>
         ) : (
@@ -187,7 +187,7 @@ export function PluginCard({ p, now, zv, onAuthor, compact = false, siteFirst = 
             <span className="icon-text">作者</span>
           </button>
         )}
-        <a className="icon-btn" href={p.homepage} target="_blank" rel="noopener noreferrer" title="GitHub 仓库" aria-label={`${p.name} 的 GitHub 仓库`}>
+        <a className="icon-btn" href={p.homepage} target="_blank" rel="noopener noreferrer nofollow ugc" title="GitHub 仓库" aria-label={`${p.name} 的 GitHub 仓库`}>
           <GithubIcon size={16} />
         </a>
         <ShareButton p={p} />
@@ -258,7 +258,7 @@ function AuthorStrip({ author, all, onClear }: { author: string; all: Plugin[]; 
       </span>
       <div className="author-name">
         <b>{author}</b>
-        <a href={`https://github.com/${encodeURIComponent(author)}`} target="_blank" rel="noopener noreferrer" className="inline-link"><GithubIcon size={13} /> 作者主页</a>
+        <a href={`https://github.com/${encodeURIComponent(author)}`} target="_blank" rel="noopener noreferrer nofollow ugc" className="inline-link"><GithubIcon size={13} /> 作者主页</a>
       </div>
       <dl className="author-nums">
         <div><dt>已收录插件</dt><dd>{st.count}</dd></div>
@@ -441,7 +441,7 @@ function DownloadBox({ p }: { p: Plugin }) {
     return (
       <section className="download" aria-labelledby="dl-title">
         <h2 id="dl-title">下载安装包</h2>
-        <p className="empty">本站暂未收录这个插件的安装包,请到 <a href={p.homepage} target="_blank" rel="noopener noreferrer" className="inline-link">项目主页</a> 查看发布与安装方法。</p>
+        <p className="empty">本站暂未收录这个插件的安装包,请到 <a href={p.homepage} target="_blank" rel="noopener noreferrer nofollow ugc" className="inline-link">项目主页</a> 查看发布与安装方法。</p>
       </section>
     );
   }
@@ -465,7 +465,7 @@ function DownloadBox({ p }: { p: Plugin }) {
       </div>
       {d ? (
         <p className="dl-main">
-          <a className="btn" href={d.u} target="_blank" rel="noopener noreferrer" {...downloadLinkHandlers(p.id, d.v)}><DownloadIcon size={15} /> 下载 v{d.v}(.xpi)</a>
+          <a className="btn" href={d.u} target="_blank" rel="noopener noreferrer nofollow ugc" {...downloadLinkHandlers(p.id, d.v)}><DownloadIcon size={15} /> 下载 v{d.v}(.xpi)</a>
           <span className="meta">{downloadFilename(d.u)} · 来自 {downloadHost(d.u)}</span>
         </p>
       ) : (
@@ -473,6 +473,9 @@ function DownloadBox({ p }: { p: Plugin }) {
           {`没有找到明确适配 Zotero ${major} 的安装包,请换一个版本,或到项目主页确认。`}
         </p>
       )}
+      <p className="data-note">
+        不想手动下载 <code>.xpi</code>？安装开源的 <Link to="/plugin" className="inline-link">Zotero中文社区插件市场</Link>，直接在 Zotero 内核对来源并一键安装与更新。
+      </p>
       <details className="how">
         <summary>怎么安装?</summary>
         <ol>
@@ -537,11 +540,11 @@ export function PluginDetail() {
               <p className="meta">作者 {authorOf(p.id)} · <Link to={categoryPath(p.category)} className="inline-link">{CATEGORY_LABEL[p.category]}类插件</Link></p>
               <div className="detail-actions">
                 {headerDl ? (
-                  <a className="btn" href={headerDl.u} target="_blank" rel="noopener noreferrer" {...downloadLinkHandlers(p.id, headerDl.v)}><DownloadIcon size={15} /> 下载 v{headerDl.v}</a>
+                  <a className="btn" href={headerDl.u} target="_blank" rel="noopener noreferrer nofollow ugc" {...downloadLinkHandlers(p.id, headerDl.v)}><DownloadIcon size={15} /> 下载 v{headerDl.v}</a>
                 ) : null}
-                <a className={headerDl ? "btn btn-ghost" : "btn"} href={p.homepage} target="_blank" rel="noopener noreferrer"><GithubIcon size={15} /> GitHub 仓库</a>
+                <a className={headerDl ? "btn btn-ghost" : "btn"} href={p.homepage} target="_blank" rel="noopener noreferrer nofollow ugc"><GithubIcon size={15} /> GitHub 仓库</a>
                 {p.latest && (
-                  <a className="btn btn-ghost" href={p.latest.releaseUrl} target="_blank" rel="noopener noreferrer">发布页 <ExternalIcon size={13} /></a>
+                  <a className="btn btn-ghost" href={p.latest.releaseUrl} target="_blank" rel="noopener noreferrer nofollow ugc">发布页 <ExternalIcon size={13} /></a>
                 )}
                 <ShareButton p={p} label />
               </div>

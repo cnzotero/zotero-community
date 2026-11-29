@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { styleDetailPath, styleSlugFromId } from "../content/style-pages.ts";
 import { CITATION_FORMAT_LABELS, STYLE_LINKS, STYLE_SOURCES, licenseLabel, type StyleSource } from "../content/styles.ts";
 import stylesIndex from "../content/styles-index.json" with { type: "json" };
 import { Link } from "../link.tsx";
@@ -35,7 +36,15 @@ function StyleTable({ rows, caption }: { rows: StyleRow[]; caption: string }) {
         <tbody>
           {rows.map((s) => (
             <tr key={s.id}>
-              <td>{s.title}{s.titleShort ? <>(简称 {s.titleShort})</> : null}</td>
+              <td>
+                {s.source === "csl" ? (
+                  <Link to={styleDetailPath(styleSlugFromId(s.id))} className="inline-link">
+                    {s.title}{s.titleShort ? <>(简称 {s.titleShort})</> : null}
+                  </Link>
+                ) : (
+                  <>{s.title}{s.titleShort ? <>(简称 {s.titleShort})</> : null}</>
+                )}
+              </td>
               <td>{s.use}</td>
               <td className="nowrap">{CITATION_FORMAT_LABELS[s.citationFormat] ?? s.citationFormat}</td>
               <td><code className="style-id">{s.id}</code></td>

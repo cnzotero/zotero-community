@@ -3,6 +3,7 @@
 import manifest from "../../plugin/addon/manifest.json" with { type: "json" };
 
 const REPO = "https://github.com/cnzotero/zotero-community";
+const MARKET_REPO = "https://github.com/cnzotero/zotero-plugin-market";
 const z = manifest.applications.zotero;
 const major = (v: string): number => Number.parseInt(v, 10);
 
@@ -16,6 +17,10 @@ export interface OfficialPlugin {
   compatText: string;
   /** 该版本的 GitHub 发布页(下载安装包) */
   releaseUrl: string;
+  /** 独立插件市场 GitHub 仓库 */
+  marketRepoUrl: string;
+  /** 独立插件市场仓库最新版 .xpi 直链 */
+  marketReleaseUrl: string;
   /** 站内介绍与安装教程 */
   pagePath: string;
   /** 站内使用教程 */
@@ -32,6 +37,8 @@ export const OFFICIAL: OfficialPlugin = {
   maxMajor: major(z.strict_max_version),
   compatText: `适配 Zotero ${major(z.strict_min_version)}–${major(z.strict_max_version)}`,
   releaseUrl: `${REPO}/releases/tag/plugin-v${manifest.version}`,
+  marketRepoUrl: MARKET_REPO,
+  marketReleaseUrl: `${MARKET_REPO}/releases/latest/download/zotero-community.xpi`,
   pagePath: "/plugin",
   docUrl: "/guides/community-plugin-market",
   sourceUrl: `${REPO}/tree/main/plugin`,

@@ -202,7 +202,7 @@ test("近 1 年内有发布但数据里缺安装包的插件仍在架:详情页�
   assert.match(head, /GitHub 仓库/);
   assert.ok(!box.includes('aria-label="选择 Zotero 版本"'), "不显示版本选择");
   assert.match(main, /本站暂未收录这个插件的安装包/);
-  assert.match(main, /href="https:\/\/github\.com\/recent\/nopkg" target="_blank" rel="noopener noreferrer"/);
+  assert.match(main, /href="https:\/\/github\.com\/recent\/nopkg" target="_blank" rel="noopener noreferrer nofollow ugc"/);
   assert.match(main, /兼容范围未声明/);
   assert.ok(!readFileSync(join(dir, "delisted/index.html"), "utf8").includes("RECENT/NOPKG"));
 });

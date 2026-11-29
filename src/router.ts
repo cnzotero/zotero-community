@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
+import { OFFICIAL_STYLE_SLUGS } from "./content/style-pages.ts";
 import { PACK_KEYS } from "./plugins/packs.ts";
 import { TOPIC_KEYS } from "./plugins/topics.ts";
 import { currentPath } from "./ssr.ts";
 import { prefetch, waitUpTo } from "./prefetch.ts";
 
 const CATEGORY_SET = new Set(["ai", "reading", "metadata", "interface", "attachment", "integration", "notes", "utility", "writing", "visualization"]);
+const STYLE_SLUG_SET = new Set(OFFICIAL_STYLE_SLUGS);
 
-export type Route = "home" | "guides" | "plugins" | "plugin" | "official" | "journals" | "submission" | "styles" | "forum" | "rules" | "openData" | "about" | "charts" | "guide" | "category" | "compat" | "topic" | "packs" | "pack" | "delisted" | "notfound";
+export type Route = "home" | "guides" | "plugins" | "plugin" | "official" | "journals" | "submission" | "styles" | "styleDetail" | "forum" | "rules" | "openData" | "about" | "charts" | "guide" | "category" | "compat" | "topic" | "packs" | "pack" | "delisted" | "enHome" | "enPlugins" | "enPlugin" | "enCompat" | "notfound";
 
 export const ROUTES: { route: Route; path: string; label: string; footer?: boolean }[] = [
   { route: "home", path: "/", label: "首页" },
@@ -27,6 +29,10 @@ export const UNLISTED_ROUTES: { route: Route; path: string }[] = [
   { route: "delisted", path: "/delisted" },
   { route: "official", path: "/plugin" },
   { route: "packs", path: "/packs" },
+  { route: "enHome", path: "/en" },
+  { route: "enPlugins", path: "/en/plugins" },
+  { route: "enPlugin", path: "/en/plugin" },
+  { route: "enCompat", path: "/en/compat/zotero-10" },
 ];
 
 /** 栏目页的路径(用来取页面标题等元信息);详情类页面返回 null。 */
@@ -36,6 +42,8 @@ export function routeFromPath(pathname: string): Route {
   const clean = pathname.replace(/\/+$/, "") || "/";
   if (/^\/plugins\/[^/]+\/[^/]+$/.test(clean)) return "plugin";
   if (/^\/guides\/[^/]+$/.test(clean)) return "guide";
+  const sty = /^\/styles\/([a-z0-9-]+)$/.exec(clean);
+  if (sty) return STYLE_SLUG_SET.has(sty[1]) ? "styleDetail" : "notfound";
   const cat = /^\/categories\/([a-z]+)$/.exec(clean);
   if (cat) return CATEGORY_SET.has(cat[1]) ? "category" : "notfound";
   if (/^\/compat\/zotero-\d+$/.test(clean)) return "compat";

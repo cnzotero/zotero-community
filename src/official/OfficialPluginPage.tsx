@@ -1,5 +1,5 @@
 import { Link } from "../link.tsx";
-import { DownloadIcon } from "../icons.tsx";
+import { DownloadIcon, GithubIcon } from "../icons.tsx";
 import { pageMeta } from "../seo/pages.ts";
 import { OFFICIAL_PLUGIN_FAQS } from "../seo/faqs.ts";
 import { OFFICIAL } from "./official.ts";
@@ -8,7 +8,7 @@ function Ext({ href, children }: { href: string; children: React.ReactNode }) {
   return <a href={href} target="_blank" rel="noopener noreferrer" className="inline-link">{children}</a>;
 }
 
-/** 社区官方插件的介绍页:是什么、怎么安装、适配版本、隐私、常见问题。 */
+/** 社区官方插件的介绍页:是什么、怎么安装、对比、安全与隐私、版本记录、常见问题。 */
 export function OfficialPluginPage() {
   return (
     <article className="section prose official-page">
@@ -16,26 +16,63 @@ export function OfficialPluginPage() {
       <h1 className="page-title">{pageMeta(OFFICIAL.pagePath).h1}</h1>
       <p className="lead">{OFFICIAL.summary}当前版本 v{OFFICIAL.version},{OFFICIAL.compatText}。</p>
       <p>
-        <a className="btn" href={OFFICIAL.releaseUrl} target="_blank" rel="noopener noreferrer"><DownloadIcon size={14} /> 下载安装</a>{" "}
-        <Link to={OFFICIAL.docUrl} className="inline-link">使用教程</Link>
+        <a className="btn" href={OFFICIAL.releaseUrl} target="_blank" rel="noopener noreferrer"><DownloadIcon size={14} /> 下载安装 v{OFFICIAL.version}</a>{" "}
+        <a className="btn btn-ghost" href={OFFICIAL.marketRepoUrl} target="_blank" rel="noopener noreferrer"><GithubIcon size={14} /> 插件市场独立仓库</a>{" "}
+        <Link to={OFFICIAL.docUrl} className="inline-link">图文使用教程</Link>{" "}
+        <Link to="/en/plugin" className="inline-link">English</Link>
       </p>
 
       <h2>它能做什么</h2>
       <ul>
-        <li>在 Zotero 里浏览本站插件广场收录的插件,按名称、简介或作者搜索,按分类筛选。</li>
-        <li>默认只显示声明适配你当前 Zotero 版本的插件;排序方式与本站相同:星标最多、最近更新、更新最勤、下载最多(插件里的「下载最多」按 GitHub 累计下载排序)。</li>
-        <li>显示每个插件在本机的状态:已安装、可更新或未安装。</li>
-        <li>安装或更新前弹出确认框,写明插件名、版本、来源仓库和安装包地址,你确认后才安装。</li>
+        <li>在 Zotero 里直接浏览本站插件广场收录的 340+ 款在架活跃插件,按名称、简介或作者搜索,按用途分类筛选。</li>
+        <li>默认只显示声明适配你当前 Zotero 大版本的插件;排序方式与本站相同:星标最多、最近更新、更新最勤、下载最多(插件里的「下载最多」按 GitHub 累计下载排序)。</li>
+        <li>自动识别本机已装插件状态:已安装、可更新或未安装,告别逐个打开 GitHub 检查有没有新版。</li>
+        <li>安装或更新前弹出明示确认框,写明插件名、版本号、作者仓库和 <code>.xpi</code> 原仓直链,你确认后才下载安装。</li>
+        <li>目录内的插件一视同仁:目录内的插件没有推荐位、没有付费置顶,也不按作者区别对待。</li>
       </ul>
+
+      <h2>插件市场 vs 手动找 .xpi 安装</h2>
+      <div className="table-wrap">
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th scope="col">对比项</th>
+              <th scope="col">手动去 GitHub 下载 .xpi</th>
+              <th scope="col">Zotero中文社区插件市场</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>筛选当前版本可用插件</td>
+              <td>逐个点开仓库 Release 或查看说明，容易下错 Zotero 6 旧版</td>
+              <td>默认自动按你本机 Zotero 7–10 版本过滤，只列声明适配的版本</td>
+            </tr>
+            <tr>
+              <td>发现已有插件的新版本</td>
+              <td>需要自己定期回访十几个插件仓库</td>
+              <td>打开市场一眼看出哪些插件「可更新」，逐条核对后一键更新</td>
+            </tr>
+            <tr>
+              <td>安装包来源安全核对</td>
+              <td>新手容易误下源码压缩包或非原仓二次打包文件</td>
+              <td>强制校验作者原仓 <code>github.com/owner/repo/*.xpi</code> 并核对插件标识</td>
+            </tr>
+            <tr>
+              <td>隐私与开源透明度</td>
+              <td>各第三方合集与转载站质量参差不齐</td>
+              <td>MIT 全开源、零用户信息收集、不读取文献库、不二次打包</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2>安装四步</h2>
       <ol className="steps">
-        <li>打开 <Ext href={OFFICIAL.releaseUrl}>v{OFFICIAL.version} 发布页</Ext>,下载 <code>zotero-community.xpi</code>(不要下载源码压缩包)。</li>
+        <li>打开 <Ext href={OFFICIAL.releaseUrl}>v{OFFICIAL.version} 发布页</Ext> 或 <Ext href={OFFICIAL.marketReleaseUrl}>独立插件仓库直链</Ext>,下载 <code>zotero-community.xpi</code>(不要下载源码压缩包)。</li>
         <li>打开 Zotero,在菜单栏选「工具 → 插件」,点右上角的齿轮,选「从文件安装附加组件…」。</li>
         <li>选择刚下载的 <code>zotero-community.xpi</code>,按提示完成安装。</li>
         <li>回到文库界面,点工具栏里搜索框左侧的「插件市场」按钮,即可打开。</li>
       </ol>
-      {/* 截图占位:安装后文库工具栏搜索框左侧的「插件市场」按钮 */}
 
       <h2>使用流程</h2>
       <img className="flow-img" src="/images/plugin/install-flow.webp" alt="使用流程示意:浏览目录、筛选适配的插件、核对来源后确认、安装完成" width={1600} height={700} loading="lazy" decoding="async" />
@@ -45,16 +82,28 @@ export function OfficialPluginPage() {
         <li>核对来源后确认</li>
         <li>安装完成</li>
       </ol>
-      {/* 截图占位:插件市场列表(搜索、分类与适配筛选);安装确认框(名称、版本、来源仓库) */}
 
       <h2>适配版本</h2>
-      <p>适配 Zotero {OFFICIAL.minMajor} 至 {OFFICIAL.maxMajor} 的桌面版。Zotero 发布新的大版本后,我们验证通过再发布新版本把适配范围放宽;插件会通过 Zotero 自带的更新检查收到新版本。</p>
+      <p>适配 Zotero {OFFICIAL.minMajor} 至 {OFFICIAL.maxMajor} 的桌面版(Windows / macOS / Linux)。Zotero 发布新的大版本后,我们验证通过再发布新版本把适配范围放宽;插件会通过 Zotero 自带的更新检查收到新版本。</p>
+      <p>想先在网页上按大版本查看兼容清单？直接查看 <Link to="/compat/zotero-10" className="inline-link">Zotero 10 兼容插件清单</Link>、<Link to="/compat/zotero-8" className="inline-link">Zotero 8 兼容插件清单</Link> 或 <Link to="/packs" className="inline-link">按本科/硕士/博士阶段配插件</Link>。</p>
+
+      <h2>安全校验</h2>
+      <ul>
+        <li><b>只认作者原仓安装包:</b>所有可安装条目均限制为作者本人 <code>github.com/owner/repo</code> 下的 <code>.xpi</code> 发布包,拒绝不明跳转与非原仓文件。</li>
+        <li><b>安装前双重核对:</b>弹出确认框写明名称、版本、仓库与完整下载地址;下载完成后再次比对包内插件标识,不符立即中止。</li>
+      </ul>
 
       <h2>隐私</h2>
       <ul>
-        <li>打开插件市场时读取本站公开的插件目录;Zotero 检查本插件更新时读取本仓库在 GitHub 上的更新信息。</li>
-        <li>只有在你确认安装后,才从确认框里显示的仓库下载安装包。</li>
+        <li>打开插件市场时仅读取本站公开的 <Link to="/open-data" className="inline-link">开放目录数据</Link>;Zotero 检查本插件更新时读取本仓库在 GitHub 上的更新信息。</li>
+        <li>只有在你确认安装后,才从确认框里显示的作者原仓下载安装包。</li>
         <li>不收集、不上传任何个人信息,也不读取你的文献库。</li>
+      </ul>
+
+      <h2>版本更新记录</h2>
+      <ul>
+        <li><b>v1.0.0</b>:正式版发布，支持 Zotero 7–10，完整接入每日同步公开目录、原仓 <code>.xpi</code> 严格校验、离线 30 天目录备份与插件标识安装前复核。</li>
+        <li><b>v0.1.0</b>:首个社区公开测试版，支持 Zotero 客户端内按分类、关键词和适配版本搜索与一键安装插件。</li>
       </ul>
 
       <h2>常见问题</h2>
@@ -69,7 +118,10 @@ export function OfficialPluginPage() {
       ))}
 
       <h2>开源与反馈</h2>
-      <p>插件以 MIT 许可证开源,源代码见 <Ext href={OFFICIAL.sourceUrl}>GitHub 仓库</Ext>。问题与建议欢迎在仓库提交 Issue。</p>
+      <p>
+        插件以 MIT 许可证开源，独立插件仓库见 <Ext href={OFFICIAL.marketRepoUrl}>cnzotero/zotero-plugin-market</Ext>，
+        社区主仓源码见 <Ext href={OFFICIAL.sourceUrl}>cnzotero/zotero-community</Ext>。问题与建议欢迎提交 Issue 或前往 <Link to="/forum" className="inline-link">问答讨论</Link>。
+      </p>
     </article>
   );
 }

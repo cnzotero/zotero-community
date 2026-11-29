@@ -221,7 +221,7 @@ test("预渲染页面里所有外链都新标签打开;下载链接和「最新�
   for (const e of entries) {
     for (const m of read(dir, e.path).matchAll(/<a\b[^>]*href="https?:\/\/[^"]*"[^>]*>/g)) {
       assert.match(m[0], /target="_blank"/, `${e.path}: ${m[0]}`);
-      assert.match(m[0], /rel="noopener noreferrer"/, `${e.path}: ${m[0]}`);
+      assert.match(m[0], /rel="noopener noreferrer(?:\s+[^"]*)?"/, `${e.path}: ${m[0]}`);
     }
   }
   const html = read(dir, "/plugins/w/tr");
@@ -487,4 +487,27 @@ test("SEO/GEO 全面增强:llms-full.txt、FAQPage/Dataset 结构化数据、art
   const phdHtml = read(dir, "/packs/phd");
   assert.ok(jsonLd(phdHtml).some((j) => j["@type"] === "CollectionPage"));
   assert.match(read(dir, "/plugins/a/evil"), /Zotero 版本兼容明细/);
+
+  // 英文核心页(/en*)、双向 hreflang、sitemap xhtml:link 与官方中文引用样式独立页(/styles/:slug)
+  const sm = readFileSync(join(dir, "sitemap.xml"), "utf8");
+  assert.match(sm, /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/);
+  assert.match(sm, /hreflang="en" href="https:\/\/zoterocn\.org\/en\/plugins"/);
+  assert.match(home, /<link rel="alternate" hreflang="en" href="https:\/\/zoterocn\.org\/en" \/>/);
+  assert.match(home, /<link rel="alternate" hreflang="x-default" href="https:\/\/zoterocn\.org\/" \/>/);
+  for (const enPath of ["/en", "/en/plugins", "/en/plugin", "/en/compat/zotero-10"]) {
+    const enHtml = read(dir, enPath);
+    assert.match(enHtml, /<html lang="en"/, enPath);
+    assert.match(enHtml, /property="og:locale" content="en_US"/, enPath);
+    assert.match(enHtml, /<link rel="alternate" hreflang="zh-CN"/, enPath);
+  }
+  const styleSlug = "china-national-standard-gb-t-7714-2015-numeric";
+  const styleHtml = read(dir, `/styles/${styleSlug}`);
+  assert.match(styleHtml, /GB\/T 7714—2015 顺序编码/);
+  assert.ok(jsonLd(styleHtml).some((j) => j["@type"] === "TechArticle"));
+  assert.ok(jsonLd(styleHtml).some((j) => j["@type"] === "FAQPage"));
+  assert.ok(read(dir, "/styles").includes(`href="/styles/${styleSlug}"`));
+  // 第三方插件外链带 nofollow ugc;官方插件页关联独立插件市场仓库
+  assert.match(read(dir, "/plugins/a/evil"), /rel="noopener noreferrer nofollow ugc"/);
+  assert.match(read(dir, "/plugin"), /https:\/\/github\.com\/cnzotero\/zotero-plugin-market/);
+  assert.ok(homeLd.some((j) => j["@type"] === "Organization" && j.sameAs.includes("https://github.com/cnzotero/zotero-plugin-market")));
 });

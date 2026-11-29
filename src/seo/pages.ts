@@ -4,6 +4,7 @@ import { CATEGORIES, authorOf, cadenceText, compatSummary, downloadsText, format
 
 import { topicList, topicOf } from "../plugins/topics.ts";
 import { packOf } from "../plugins/packs.ts";
+import { styleDetailPath, type OfficialStyle } from "../content/style-pages.ts";
 import categoryCopy from "../content/category-copy.json" with { type: "json" };
 
 export const SITE = "https://zoterocn.org";
@@ -11,7 +12,7 @@ export const SITE_NAME = "Zotero 中文社区";
 export const OG_IMAGE = `${SITE}/images/plugins/og-plugins.png`;
 
 /** 页面类型:决定分享图等按类型区分的设置。 */
-export type PageKind = "home" | "section" | "plugin" | "category" | "compat" | "topic" | "pack" | "guide" | "notfound";
+export type PageKind = "home" | "section" | "plugin" | "category" | "compat" | "topic" | "pack" | "guide" | "style" | "notfound";
 
 /**
  * 各类页面的分享图(og:image)。目前只有一张通用图,全部回退到它;
@@ -26,6 +27,7 @@ export interface PageMeta {
   description: string;
   h1: string;
   kind?: PageKind;
+  lang?: "zh-CN" | "en";
   /**
    * 是否允许搜索引擎收录,默认允许。设为 false 时页面带 noindex、不进 sitemap 与 llms.txt。
    * 筹备中的占位页先设为 false,有了实质内容后删掉这个字段即可。
@@ -35,6 +37,24 @@ export interface PageMeta {
 
 export const isIndexable = (m: PageMeta): boolean => m.indexable !== false;
 export const pageUrl = (path: string): string => `${SITE}${path === "/" ? "/" : path}`;
+
+/** 中英文互链对(用于 head hreflang 与 sitemap xhtml:link)。 */
+export const HREFLANG_PAIRS: { zh: string; en: string }[] = [
+  { zh: "/", en: "/en" },
+  { zh: "/plugins", en: "/en/plugins" },
+  { zh: "/plugin", en: "/en/plugin" },
+  { zh: "/compat/zotero-10", en: "/en/compat/zotero-10" },
+];
+
+export function hreflangLinks(path: string): { lang: string; href: string }[] {
+  const pair = HREFLANG_PAIRS.find((p) => p.zh === path || p.en === path);
+  if (!pair) return [];
+  return [
+    { lang: "zh-CN", href: pageUrl(pair.zh) },
+    { lang: "en", href: pageUrl(pair.en) },
+    { lang: "x-default", href: pageUrl(pair.zh) },
+  ];
+}
 
 // 标题与描述由独立的文案调研产出,逐条核对过字数与事实;不夸大、不给任何插件特殊对待。
 // h1 就是页面上显示的大标题,页面组件直接读这里,保证静态页面与浏览器里看到的一致。
@@ -53,6 +73,10 @@ export const STATIC_PAGES: PageMeta[] = ([
   { path: "/plugin", title: "Zotero中文社区插件市场下载｜在 Zotero 7–10 内搜索、安装与更新插件", description: "本社区独立开源维护的 Zotero 插件市场（zoterocn.org/plugin）：在 Zotero 7–10 内直接浏览、搜索本站收录的插件，核对来源后一键安装或更新，开源免费，附安装步骤与常见问题。", h1: "Zotero中文社区插件" },
   { path: "/packs", title: "按科研阶段配 Zotero 插件｜本科生、硕士、博士与科研教师精选组合", description: "按本科毕业论文、硕士开题综述、博士 SCI 投稿与科研教师四个阶段，依据统一公开适配与活跃规则自动生成精简 Zotero 插件组合方案。", h1: "按科研阶段配插件" },
   { path: "/about", title: "关于本站｜Zotero 中文社区", description: "了解 Zotero 中文社区的用途与参与方式。本站由社区自发运营，提供插件信息、中文教程及期刊查询，与 Zotero 官方无隶属关系。", h1: "关于 Zotero 中文社区" },
+  { path: "/en", title: "Zotero Chinese Community — Zotero 7–10 Plugin Directory & Market (zoterocn.org)", description: "Independent open-source Zotero 7–10 plugin directory (340+ active plugins), in-app Zotero Plugin Market add-on, version compatibility lists, and open JSON feeds.", h1: "Zotero Chinese Community", lang: "en" },
+  { path: "/en/plugins", title: "Zotero Plugin Store & Directory (340+ Active Plugins for Zotero 7–10)", description: "Browse 340+ active Zotero 7–10 plugins synced daily from authors' GitHub releases. Transparent rules, zero sponsored pins, direct .xpi release links.", h1: "Zotero Plugin Directory", lang: "en" },
+  { path: "/en/plugin", title: "Zotero Plugin Market Add-on — Browse, Install & Update Zotero 7–10 Plugins In-App", description: "Open-source MIT Zotero Plugin Market add-on (zotero-community.xpi) for Zotero 7–10. Search, verify source repositories, and install or update plugins inside Zotero with zero telemetry.", h1: "Zotero Plugin Market Add-on", lang: "en" },
+  { path: "/en/compat/zotero-10", title: "Zotero 10 Compatible Plugins — Declared Manifest Compatibility & Downloads", description: "Complete list of active plugins explicitly declaring compatibility with Zotero 10 in their public release manifests, sorted by GitHub stars.", h1: "Zotero 10 Compatible Plugins", lang: "en" },
 ] as PageMeta[]).map((m): PageMeta => ({ kind: "section", ...m }));
 
 /** 栏目页的元信息;页面组件用它取标题。 */
@@ -188,5 +212,17 @@ export function packMeta(key: string): PageMeta | null {
     description: p.description,
     h1: `${p.label} Zotero 插件搭配`,
     kind: "pack",
+  };
+}
+
+// ---------- 官方中文引用样式详情页 ----------
+
+export function styleDetailMeta(s: OfficialStyle): PageMeta {
+  return {
+    path: styleDetailPath(s.slug),
+    title: `${s.zhName} Zotero 引用样式安装与 Word/WPS 配置｜${SITE_NAME}`,
+    description: `Zotero 官方样式库收录的「${s.zhName}」（${s.formatLabel}，适用${s.use}）：样式 ID、Zotero 7–10 一键安装步骤、Word/WPS 切换与中英文混排排错指南。`.slice(0, 180),
+    h1: s.zhName,
+    kind: "style",
   };
 }

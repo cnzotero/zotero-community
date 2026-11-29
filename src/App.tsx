@@ -26,10 +26,15 @@ const Rules = lazyRoute(() => import("./pages/StaticPages.tsx").then((m) => m.Ru
 const About = lazyRoute(() => import("./pages/StaticPages.tsx").then((m) => m.About));
 const OpenDataPage = lazyRoute(() => import("./pages/OpenDataPage.tsx").then((m) => m.OpenDataPage));
 const StylesPage = lazyRoute(() => import("./pages/StylesPage.tsx").then((m) => m.StylesPage));
+const StyleDetailPage = lazyRoute(() => import("./pages/StyleDetailPage.tsx").then((m) => m.StyleDetailPage));
 const Submission = lazyRoute(() => import("./pages/StaticPages.tsx").then((m) => m.Submission));
 const Forum = lazyRoute(() => import("./pages/StaticPages.tsx").then((m) => m.Forum));
 const DelistedPage = lazyRoute(() => import("./pages/DelistedPage.tsx").then((m) => m.DelistedPage));
 const OfficialPluginPage = lazyRoute(() => import("./official/OfficialPluginPage.tsx").then((m) => m.OfficialPluginPage));
+const EnglishHomePage = lazyRoute(() => import("./pages/EnglishPages.tsx").then((m) => m.EnglishHomePage));
+const EnglishPluginsPage = lazyRoute(() => import("./pages/EnglishPages.tsx").then((m) => m.EnglishPluginsPage));
+const EnglishPluginMarketPage = lazyRoute(() => import("./pages/EnglishPages.tsx").then((m) => m.EnglishPluginMarketPage));
+const EnglishCompatPage = lazyRoute(() => import("./pages/EnglishPages.tsx").then((m) => m.EnglishCompatPage));
 
 const SKINS = [
   { key: "indigo", label: "靛蓝", color: "#3451b2" },
@@ -119,6 +124,7 @@ const VIEWS: Record<Route, ComponentType & { preload?: () => Promise<void> }> = 
   plugins: PluginsList,
   plugin: PluginDetail,
   styles: StylesPage,
+  styleDetail: StyleDetailPage,
   forum: Forum,
   journals: JournalsPage,
   charts: ChartsPage,
@@ -135,9 +141,13 @@ const VIEWS: Record<Route, ComponentType & { preload?: () => Promise<void> }> = 
   about: About,
   delisted: DelistedPage,
   official: OfficialPluginPage,
+  enHome: EnglishHomePage,
+  enPlugins: EnglishPluginsPage,
+  enPlugin: EnglishPluginMarketPage,
+  enCompat: EnglishCompatPage,
 };
 
-const NEEDS_PLUGIN_DATA = new Set<Route>(["plugins", "plugin", "category", "compat", "topic", "pack", "charts"]);
+const NEEDS_PLUGIN_DATA = new Set<Route>(["plugins", "plugin", "category", "compat", "topic", "pack", "charts", "enHome", "enPlugins", "enCompat"]);
 
 /** 预先加载某个页面需要的代码与数据(浏览器接管静态页面前调用,避免出现「加载中」)。 */
 export function preloadRoute(route: Route): Promise<unknown> {
@@ -159,7 +169,7 @@ export function App() {
   const route = useRoute();
   useVisitBeacon();
   useEffect(() => {
-    if (route === "plugin" || route === "guide" || route === "category" || route === "compat" || route === "topic" || route === "pack" || route === "notfound") return; // 详情类页面自己设置标题
+    if (route === "plugin" || route === "guide" || route === "styleDetail" || route === "category" || route === "compat" || route === "topic" || route === "pack" || route === "notfound") return; // 详情类页面自己设置标题
     applyMeta(pageMeta(routePath(route) ?? "/"));
   }, [route]);
   const View = VIEWS[route];
@@ -175,6 +185,9 @@ export function App() {
         <div className="container">
           <nav aria-label="页脚导航" className="footer-nav">
             {ROUTES.filter((r) => r.footer).map((r) => <Link key={r.route} to={r.path}>{r.label}</Link>)}
+            <Link to="/plugin">插件市场</Link>
+            <Link to="/en">English</Link>
+            <a href="https://github.com/cnzotero/zotero-plugin-market" target="_blank" rel="noopener noreferrer">Plugin Market</a>
             <a href="https://github.com/cnzotero/zotero-community" target="_blank" rel="noopener noreferrer">GitHub</a>
           </nav>
           Zotero 中文社区 · 社区自发运营 · 本站与 Zotero 官方无隶属关系

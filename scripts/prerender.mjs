@@ -14,8 +14,9 @@ import { parseArticle, wordCount } from "../src/guides/markdown.ts";
 import { guideCategoryLabel } from "../src/guides/categories.ts";
 import { FORUM_FAQS, HOME_FAQS, JOURNALS_FAQS, OFFICIAL_PLUGIN_FAQS, STYLES_FAQS, SUBMISSION_FAQS, extractGuideFaqs } from "../src/seo/faqs.ts";
 import {
-  CATEGORY_KEYS, SITE, SITE_NAME, STATIC_PAGES, categoryIntro, categoryLabel, categoryMeta, categoryPath, categoryStableFacts, compatMeta, duplicateNames, isIndexable, ogImage, packMeta, pageUrl, pluginMeta, topicIntro, topicMeta,
+  CATEGORY_KEYS, SITE, SITE_NAME, STATIC_PAGES, categoryIntro, categoryLabel, categoryMeta, categoryPath, categoryStableFacts, compatMeta, duplicateNames, hreflangLinks, isIndexable, ogImage, packMeta, pageUrl, pluginMeta, styleDetailMeta, topicIntro, topicMeta,
 } from "../src/seo/pages.ts";
+import { OFFICIAL_STYLES, styleFaqs } from "../src/content/style-pages.ts";
 import { STYLE_SOURCE_LIST } from "../src/content/styles.ts";
 import { ZOTERO_VERSIONS, compatIndex, compatList, pickDownload } from "../src/plugins/lib.ts";
 import { activeTopics, topicList } from "../src/plugins/topics.ts";
@@ -47,17 +48,20 @@ export const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(
 export function head(meta, extra = "") {
   const url = pageUrl(meta.path);
   const img = ogImage(meta.kind);
-  const isArticle = meta.kind === "guide";
+  const isArticle = meta.kind === "guide" || meta.kind === "style";
+  const locale = meta.lang === "en" ? "en_US" : "zh_CN";
+  const alternates = hreflangLinks(meta.path).map((h) => `<link rel="alternate" hreflang="${esc(h.lang)}" href="${esc(h.href)}" />`);
   return [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
     `<link rel="canonical" href="${esc(url)}" />`,
+    ...alternates,
     `<link rel="sitemap" type="application/xml" title="Sitemap" href="${SITE}/sitemap.xml" />`,
     `<link rel="alternate" type="text/plain" title="LLMs" href="${SITE}/llms.txt" />`,
     isIndexable(meta) ? `<meta name="robots" content="index,follow,max-image-preview:large" />` : `<meta name="robots" content="noindex,follow" />`,
     `<meta property="og:type" content="${isArticle ? "article" : "website"}" />`,
     `<meta property="og:site_name" content="${esc(SITE_NAME)}" />`,
-    `<meta property="og:locale" content="zh_CN" />`,
+    `<meta property="og:locale" content="${locale}" />`,
     `<meta property="og:title" content="${esc(meta.title)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
@@ -92,20 +96,26 @@ const ROUTE_CHUNKS = {
   charts: ["ChartsPage", "history", ...PLUGIN_DATA],
   journals: ["JournalsPage"],
   styles: ["StylesPage", "styles-index"],
+  styleDetail: ["StyleDetailPage", "styles-index"],
   rules: ["StaticPages", "_virtual_delisted"],
   about: ["StaticPages"],
   submission: ["StaticPages"],
   openData: ["OpenDataPage"],
   delisted: ["DelistedPage", "_virtual_delisted"],
   official: ["OfficialPluginPage", "official"],
+  enHome: ["EnglishPages", ...PLUGIN_DATA],
+  enPlugins: ["EnglishPages", ...PLUGIN_DATA],
+  enPlugin: ["EnglishPages", "official"],
+  enCompat: ["EnglishPages", ...PLUGIN_DATA],
 };
 
 /** 页面路径 → 页面类型(与 src/router.ts 的 routeFromPath 对应;这里不引入它,免得把前端路由模块带进构建脚本)。 */
 function routeOf(path) {
   const p = path.replace(/\/+$/, "") || "/";
-  const exact = { "/": "home", "/guides": "guides", "/plugins": "plugins", "/plugins/charts": "charts", "/journals": "journals", "/styles": "styles", "/rules": "rules", "/about": "about", "/submission": "submission", "/open-data": "openData", "/delisted": "delisted", "/plugin": "official", "/packs": "packs" };
+  const exact = { "/": "home", "/guides": "guides", "/plugins": "plugins", "/plugins/charts": "charts", "/journals": "journals", "/styles": "styles", "/rules": "rules", "/about": "about", "/submission": "submission", "/open-data": "openData", "/delisted": "delisted", "/plugin": "official", "/packs": "packs", "/en": "enHome", "/en/plugins": "enPlugins", "/en/plugin": "enPlugin", "/en/compat/zotero-10": "enCompat" };
   if (exact[p]) return exact[p];
   if (/^\/guides\/[^/]+$/.test(p)) return "guide";
+  if (/^\/styles\/[a-z0-9-]+$/.test(p)) return "styleDetail";
   if (/^\/plugins\/[^/]+\/[^/]+$/.test(p)) return "plugin";
   if (/^\/categories\/[^/]+$/.test(p)) return "category";
   if (/^\/compat\/[^/]+$/.test(p)) return "compat";
@@ -132,6 +142,7 @@ export function withPreloads(html, path, assetFiles) {
  */
 export function applyTemplate(template, meta, headExtra, bodyHtml, now = "") {
   let html = stripBuildDateMeta(template)
+    .replace(/<html\s+lang="[^"]*"/i, `<html lang="${meta.lang ?? "zh-CN"}"`)
     .replace(/<title>[\s\S]*?<\/title>\s*/i, "")
     .replace(/<meta\s+name="description"[^>]*>\s*/gi, "")
     .replace(/<meta\s+property="og:[^"]*"[^>]*>\s*/gi, "")
@@ -260,6 +271,28 @@ function stylesLd(meta) {
   ].filter(Boolean).join("\n    ");
 }
 
+/** 单个官方中文引用样式页:TechArticle + FAQPage + 三级面包屑。 */
+function styleDetailLd(style, meta) {
+  return [
+    ld({
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: meta.h1,
+      description: meta.description,
+      image: ogImage(meta.kind),
+      inLanguage: "zh-CN",
+      url: pageUrl(meta.path),
+      mainEntityOfPage: pageUrl(meta.path),
+      ...(style.updated ? { dateModified: style.updated.slice(0, 10) } : {}),
+      author: { "@type": "Organization", name: SITE_NAME, url: `${SITE}/` },
+      publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${SITE}/brand/icon-512.png` } },
+      citation: [style.page],
+    }),
+    faqLd(styleFaqs(style)),
+    crumbs([["首页", "/"], ["引用样式", "/styles"], [style.zhName, meta.path]]),
+  ].filter(Boolean).join("\n    ");
+}
+
 /** 社区官方插件介绍页:SoftwareApplication(版本号与下载地址取自插件 manifest)+ FAQPage + 面包屑。 */
 export function officialLd(meta) {
   return [
@@ -276,11 +309,11 @@ export function officialLd(meta) {
       softwareVersion: OFFICIAL.version,
       downloadUrl: `https://github.com/cnzotero/zotero-community/releases/download/plugin-v${OFFICIAL.version}/zotero-community.xpi`,
       installUrl: OFFICIAL.releaseUrl,
-      codeRepository: OFFICIAL.sourceUrl,
+      codeRepository: OFFICIAL.marketRepoUrl,
       license: "https://opensource.org/licenses/MIT",
       isAccessibleForFree: true,
       author: { "@type": "Organization", name: SITE_NAME, url: `${SITE}/` },
-      sameAs: [OFFICIAL.sourceUrl],
+      sameAs: [OFFICIAL.marketRepoUrl, OFFICIAL.sourceUrl],
     }),
     faqLd(OFFICIAL_PLUGIN_FAQS),
     crumbs([["首页", "/"], [meta.h1, meta.path]]),
@@ -377,8 +410,14 @@ export function loadArticleSources(dir) {
 export const loadArticles = (dir) => loadArticleSources(dir).map((s) => s.article);
 
 export function sitemapXml(entries) {
-  const rows = entries.map((e) => `  <url><loc>${esc(SITE + e.path)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ""}</url>`).join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows}\n</urlset>\n`;
+  const rows = entries.map((e) => {
+    const alts = hreflangLinks(e.path)
+      .filter((h) => h.lang !== "x-default")
+      .map((h) => `<xhtml:link rel="alternate" hreflang="${esc(h.lang)}" href="${esc(h.href)}"/>`)
+      .join("");
+    return `  <url><loc>${esc(SITE + e.path)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ""}${alts}</url>`;
+  }).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows}\n</urlset>\n`;
 }
 
 export const robotsTxt = () => [
@@ -455,6 +494,10 @@ export function llmsTxt({ pages, categories, compat = [], topics = [], packs = [
     "",
     ...(topics.length ? ["## 按功能找插件", "", ...topics.map(({ meta, count }) => line(meta.h1, meta.path, `收录 ${count} 款,按插件名称或简介里的用途词收录`)), ""] : []),
     ...(compat.length ? ["## 按 Zotero 版本", "", ...compat.map(({ meta, count }) => line(meta.h1, meta.path, `${count} 款插件声明适配;未声明适配范围的不计入`)), ""] : []),
+    "## 官方中文引用样式指南",
+    "",
+    ...OFFICIAL_STYLES.map((s) => line(s.zhName, `/styles/${s.slug}`, `${s.formatLabel}，适用${s.use}`)),
+    "",
     "## 教程",
     "",
     ...articles.map((a) => line(a.title, `/guides/${a.slug}`, a.description)),
@@ -476,7 +519,7 @@ export function llmsFullTxt({ pages, categories, compat = [], topics = [], packs
     "",
     `- 站点名称：${SITE_NAME}（常用简称：zoterocn、zoterocn.org）`,
     `- 官网地址：${SITE}/`,
-    "- 开源仓库：https://github.com/cnzotero/zotero-community （MIT 协议，代码、收录脚本与下架记录均公开）",
+    "- 开源仓库：https://github.com/cnzotero/zotero-community （社区主站）与 https://github.com/cnzotero/zotero-plugin-market （独立插件市场，MIT 协议，代码、收录脚本与下架记录均公开）",
     `- 当前在架插件：${pluginCount} 款（只统计满足活跃与适配条件的在架插件；目录内无付费置顶、无推荐位、无广告位）`,
     ...(compatSummaryLine ? [`- 按 Zotero 大版本声明适配：${compatSummaryLine}（未声明适配范围的不作推定）`] : []),
     `- 站内中文教程：${articles.length} 篇（覆盖入门安装、插件挑选与排查、GB/T 7714 引用样式、Word/WPS 排错、WebDAV 同步与备份、文库整理、插件开发系列，每篇附官方参考来源）`,
@@ -536,7 +579,7 @@ export function llmsFullTxt({ pages, categories, compat = [], topics = [], packs
 /** 构建期保险:预渲染页面里任何外链(http/https)都必须新标签打开并带 noopener,否则构建失败。 */
 export function assertExternalLinks(html, where) {
   for (const m of html.matchAll(/<a\b[^>]*href="https?:\/\/[^"]*"[^>]*>/g)) {
-    if (!/target="_blank"/.test(m[0]) || !/rel="noopener noreferrer"/.test(m[0])) throw new Error(`预渲染外链缺少 target=_blank 或 rel=noopener:${where} ${m[0].slice(0, 120)}`);
+    if (!/target="_blank"/.test(m[0]) || !/rel="noopener noreferrer(?:\s+[^"]*)?"/.test(m[0])) throw new Error(`预渲染外链缺少 target=_blank 或 rel=noopener:${where} ${m[0].slice(0, 120)}`);
   }
 }
 
@@ -613,6 +656,10 @@ const PAGE_SOURCES = {
   "/submission": "src/pages/StaticPages.tsx",
   "/plugin": "src/official/OfficialPluginPage.tsx",
   "/packs": "src/plugins/PacksPage.tsx",
+  "/en": "src/pages/EnglishPages.tsx",
+  "/en/plugins": "src/pages/EnglishPages.tsx",
+  "/en/plugin": "src/pages/EnglishPages.tsx",
+  "/en/compat/zotero-10": "src/pages/EnglishPages.tsx",
 };
 
 /** 插件页指纹只算有意义的内容:名称、简介、分类、兼容范围、最新版本号与发布日期(不算每天都在变的星标、下载数)。 */
@@ -681,6 +728,12 @@ export async function computeLedger({ plugins, articleSources, today, prepare, o
   }
   // 教程首次进台账时用文件头的更新日期;没写再用文件在 git 里的最后修改日期
   for (const s of articleSources) add(`/guides/${s.article.slug}`, fingerprint(s.raw), s.article.updated ?? (s.file ? dateOf(s.file) : null));
+  // 官方中文引用样式详情页:样式元数据或详情页组件变了才算变化
+  const stylePageDate = dateOf(join(root, "src/pages/StyleDetailPage.tsx"));
+  for (const style of OFFICIAL_STYLES) {
+    const meta = styleDetailMeta(style);
+    add(meta.path, fingerprint({ meta: [meta.title, meta.description, meta.h1], style: [style.id, style.title, style.use, style.citationFormat, style.updated ?? null, style.page] }), style.updated?.slice(0, 10) ?? stylePageDate);
+  }
   return { prints, ledger: updateLedger(old, prints, today) };
 }
 
@@ -732,7 +785,7 @@ export async function build(distDir, plugins, today = new Date().toISOString().s
     description: "社区自发运营的非官方 Zotero 中文站点，整理开源插件目录、版本兼容清单、中文使用教程、引用样式指南与期刊查询。",
     url: `${SITE}/`,
     logo: `${SITE}/brand/icon-512.png`,
-    sameAs: ["https://github.com/cnzotero/zotero-community"],
+    sameAs: ["https://github.com/cnzotero/zotero-community", "https://github.com/cnzotero/zotero-plugin-market"],
   });
   const pluginsHubLd = (meta) => [
     ld({
@@ -814,6 +867,11 @@ export async function build(distDir, plugins, today = new Date().toISOString().s
       section: a.category ? guideCategoryLabel(a.category) : undefined,
     };
     page(meta, articleLd(a, meta.path));
+    listed(meta);
+  }
+  for (const style of OFFICIAL_STYLES) {
+    const meta = styleDetailMeta(style);
+    page(meta, styleDetailLd(style, meta));
     listed(meta);
   }
   // 404 页面:服务器对不存在的路径返回真正的 404 状态码并展示它;不进 sitemap,禁止收录
