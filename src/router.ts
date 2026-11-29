@@ -18,7 +18,7 @@ export const ROUTES: { route: Route; path: string; label: string; footer?: boole
   { route: "submission", path: "/submission", label: "投稿建议" },
   { route: "styles", path: "/styles", label: "引用样式" },
   { route: "forum", path: "/forum", label: "问答讨论" },
-  { route: "charts", path: "/plugins/charts", label: "数据看板", footer: true },
+  { route: "charts", path: "/plugins/charts", label: "插件排行榜", footer: true },
   { route: "rules", path: "/rules", label: "收录规则", footer: true },
   { route: "openData", path: "/open-data", label: "开放数据", footer: true },
   { route: "about", path: "/about", label: "关于本站", footer: true },

@@ -59,9 +59,9 @@ export function hreflangLinks(path: string): { lang: string; href: string }[] {
 // 标题与描述由独立的文案调研产出,逐条核对过字数与事实;不夸大、不给任何插件特殊对待。
 // h1 就是页面上显示的大标题,页面组件直接读这里,保证静态页面与浏览器里看到的一致。
 export const STATIC_PAGES: PageMeta[] = ([
-  { path: "/", title: "Zotero 中文社区｜Zotero 插件下载、插件商店、中文教程与期刊查询", description: "Zotero 中文社区（zoterocn.org，独立主站）：提供 Zotero 插件下载与插件商店（覆盖 Zotero 7–10 翻译、AI、期刊分区、阅读、笔记等插件）、内置插件市场、中文教程与期刊查询。", h1: "让 Zotero 更顺手,让研究更有条理", kind: "home" },
-  { path: "/plugins", title: "Zotero 插件下载｜Zotero 插件商店与插件大全（适配 Zotero 7–10）", description: "Zotero 插件下载与插件商店（zoterocn.org/plugins）：按用途（翻译、AI、期刊分区、阅读、笔记等）、Zotero 7–10 版本和更新时间筛选插件，查看适配范围、公开发布记录及 .xpi 下载入口。", h1: "Zotero 插件商店" },
-  { path: "/plugins/charts", title: "Zotero 插件数据看板｜星标、下载与更新", description: "查看已收录插件的公开星标、安装包下载次数、版本适配与发布节奏。结合统计日期和数据说明，了解社区插件的变化。", h1: "Zotero 插件数据看板" },
+  { path: "/", title: "Zotero 中文社区｜开源中文教程、插件商店、引用样式与期刊查询", description: "Zotero 中文社区（zoterocn.org，独立主站）：提供 Zotero 插件商店、客户端内插件市场、Zotero 7–10 版本兼容速查、中文使用与开发教程、GB/T 7714 引用样式与期刊分区查询。", h1: "让 Zotero 更顺手,让研究更有条理", kind: "home" },
+  { path: "/plugins", title: "Zotero 插件商店与插件下载大全｜适配 Zotero 7–10（每日同步）", description: "Zotero 插件商店与插件下载（zoterocn.org/plugins）：每日自动同步 340+ 款活跃开源插件，按用途（翻译、AI、期刊分区、阅读、笔记等）、Zotero 7–10 版本与更新频率筛选，附 .xpi 直链下载。", h1: "Zotero 插件商店" },
+  { path: "/plugins/charts", title: "Zotero 插件排行榜（Awesome Zotero Plugins）｜按星标、下载量与更新热度排序", description: "Zotero 插件排行榜（Awesome Zotero Plugins）：每日同步 340+ 款在架插件的 GitHub 星标榜、累计下载榜、本周飙升榜、更新最勤榜与 Zotero 7–10 版本适配分布。", h1: "Zotero 插件排行榜" },
   { path: "/journals", title: "期刊查询｜中科院分区、JCR 分区、影响因子与中文核心查询", description: "直接浏览高频 SCI / SSCI 与中文核心期刊，或输入期刊名称、缩写、ISSN 查询中科院分区、JCR 分区、影响因子、CCF、北大核心与 CSSCI 收录情况。", h1: "期刊查询" },
   { path: "/submission", title: "投稿建议｜SCI 与中文期刊选刊、投稿前检查清单与审稿意见回复指南", description: "科研论文投稿实操指南：涵盖选刊 4 步核对、投稿前 10 项终检清单（参考文献格式、图表、伦理与匿名化）、审稿意见回复框架与常见初审拒稿避坑。", h1: "投稿建议" },
   { path: "/guides", title: "Zotero 使用教程｜安装、插件、引用样式、同步备份与插件开发", description: "Zotero 中文使用教程：安装 Zotero 与浏览器 Connector，安装、挑选和排查插件，查找 GB/T 7714 等引用样式并在 Word 中切换，同步与备份文库，以及插件开发入门。每篇附官方参考来源。", h1: "Zotero 使用教程" },

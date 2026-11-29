@@ -322,8 +322,14 @@ export function PluginsList() {
 
   return (
     <section className="section">
-      <PageHero kind="hero" title={pageMeta("/plugins").h1} lead="Zotero 中文社区的插件商店(插件广场):收录常用的 Zotero 插件,按公开数据整理,点击查看详情。">
-        <Link to="/plugins/charts" className="inline-link hero-link">数据看板</Link>
+      <PageHero kind="hero" title={pageMeta("/plugins").h1} lead="Zotero 中文社区插件商店（插件广场）：每日同步 340+ 款活跃开源 Zotero 插件，按用途、Zotero 7–10 版本与更新时间筛选。">
+        {loaded.state === "ready" && loaded.data.generatedAt && (
+          <>
+            <time dateTime={loaded.data.generatedAt} className="hero-link">数据更新于 {loaded.data.generatedAt}</time>
+            <span className="hero-sep"> · </span>
+          </>
+        )}
+        <Link to="/plugins/charts" className="inline-link hero-link">插件排行榜</Link>
         <span className="hero-sep"> · </span>
         <Link to="/rules" className="inline-link hero-link">收录规则</Link>
         <span className="hero-sep"> · </span>
