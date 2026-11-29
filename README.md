@@ -4,85 +4,55 @@
   <img alt="Zotero 中文社区：有序整理的学术工具与教程" src="docs/assets/readme-banner-light.png">
 </picture>
 
-# Zotero 中文社区
+# Zotero 中文社区（zoterocn.org）
 
-**简体中文** | [English Documentation (README_EN.md)](README_EN.md)
+**简体中文** | [English Documentation (README_EN.md)](README_EN.md) | [💬 社区讨论区 (Discussions)](https://github.com/cnzotero/zotero-community/discussions)
 
-帮助 Zotero 用户查找插件、核对版本适配、选择引用样式和学习日常用法的非官方中文社区。
+独立、开源、透明的 Zotero 7–10 中文社区：集中提供 **340+ 款在架插件商店**、**客户端内开源插件市场**、**Zotero 7 / 8 / 9 / 10 版本兼容速查**、**GB/T 7714 等中文引用样式指南**、**期刊分区查询**与 **45+ 篇中文实操教程**。
 
-> **English Summary:** Zotero Chinese Community (`zoterocn.org`) is an independent, non-official community hub and MIT-licensed in-app **Plugin Market** for Zotero 7–10. It provides a transparent, rule-based directory of 340+ active plugins, Zotero version compatibility lookup, Chinese guides, CSL style references, and open JSON feeds (`/data/catalog.json`). The official plugin (`zotero-community.xpi`) reads only the public catalog, verifies GitHub `.xpi` release URLs and add-on IDs before explicit user-confirmed installation, and collects zero telemetry. See [README_EN.md](README_EN.md) for full English documentation.
+> **English Summary:** Zotero Chinese Community (`zoterocn.org`) is an independent, non-official community hub and MIT-licensed in-app **Plugin Market** ([cnzotero/zotero-plugin-market](https://github.com/cnzotero/zotero-plugin-market)) for Zotero 7–10. It provides a daily-synced directory of 340+ active plugins, Zotero 10 compatibility lookup, Chinese guides, official CSL style guides, and open JSON feeds (`/data/catalog.json`). See [README_EN.md](README_EN.md) or [zoterocn.org/en](https://zoterocn.org/en).
 
-**在线站点：[zoterocn.org](https://zoterocn.org)** · [中文教程](docs/README.md) · [收录规则](https://zoterocn.org/rules)
+**直达入口：[在线插件商店](https://zoterocn.org/plugins)** · **[插件排行榜](https://zoterocn.org/plugins/charts)** · **[插件市场插件](https://zoterocn.org/plugin)** · **[Zotero 10 兼容清单](https://zoterocn.org/compat/zotero-10)** · **[中文教程](https://zoterocn.org/guides)**
 
-## 能做什么
+## 快速安装：Zotero 插件市场（适配 Zotero 7–10）
 
-| 需要解决的事 | 去哪里 |
-|---|---|
-| 找插件，比较用途与维护情况 | [插件广场](https://zoterocn.org/plugins) |
-| 升级前确认作者声明的适配范围 | [Zotero 10 版本兼容页](https://zoterocn.org/compat/zotero-10) |
-| 安装或切换引用样式 | [引用样式](https://zoterocn.org/styles) |
-| 核对期刊收录、分区与影响因子 | [期刊查询](https://zoterocn.org/journals) |
-| 学习安装、引用、同步与备份 | [本仓库教程目录](docs/README.md) |
+想直接在 Zotero 软件内部搜索、安装与检查更新 340+ 款插件，推荐使用社区开源维护的 **Zotero中文社区插件市场**（独立仓库：[cnzotero/zotero-plugin-market](https://github.com/cnzotero/zotero-plugin-market)）：
 
-目录持续更新，收录情况与更新日期以站点为准。人气只代表热度；收录不代表对插件安全性、稳定性或质量的背书。投稿前请到期刊官网和相应发布机构核对最新信息。
-
-## 在 Zotero 中使用「Zotero中文社区」插件
-
-插件把社区插件广场带进 Zotero，支持搜索、分类筛选、查看适配范围，以及在确认后安装或更新插件。目录内的插件遵守同一套规则，没有推荐位、付费置顶或按作者区别对待的安排；唯一例外是本社区自己维护的「Zotero中文社区」插件，它在插件广场顶部单独展示，不参与排序和计数，不接受其他插件申请这一位置。
+1. 下载最新版安装包：[`zotero-community.xpi`](https://github.com/cnzotero/zotero-plugin-market/releases/latest/download/zotero-community.xpi)（请勿下载源码压缩包）。
+2. 打开 Zotero → 菜单栏「**工具 → 插件**」→ 点击右上角齿轮 → 选择「**从文件安装附加组件…**」→ 选中 `zotero-community.xpi` 并按提示重启。
+3. 点击文库工具栏搜索框左侧的「**插件市场**」按钮，即可按用途或当前 Zotero 版本筛选并核对来源一键安装。
 
 ![安装四步示意](docs/assets/install-flow.png)
 
-安装步骤：
+详细说明与常见问题见：[zoterocn.org/plugin](https://zoterocn.org/plugin) · [插件市场图文教程](https://zoterocn.org/guides/community-plugin-market)
 
-1. 到[插件 1.0.0 发布页](https://github.com/cnzotero/zotero-community/releases/tag/plugin-v1.0.0)下载 `zotero-community.xpi`（不要下载网页源码压缩包代替）。
-2. 打开 Zotero「工具 → 插件」，按当前版本的提示从文件安装该安装包；如提示重启，请先完成重启。
-3. 点文库工具栏里搜索框左侧的「插件市场」按钮打开插件市场，先核对适配范围与来源，再确认安装所需插件。
+## 站点核心功能
 
-适用范围以[社区插件说明](plugin/README.md)与发布页为准。详细步骤见[插件市场教程](https://zoterocn.org/guides/community-plugin-market)。
-
-<!-- 截图:社区插件市场浅色与深色窗口，使用公开示例，不含个人信息 -->
-<!-- 截图:安装确认框，展示插件名、版本和来源 -->
-
-## 开放目录数据
-
-公开目录：[https://zoterocn.org/data/catalog.json](https://zoterocn.org/data/catalog.json)。目录只包含在架插件；部分插件可能没有可供一键安装的记录，仍可前往作者主页核对。
-
-| 字段 | 含义 |
+| 需要解决的事 | 直达页面 |
 |---|---|
-| `schema` | 数据格式版本，目前为 `1` |
-| `generatedAt`、`site`、`count` | 整理日期、来源站点、当前目录条目数 |
-| `categories` | 分类名称与对应标记 |
-| `plugins` | 在架插件清单 |
-| `id`、`name`、`summary`、`author`、`homepage` | 单个插件的仓库标识、名称、简介、作者与主页 |
-| `category`、`zotero` | 分类，以及作者是否声明适配和声明的大版本范围 |
-| `stars`、`updated`、`cadence` | 公开星标、更新时间与发布频率；部分信息可能缺少 |
-| `dl`、`dlWeek`、`archived` | 累计下载、近七天新增下载、是否归档；无数据时不推算。公开发布曾被大量移除的插件，累计下载与 `cadence` 的发布次数含已移除的历史版本（保留移除前最后一次公开记录，再加上之后的新增；作者提供了移除前累计的，按作者提供的数校准，校准日期、依据与原先的公开记录一并写在 `src/data/carryover.json`） |
-| `releases` | 可获取的适配安装包；`t` 为 Zotero 大版本、`v` 为插件版本、`u` 为下载地址 |
-| `releases` 中可选的 `i`、`min`、`max`、`d` | 插件标识、声明的最低与最高适配版本、发布日期 |
+| 浏览与搜索 340+ 款在架插件 | [Zotero 插件商店](https://zoterocn.org/plugins) · [English](https://zoterocn.org/en/plugins) |
+| 按星标、下载量与更新热度选插件 | [Zotero 插件排行榜（Awesome Zotero Plugins）](https://zoterocn.org/plugins/charts) |
+| 按本科 / 硕士 / 博士 / 教师阶段配插件 | [按科研阶段配插件](https://zoterocn.org/packs) |
+| 升级前核对兼容版本 | [Zotero 10 兼容清单](https://zoterocn.org/compat/zotero-10) · [Zotero 8 兼容清单](https://zoterocn.org/compat/zotero-8) |
+| 安装与切换 GB/T 7714 等中文引用样式 | [引用样式总览与 13 个官方样式指南](https://zoterocn.org/styles) |
+| 查询中科院分区、JCR 分区、影响因子与中文核心 | [在线期刊查询](https://zoterocn.org/journals) |
+| 学习安装、同步备份、Word/WPS 排错与插件开发 | [中文使用教程（45+ 篇）](https://zoterocn.org/guides) |
 
-引用时请标注「来源：Zotero 中文社区（zoterocn.org），目录整理日期：以 `generatedAt` 为准」，并保留[第三方声明](THIRD_PARTY_NOTICES.md)。公开数字可能与作者主页暂有差异，最终请核对作者发布信息；目录不是安全认证。
+## 开放数据与透明规则
 
-## 收录与下架
+- **公开插件目录 JSON**：`https://zoterocn.org/data/catalog.json`（每日自动同步，仅含在架活跃插件，字段说明见 [zoterocn.org/open-data](https://zoterocn.org/open-data)）
+- **中文引用样式一览 JSON**：`https://zoterocn.org/data/styles.json`
+- **收录与下架规则**：目录内插件遵循统一公开规则（[zoterocn.org/rules](https://zoterocn.org/rules)），无推荐位、无付费置顶；超期停更插件自动下架并在 [zoterocn.org/delisted](https://zoterocn.org/delisted) 公开原因，作者发布新版后自动恢复。
 
-收录面向 Zotero 7 及以上、源码可见、有真实用途和可获取安装包的插件。下架依据统一的发布时间、适配声明、安装包可用情况，以及经核实的安全、权利或作者申请等原因；作者发布新版本后会重新判断。
+## 💬 社区讨论、投稿与反馈
 
-具体条件与处理口径以[完整收录规则](https://zoterocn.org/rules)为准，[下架记录](https://zoterocn.org/delisted)公开列出原因。功能相近或存在竞争关系不是拒绝收录的理由。
+- **日常问答、插件推荐与使用交流**：欢迎在 **[GitHub Discussions](https://github.com/cnzotero/zotero-community/discussions)** 发帖交流。
+- **申请收录新插件**：[提交收录 Issue](https://github.com/cnzotero/zotero-community/issues/new?template=request-listing.yml)（自动按公开规则核验，合格即收录）。
+- **信息纠错 / 申请下架 / 报告问题**：[更正信息](https://github.com/cnzotero/zotero-community/issues/new?template=correct-info.yml) · [申请下架](https://github.com/cnzotero/zotero-community/issues/new?template=request-delisting.yml) · [报告问题](https://github.com/cnzotero/zotero-community/issues/new?template=report-plugin-issue.yml)
+- 参与教程编写或代码贡献请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [SECURITY.md](SECURITY.md)。
 
-## 申请收录、更正与下架
+## 许可证
 
-- [申请收录](https://github.com/cnzotero/zotero-community/issues/new?template=request-listing.yml)：名称、仓库、适配版本、简要用途。提交后会按收录规则自动核对：合格的直接收录，不合格的写明原因，修改后自动重新检查（目前自动处理 GitHub 仓库，Gitee 仓库由维护者人工评估）。
-- [更正信息](https://github.com/cnzotero/zotero-community/issues/new?template=correct-info.yml)：具体条目、错误项目、正确信息与依据。
-- [申请下架](https://github.com/cnzotero/zotero-community/issues/new?template=request-delisting.yml)：名称、与项目的关系、理由。
-- [报告插件问题](https://github.com/cnzotero/zotero-community/issues/new?template=report-plugin-issue.yml)：先区分作者插件本身的问题与社区目录展示问题。
+`plugin/` 目录下社区插件代码采用 [MIT 许可证](plugin/LICENSE) 开源；目录内收录的各第三方插件分别遵循各自作者的开源协议。第三方素材与数据来源见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-普通申请在 Issue 中公开回复。请勿提交私人文库、账号信息或未公开论文；安全问题先看[安全说明](SECURITY.md)。
-
-## 参与贡献
-
-欢迎纠错、补教程、完善无障碍说明和提供经过核对的资料。请先阅读[贡献指南](CONTRIBUTING.md)与[行为准则](CODE_OF_CONDUCT.md)，说明来源、核对日期和未实测的部分。教程初稿仍需结合真机截图复核。
-
-## 许可证与第三方声明
-
-`plugin/` 下社区插件代码采用 [MIT 许可证](plugin/LICENSE)。该授权不自动覆盖整个站点仓库，也不覆盖目录内其他作者的插件；各插件遵循各自许可证。目录初始名单、摘要及其他第三方素材的来源见[第三方声明](THIRD_PARTY_NOTICES.md)。如需复用站点其他内容，请先确认相应授权。
-
-Zotero 是 Corporation for Digital Scholarship 的商标，本项目为社区自发运营的非官方项目，与 Zotero 官方无隶属关系。
+> Zotero 是 Corporation for Digital Scholarship 的商标。本站为社区自发运营的非官方开源项目，与 Zotero 官方无隶属关系。

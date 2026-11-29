@@ -482,7 +482,7 @@ function DownloadBox({ p }: { p: Plugin }) {
       <p className="data-note">
         不想手动下载 <code>.xpi</code>？安装开源的 <Link to="/plugin" className="inline-link">Zotero中文社区插件市场</Link>，直接在 Zotero 内核对来源并一键安装与更新。
       </p>
-      <details className="how">
+      <details className="how" data-nosnippet>
         <summary>怎么安装?</summary>
         <ol>
           <li>保存下载的 <code>.xpi</code> 文件,不要解压。</li>
@@ -556,6 +556,8 @@ export function PluginDetail() {
               </div>
             </div>
           </header>
+          <h2>简介</h2>
+          <p className="detail-summary">{p.summary}</p>
           <dl className="facts">
             <div><dt>最新版本</dt><dd>{p.latest ? `v${p.latest.version}` : "未获取到"}</dd></div>
             <div><dt>发布日期</dt><dd title={p.updated}>{p.updated ? `${p.updated}(${relativeTime(p.updated, now)})` : "未知"}</dd></div>
@@ -586,8 +588,6 @@ export function PluginDetail() {
           </section>
           <DownloadBox p={p} />
           <CadenceChart p={p} now={now} />
-          <h2>简介</h2>
-          <p className="detail-summary">{p.summary}</p>
           {p.tags && p.tags.length > 0 && (
             <p className="card-tags">{p.tags.map((t) => <span key={t} className="tag">{CATEGORY_LABEL[t]}</span>)}</p>
           )}
