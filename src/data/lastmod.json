@@ -1,5 +1,5 @@
 {
-  "/": {"hash":"e6fb0555496bdffa","lastmod":"2026-11-29"},
+  "/": {"hash":"9a527a5b572b4633","lastmod":"2026-11-29"},
   "/about": {"hash":"3ca40a2f95427f32","lastmod":"2026-11-27"},
   "/categories/ai": {"hash":"6ffce9fd563313dc","lastmod":"2026-11-26"},
   "/categories/attachment": {"hash":"509b3ecbb504652d","lastmod":"2026-11-26"},
@@ -20,7 +20,7 @@
   "/en/plugin": {"hash":"e38324327a86f41f","lastmod":"2026-11-29"},
   "/en/plugins": {"hash":"1a86097db75b988a","lastmod":"2026-11-29"},
   "/forum": {"hash":"663a47f7f929aa47","lastmod":"2026-11-27"},
-  "/guides": {"hash":"872647d9414ee825","lastmod":"2026-11-28"},
+  "/guides": {"hash":"4d10c136f6b3838a","lastmod":"2026-11-29"},
   "/guides/add-items": {"hash":"7e819ba7e243156e","lastmod":"2026-11-17"},
   "/guides/chinese-items": {"hash":"22015b059551089a","lastmod":"2026-11-17"},
   "/guides/chinese-metadata-fields": {"hash":"b242353dd03d792f","lastmod":"2026-11-17"},
@@ -59,6 +59,7 @@
   "/guides/zotero-latex-overleaf": {"hash":"761f51d88b99e8da","lastmod":"2026-11-27"},
   "/guides/zotero-migration-new-computer": {"hash":"db30eeb54a120b2d","lastmod":"2026-11-27"},
   "/guides/zotero-obsidian-workflow": {"hash":"c224df38ce7544a8","lastmod":"2026-11-27"},
+  "/guides/zotero-pdf-batch-rename": {"hash":"b018ff5e8a94a870","lastmod":"2026-11-30"},
   "/guides/zotero-pdf-bilingual-translate": {"hash":"b82bd2fbfa359693","lastmod":"2026-11-27"},
   "/guides/zotero-plugins-by-stage": {"hash":"27d8d8733bf13264","lastmod":"2026-11-27"},
   "/guides/zotero-plugins-safety-guide": {"hash":"d37975c1f90294e0","lastmod":"2026-11-27"},
