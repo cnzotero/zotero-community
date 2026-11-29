@@ -8,6 +8,11 @@ declare module "virtual:home-boards" {
   export default boards;
 }
 
+declare module "virtual:home-summary" {
+  const summary: import("./plugins/lib.ts").HomeSummary;
+  export default summary;
+}
+
 declare module "virtual:compat-index" {
   const index: { major: number; count: number }[];
   export default index;

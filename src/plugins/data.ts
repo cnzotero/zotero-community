@@ -4,7 +4,7 @@
 // 页面里不再各自过滤。
 import type { History } from "./charts-lib.ts";
 import type { DelistedData } from "./delisted.ts";
-import { compatIndex, homeBoards, type HomeBoards, type Plugin } from "./lib.ts";
+import { compatIndex, homeBoards, homeSummary, type HomeBoards, type HomeSummary, type Plugin } from "./lib.ts";
 import { currentZoteroMajor } from "./lifecycle.ts";
 import { topicIndex, type TopicIndexItem } from "./topics.ts";
 
@@ -16,6 +16,7 @@ export interface PluginData {
 let plugins: PluginData | null = null;
 let history: History | null = null;
 let boards: HomeBoards | null = null;
+let summary: HomeSummary | null = null;
 let compat: { major: number; count: number }[] | null = null;
 let topics: TopicIndexItem[] | null = null;
 let pending: Promise<PluginData> | null = null;
@@ -28,6 +29,7 @@ export function setServerData(d: { generatedAt: string; plugins: Plugin[]; histo
   plugins = { generatedAt: d.generatedAt, plugins: d.plugins };
   history = d.history;
   boards = homeBoards(d.plugins);
+  summary = homeSummary(d.plugins);
   compat = compatIndex(d.plugins);
   topics = topicIndex(d.plugins);
   delisted = d.delisted ?? { listed: d.plugins.length, current: currentZoteroMajor(d.plugins), records: [] };
@@ -38,6 +40,8 @@ export const cachedHistory = (): History | null => history;
 export const cachedDelisted = (): DelistedData | null => delisted;
 /** 预渲染时由注入数据算出的首页榜单;浏览器里为 null,改用构建期产出的小份数据。 */
 export const serverHomeBoards = (): HomeBoards | null => boards;
+/** 预渲染时由注入数据算出的首页概览统计;浏览器里为 null,改用构建期产出的小份数据。 */
+export const serverHomeSummary = (): HomeSummary | null => summary;
 /** 预渲染时由注入数据算出的版本兼容页目录;浏览器里为 null,改用构建期产出的小份数据。 */
 export const serverCompatIndex = (): { major: number; count: number }[] | null => compat;
 /** 预渲染时由注入数据算出的功能专题目录;浏览器里为 null,改用构建期产出的小份数据。 */
