@@ -1,6 +1,6 @@
 import { defineConfig, type Plugin as VitePlugin } from "vite";
 import react from "@vitejs/plugin-react";
-import { compatIndex, homeBoards } from "./src/plugins/lib.ts";
+import { compatIndex, homeBoards, homeSummary } from "./src/plugins/lib.ts";
 import { topicIndex } from "./src/plugins/topics.ts";
 import { BUILD_DATE_META, DELISTED_FILE, PLUGINS_FILE, buildDay, loadCatalog, type Catalog } from "./scripts/catalog.ts";
 
@@ -12,6 +12,7 @@ const DAY = buildDay();
  * 这里的每个模块都只看在架的插件:
  *   virtual:plugin-catalog  插件广场、分类页、版本页、详情页、数据看板用的数据(按需加载)
  *   virtual:home-boards     首页三个榜单(首页不必加载整份插件数据)
+ *   virtual:home-summary    首页在架总数与各分类数量
  *   virtual:compat-index    首页「按 Zotero 版本找插件」:各版本兼容页的版本号与插件数
  *   virtual:topic-index     首页「按功能找插件」:各功能专题页的名称与插件数
  *   virtual:delisted        下架记录页与收录规则页用的在架数与下架记录(不含下载地址)
@@ -20,6 +21,7 @@ function catalogModules(): VitePlugin {
   const make: Record<string, (c: Catalog) => unknown> = {
     "virtual:plugin-catalog": (c) => ({ generatedAt: c.generatedAt, plugins: c.listed }),
     "virtual:home-boards": (c) => homeBoards(c.listed),
+    "virtual:home-summary": (c) => homeSummary(c.listed),
     "virtual:compat-index": (c) => compatIndex(c.listed),
     "virtual:topic-index": (c) => topicIndex(c.listed),
     "virtual:delisted": (c) => c.delistedData,

@@ -452,6 +452,20 @@ export function homeBoards(list: Plugin[], n = HOME_BOARD_SIZE): HomeBoards {
   };
 }
 
+export interface HomeSummary {
+  listed: number;
+  categories: Record<CategoryKey, number>;
+}
+
+/** 首页概览统计(在架总数与各分类数量):只依赖在架名单,不受星标与下载波动影响。 */
+export function homeSummary(list: Plugin[]): HomeSummary {
+  const categories = Object.fromEntries(CATEGORIES.map((c) => [c.key, 0])) as Record<CategoryKey, number>;
+  for (const p of list) {
+    if (p.category in categories) categories[p.category] += 1;
+  }
+  return { listed: list.length, categories };
+}
+
 /** 按名称排列的全部插件(只比较字符编码,保证构建时与浏览器里顺序完全一致)。 */
 export function byNameStable(list: Plugin[]): Plugin[] {
   const key = (p: Plugin) => p.name.toLowerCase();
