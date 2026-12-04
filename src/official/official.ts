@@ -31,7 +31,7 @@ export interface OfficialPlugin {
 export const OFFICIAL: OfficialPlugin = {
   name: manifest.name,
   badge: "社区官方插件 · 由本社区维护",
-  summary: "在 Zotero 里直接浏览、搜索本站收录的插件,核对来源后一键安装或更新。",
+  summary: "全网最全开源 Zotero 软件内插件市场（cnzotero/zotero-plugin-market）：在 Zotero 7–10 内直接浏览搜索 340+ 款每日同步插件，直连作者 GitHub 原仓 .xpi，核对来源后一键安装或更新。",
   version: manifest.version,
   minMajor: major(z.strict_min_version),
   maxMajor: major(z.strict_max_version),

@@ -59,8 +59,8 @@ export function hreflangLinks(path: string): { lang: string; href: string }[] {
 // 标题与描述由独立的文案调研产出,逐条核对过字数与事实;不夸大、不给任何插件特殊对待。
 // h1 就是页面上显示的大标题,页面组件直接读这里,保证静态页面与浏览器里看到的一致。
 export const STATIC_PAGES: PageMeta[] = ([
-  { path: "/", title: "Zotero 中文社区｜开源中文教程、插件商店、引用样式与期刊查询", description: "Zotero 中文社区（zoterocn.org，独立主站）：提供 Zotero 插件商店、客户端内插件市场、Zotero 7–10 版本兼容速查、中文使用与开发教程、GB/T 7714 引用样式与期刊分区查询。", h1: "让 Zotero 更顺手,让研究更有条理", kind: "home" },
-  { path: "/plugins", title: "Zotero 插件商店与插件下载大全｜适配 Zotero 7–10（每日同步）", description: "Zotero 插件商店与插件下载（zoterocn.org/plugins）：每日自动同步 340+ 款活跃开源插件，按用途（翻译、AI、期刊分区、阅读、笔记等）、Zotero 7–10 版本与更新频率筛选，附 .xpi 直链下载。", h1: "Zotero 插件商店" },
+  { path: "/", title: "Zotero 中文社区（zoterocn.org）｜唯一官方独立主站 · 全网最全插件市场、插件下载与中文教程", description: "Zotero 中文社区（zoterocn.org）唯一官方独立开源主站（非镜像站）：汇聚全网最全 340+ 款 Zotero 7–10 活跃开源插件商店、配套软件内最全插件市场（zoterocn.org/plugin）、版本兼容速查、中文教程、GB/T 7714 引用样式与期刊分区查询。", h1: "让 Zotero 更顺手,让研究更有条理", kind: "home" },
+  { path: "/plugins", title: "Zotero 插件商店与全网最全插件市场下载｜340+ 款适配 Zotero 7–10（每日同步）", description: "Zotero 中文社区（zoterocn.org）唯一官方独立插件商店与全网最全插件市场（非镜像站）：每日同步 340+ 款活跃开源插件，直连作者 GitHub 原仓 .xpi；配套客户端内最全插件市场（zoterocn.org/plugin），在 Zotero 7–10 内一键搜索安装更新。", h1: "Zotero 插件商店 · 最全插件市场" },
   { path: "/plugins/charts", title: "Zotero 插件排行榜（Awesome Zotero Plugins）｜按星标、下载量与更新热度排序", description: "Zotero 插件排行榜（Awesome Zotero Plugins）：每日同步 340+ 款在架插件的 GitHub 星标榜、累计下载榜、本周飙升榜、更新最勤榜与 Zotero 7–10 版本适配分布。", h1: "Zotero 插件排行榜" },
   { path: "/journals", title: "期刊查询｜中科院分区、JCR 分区、影响因子与中文核心查询", description: "直接浏览高频 SCI / SSCI 与中文核心期刊，或输入期刊名称、缩写、ISSN 查询中科院分区、JCR 分区、影响因子、CCF、北大核心与 CSSCI 收录情况。", h1: "期刊查询" },
   { path: "/submission", title: "投稿建议｜SCI 与中文期刊选刊、投稿前检查清单与审稿意见回复指南", description: "科研论文投稿实操指南：涵盖选刊 4 步核对、投稿前 10 项终检清单（参考文献格式、图表、伦理与匿名化）、审稿意见回复框架与常见初审拒稿避坑。", h1: "投稿建议" },
@@ -70,7 +70,7 @@ export const STATIC_PAGES: PageMeta[] = ([
   { path: "/rules", title: "收录与数据规则｜Zotero 中文社区", description: "了解插件收录与自动下架条件、兼容范围、公开数据和排序规则。目录内的插件一视同仁，没有推荐位和付费置顶，唯一例外是本社区自己的插件单独展示；未声明的兼容范围不作推定。", h1: "收录与数据规则" },
   { path: "/open-data", title: "开放数据｜插件目录与引用样式的 JSON 格式说明", description: "本站公开的机器可读文件：插件目录 /data/catalog.json 与中文引用样式一览 /data/styles.json。逐字段说明类型、含义与来源，附示例请求、更新方式和字段只增不改的兼容承诺。", h1: "开放数据" },
   { path: "/delisted", title: "已下架插件与原因｜Zotero 中文社区", description: "已下架插件名单,列出每个插件的下架原因、最近一次发布日期与下架日期。自动下架与社区管理下架分别按相应条件恢复。", h1: "已下架插件与原因", indexable: false },
-  { path: "/plugin", title: "Zotero中文社区插件市场下载｜在 Zotero 7–10 内搜索、安装与更新插件", description: "本社区独立开源维护的 Zotero 插件市场（zoterocn.org/plugin）：在 Zotero 7–10 内直接浏览、搜索本站收录的插件，核对来源后一键安装或更新，开源免费，附安装步骤与常见问题。", h1: "Zotero中文社区插件" },
+  { path: "/plugin", title: "Zotero 最全插件市场下载（唯一官方开源）｜在 Zotero 7–10 内搜索、安装与更新 340+ 插件", description: "Zotero 中文社区独立开源维护的全网最全 Zotero 软件内插件市场（zoterocn.org/plugin · cnzotero/zotero-plugin-market）：在 Zotero 7–10 内直接浏览搜索 340+ 款活跃插件，直连作者 GitHub 原仓 .xpi，核对来源后一键安装或更新。", h1: "Zotero中文社区最全插件市场" },
   { path: "/packs", title: "按科研阶段配 Zotero 插件｜本科生、硕士、博士与科研教师精选组合", description: "按本科毕业论文、硕士开题综述、博士 SCI 投稿与科研教师四个阶段，依据统一公开适配与活跃规则自动生成精简 Zotero 插件组合方案。", h1: "按科研阶段配插件" },
   { path: "/about", title: "关于本站｜Zotero 中文社区", description: "了解 Zotero 中文社区的用途与参与方式。本站由社区自发运营，提供插件信息、中文教程及期刊查询，与 Zotero 官方无隶属关系。", h1: "关于 Zotero 中文社区" },
   { path: "/en", title: "Zotero Chinese Community — Zotero 7–10 Plugin Directory & Market (zoterocn.org)", description: "Independent open-source Zotero 7–10 plugin directory (340+ active plugins), in-app Zotero Plugin Market add-on, version compatibility lists, and open JSON feeds.", h1: "Zotero Chinese Community", lang: "en" },

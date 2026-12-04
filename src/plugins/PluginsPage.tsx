@@ -322,18 +322,20 @@ export function PluginsList() {
 
   return (
     <section className="section">
-      <PageHero kind="hero" title={pageMeta("/plugins").h1} lead="Zotero 中文社区插件商店（插件广场）：每日同步 340+ 款活跃开源 Zotero 插件，按用途、Zotero 7–10 版本与更新时间筛选。">
+      <PageHero kind="hero" title={pageMeta("/plugins").h1} lead="Zotero 中文社区（zoterocn.org）唯一官方独立开源插件商店（非任何站点镜像）：每日同步全网最全 340+ 款活跃 Zotero 7–10 插件，全部直连作者 GitHub 原仓 .xpi；推荐先装配套软件内最全插件市场（zoterocn.org/plugin），直接在 Zotero 里一键搜索、核对来源并安装更新。">
         {loaded.state === "ready" && loaded.data.generatedAt && (
           <>
             <time dateTime={loaded.data.generatedAt} className="hero-link">数据更新于 {loaded.data.generatedAt}</time>
             <span className="hero-sep"> · </span>
           </>
         )}
+        <Link to="/plugin" className="inline-link hero-link">安装软件内最全插件市场</Link>
+        <span className="hero-sep"> · </span>
         <Link to="/plugins/charts" className="inline-link hero-link">插件排行榜</Link>
         <span className="hero-sep"> · </span>
         <Link to="/rules" className="inline-link hero-link">收录规则</Link>
         <span className="hero-sep"> · </span>
-        <Link to="/guides/install-plugins" className="inline-link hero-link">Zotero 插件安装教程</Link>
+        <Link to="/guides/zotero-plugin-market-install" className="inline-link hero-link">插件市场安装教程</Link>
       </PageHero>
       {/* 社区官方插件单独展示,不在下面的目录里,不参与筛选、排序与计数 */}
       <OfficialBox />
