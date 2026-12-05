@@ -322,7 +322,7 @@ export function PluginsList() {
 
   return (
     <section className="section">
-      <PageHero kind="hero" title={pageMeta("/plugins").h1} lead="Zotero 中文社区（zoterocn.org）唯一官方独立开源插件商店（非任何站点镜像）：每日同步全网最全 340+ 款活跃 Zotero 7–10 插件，全部直连作者 GitHub 原仓 .xpi；推荐先装配套软件内最全插件市场（zoterocn.org/plugin），直接在 Zotero 里一键搜索、核对来源并安装更新。">
+      <PageHero kind="hero" title={pageMeta("/plugins").h1} lead="汇聚全网 340+ 款精选 Zotero 插件，一站覆盖文献下载、PDF 全文翻译、AI 辅助精读、期刊分区显示与笔记同步；推荐安装软件内插件市场（zoterocn.org/plugin），在 Zotero 里一键搜索、安装与更新。">
         {loaded.state === "ready" && loaded.data.generatedAt && (
           <>
             <time dateTime={loaded.data.generatedAt} className="hero-link">数据更新于 {loaded.data.generatedAt}</time>
