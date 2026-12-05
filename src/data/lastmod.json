@@ -1,5 +1,5 @@
 {
-  "/": {"hash":"ae2d64f383310ccc","lastmod":"2026-12-05"},
+  "/": {"hash":"84180793f8ef29fa","lastmod":"2026-12-05"},
   "/about": {"hash":"3ca40a2f95427f32","lastmod":"2026-11-27"},
   "/categories/ai": {"hash":"6ffce9fd563313dc","lastmod":"2026-11-26"},
   "/categories/attachment": {"hash":"509b3ecbb504652d","lastmod":"2026-11-26"},
@@ -20,7 +20,7 @@
   "/en/plugin": {"hash":"e38324327a86f41f","lastmod":"2026-11-29"},
   "/en/plugins": {"hash":"a15fe25035acad3a","lastmod":"2026-12-03"},
   "/forum": {"hash":"663a47f7f929aa47","lastmod":"2026-11-27"},
-  "/guides": {"hash":"3ee33251b1678453","lastmod":"2026-12-05"},
+  "/guides": {"hash":"5f799537ee64244b","lastmod":"2026-12-05"},
   "/guides/add-items": {"hash":"7e819ba7e243156e","lastmod":"2026-11-17"},
   "/guides/chinese-items": {"hash":"22015b059551089a","lastmod":"2026-11-17"},
   "/guides/chinese-metadata-fields": {"hash":"b242353dd03d792f","lastmod":"2026-11-17"},
@@ -52,6 +52,7 @@
   "/guides/word-insert-citations": {"hash":"0160aac298de8352","lastmod":"2026-11-17"},
   "/guides/word-switch-style": {"hash":"6391abd7cb558d1a","lastmod":"2026-11-17"},
   "/guides/zotero-ai-plugins-guide": {"hash":"9200a002f3707d05","lastmod":"2026-11-27"},
+  "/guides/zotero-caj-to-pdf-guide": {"hash":"ab34ef6cd6037ca4","lastmod":"2026-12-06"},
   "/guides/zotero-citation-superscript-merge": {"hash":"9ec84d60104bbd13","lastmod":"2026-12-03"},
   "/guides/zotero-connector-troubleshoot": {"hash":"4284913824d89c97","lastmod":"2026-11-29"},
   "/guides/zotero-download-install-faq": {"hash":"2be2f1ec7f15a2f0","lastmod":"2026-11-27"},
