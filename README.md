@@ -4,11 +4,11 @@
   <img alt="Zotero 中文社区：有序整理的学术工具与教程" src="docs/assets/readme-banner-light.png">
 </picture>
 
-# Zotero 中文社区（zoterocn.org）
+# Zotero 插件市场与中文社区（zoterocn.org）
 
 **简体中文** | [English Documentation (README_EN.md)](README_EN.md) | [💬 社区讨论区 (Discussions)](https://github.com/cnzotero/zotero-community/discussions)
 
-独立、开源、透明的 Zotero 7–10 中文社区：集中提供 **340+ 款在架插件商店**、**客户端内开源插件市场**、**Zotero 7 / 8 / 9 / 10 版本兼容速查**、**GB/T 7714 等中文引用样式指南**、**期刊分区查询**与 **45+ 篇中文实操教程**。
+独立、开源、透明的 **Zotero 插件**导航与 Zotero 7–10 中文社区（唯一官方独立主站 [zoterocn.org](https://zoterocn.org)，非镜像站）：集中提供 **340+ 款每日同步的 Zotero 插件下载**、**客户端内开源 Zotero 插件市场**、**Zotero 7 / 8 / 9 / 10 版本兼容速查**、**GB/T 7714 等中文引用样式指南**、**期刊分区查询**与 **53+ 篇中文实操教程**。
 
 > **English Summary:** Zotero Chinese Community (`zoterocn.org`) is an independent, non-official community hub and MIT-licensed in-app **Plugin Market** ([cnzotero/zotero-plugin-market](https://github.com/cnzotero/zotero-plugin-market)) for Zotero 7–10. It provides a daily-synced directory of 340+ active plugins, Zotero 10 compatibility lookup, Chinese guides, official CSL style guides, and open JSON feeds (`/data/catalog.json`). See [README_EN.md](README_EN.md) or [zoterocn.org/en](https://zoterocn.org/en).
 
@@ -36,7 +36,8 @@
 | 升级前核对兼容版本 | [Zotero 10 兼容清单](https://zoterocn.org/compat/zotero-10) · [Zotero 8 兼容清单](https://zoterocn.org/compat/zotero-8) |
 | 安装与切换 GB/T 7714 等中文引用样式 | [引用样式总览与 13 个官方样式指南](https://zoterocn.org/styles) |
 | 查询中科院分区、JCR 分区、影响因子与中文核心 | [在线期刊查询](https://zoterocn.org/journals) |
-| 学习安装、同步备份、Word/WPS 排错与插件开发 | [中文使用教程（45+ 篇）](https://zoterocn.org/guides) |
+| 学习安装、同步备份、Word/WPS 排错与插件开发 | [中文使用教程（53+ 篇）](https://zoterocn.org/guides) |
+| Zotero 批量下载知网论文与排错、CAJ 转 PDF 挂载 | [Zotero 下载知网论文指南](https://zoterocn.org/guides/zotero-download-papers-cnki) · [知网 CAJ 转 PDF 指南](https://zoterocn.org/guides/zotero-caj-to-pdf-guide) |
 
 ## 开放数据与透明规则
 
