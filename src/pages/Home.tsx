@@ -188,7 +188,7 @@ export function Home() {
               )}
             </h1>
             <p className="hero-lead">
-              面向 Zotero 7–10 的全透明开源中文社区：每日同步在架插件与兼容声明，配套桌面端内置插件市场，一站式提供系统中文教程、GB/T 7714 引用样式与中外期刊分区查询。
+              汇聚全网 340+ 款精选 Zotero 插件，一站覆盖文献下载、PDF 全文翻译、AI 辅助精读与综述写作、中科院/JCR 期刊分区查询及 GB/T 7714 国标引用样式，让学术研究事半功倍。
             </p>
             <form onSubmit={submit} role="search" className="hero-search home-search-bar">
               <span className="home-search-icon" aria-hidden="true"><SearchLensIcon size={19} /></span>

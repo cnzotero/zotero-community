@@ -8,7 +8,7 @@
 
 **简体中文** | [English Documentation (README_EN.md)](README_EN.md) | [💬 社区讨论区 (Discussions)](https://github.com/cnzotero/zotero-community/discussions)
 
-独立、开源、透明的 **Zotero 插件**导航与 Zotero 7–10 中文社区（唯一官方独立主站 [zoterocn.org](https://zoterocn.org)，非镜像站）：集中提供 **340+ 款每日同步的 Zotero 插件下载**、**客户端内开源 Zotero 插件市场**、**Zotero 7 / 8 / 9 / 10 版本兼容速查**、**GB/T 7714 等中文引用样式指南**、**期刊分区查询**与 **53+ 篇中文实操教程**。
+**Zotero 中文社区（[zoterocn.org](https://zoterocn.org)）**汇聚全网 **340+ 款精选 Zotero 插件**，一站覆盖**文献下载与知网论文抓取**、**PDF 全文双语翻译**、**AI 辅助精读与综述写作**、**中科院/JCR 期刊分区查询**、**GB/T 7714 国标引用样式**与 **53+ 篇中文科研实战教程**，配套客户端内插件市场一键安装与更新。
 
 > **English Summary:** Zotero Chinese Community (`zoterocn.org`) is an independent, non-official community hub and MIT-licensed in-app **Plugin Market** ([cnzotero/zotero-plugin-market](https://github.com/cnzotero/zotero-plugin-market)) for Zotero 7–10. It provides a daily-synced directory of 340+ active plugins, Zotero 10 compatibility lookup, Chinese guides, official CSL style guides, and open JSON feeds (`/data/catalog.json`). See [README_EN.md](README_EN.md) or [zoterocn.org/en](https://zoterocn.org/en).
 
