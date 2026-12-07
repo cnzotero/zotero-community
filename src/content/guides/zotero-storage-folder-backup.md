@@ -26,7 +26,7 @@ Zotero 默认把所有文献题录保存在本机数据目录根目录的 **`zot
 不同操作系统的默认路径略有差异，不需要记死路径，直接在软件里一键打开最稳妥：
 
 1. 打开 Zotero 桌面端 → 顶部菜单进入 **设置（Preferences / Settings）→ 高级（Advanced）→ 文件和文件夹（Files and Folders）**；
-2. 点击 **「打开数据目录（Show Data Directory）」**，系统资源管理器/访达会直接弹出你的真实数据文件夹（默认常见位置为 Windows `C:\Users\<用户名>\Zotero\` 或 macOS `/Users/<用户名>/Zotero/`）；
+2. 点击 **「打开数据目录（Show Data Directory）」**，系统资源管理器/访达会直接弹出你的真实数据文件夹（默认常见位置为 Windows `C:\Users\<用户名>\Zotero\` 或 macOS `~/Zotero/`）；
 3. 进入目录后，只需要认准最关键的两样东西：
    - **`zotero.sqlite`**：核心题录、分类树、标签、笔记与内置 PDF 批注全部记录在这里；
    - **`storage/`**：你通过浏览器或拖拽存进来的全部 `.pdf` 文件，按每条附件对应的 8 位随机文件夹存放。
