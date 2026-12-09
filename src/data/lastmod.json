@@ -1,5 +1,5 @@
 {
-  "/": {"hash":"9f55aec63d182624","lastmod":"2026-12-08"},
+  "/": {"hash":"884dc79a74678f3a","lastmod":"2026-12-09"},
   "/about": {"hash":"3ca40a2f95427f32","lastmod":"2026-11-27"},
   "/categories/ai": {"hash":"6ffce9fd563313dc","lastmod":"2026-11-26"},
   "/categories/attachment": {"hash":"509b3ecbb504652d","lastmod":"2026-11-26"},
@@ -20,7 +20,7 @@
   "/en/plugin": {"hash":"e38324327a86f41f","lastmod":"2026-11-29"},
   "/en/plugins": {"hash":"e187af6682ab9b38","lastmod":"2026-12-08"},
   "/forum": {"hash":"663a47f7f929aa47","lastmod":"2026-11-27"},
-  "/guides": {"hash":"3cb5f2112b3eba8c","lastmod":"2026-12-08"},
+  "/guides": {"hash":"4fa5d115875545e6","lastmod":"2026-12-09"},
   "/guides/add-items": {"hash":"7e819ba7e243156e","lastmod":"2026-11-17"},
   "/guides/chinese-items": {"hash":"22015b059551089a","lastmod":"2026-11-17"},
   "/guides/chinese-metadata-fields": {"hash":"b242353dd03d792f","lastmod":"2026-11-17"},
@@ -71,6 +71,7 @@
   "/guides/zotero-plugins-safety-guide": {"hash":"d37975c1f90294e0","lastmod":"2026-11-27"},
   "/guides/zotero-safe-mode-troubleshoot": {"hash":"e8939951f2ad0376","lastmod":"2026-12-01"},
   "/guides/zotero-storage-folder-backup": {"hash":"7fce4a89e874305c","lastmod":"2026-12-07"},
+  "/guides/zotero-translate-plugins-bilingual-setup": {"hash":"419b611e0ba940d5","lastmod":"2026-12-10"},
   "/guides/zotero-upgrade-plugin-incompatible": {"hash":"d2f29b156056d68f","lastmod":"2026-11-27"},
   "/guides/zotero-vs-endnote-noteexpress-compare": {"hash":"668a96150ca74896","lastmod":"2026-12-09"},
   "/guides/zotero-webdav-sync": {"hash":"b89904f888df413c","lastmod":"2026-11-27"},
