@@ -1,5 +1,5 @@
 {
-  "/": {"hash":"884dc79a74678f3a","lastmod":"2026-12-09"},
+  "/": {"hash":"18e761e389494a05","lastmod":"2026-12-10"},
   "/about": {"hash":"3ca40a2f95427f32","lastmod":"2026-11-27"},
   "/categories/ai": {"hash":"6ffce9fd563313dc","lastmod":"2026-11-26"},
   "/categories/attachment": {"hash":"509b3ecbb504652d","lastmod":"2026-11-26"},
@@ -20,7 +20,7 @@
   "/en/plugin": {"hash":"e38324327a86f41f","lastmod":"2026-11-29"},
   "/en/plugins": {"hash":"58870052b34da5b4","lastmod":"2026-12-09"},
   "/forum": {"hash":"663a47f7f929aa47","lastmod":"2026-11-27"},
-  "/guides": {"hash":"4fa5d115875545e6","lastmod":"2026-12-09"},
+  "/guides": {"hash":"14d9f30b36f82ee8","lastmod":"2026-12-10"},
   "/guides/add-items": {"hash":"7e819ba7e243156e","lastmod":"2026-11-17"},
   "/guides/chinese-items": {"hash":"22015b059551089a","lastmod":"2026-11-17"},
   "/guides/chinese-metadata-fields": {"hash":"b242353dd03d792f","lastmod":"2026-11-17"},
@@ -58,6 +58,7 @@
   "/guides/zotero-connector-troubleshoot": {"hash":"4284913824d89c97","lastmod":"2026-11-29"},
   "/guides/zotero-download-install-faq": {"hash":"2be2f1ec7f15a2f0","lastmod":"2026-11-27"},
   "/guides/zotero-download-papers-cnki": {"hash":"1e58e791ac12fa00","lastmod":"2026-12-05"},
+  "/guides/zotero-essential-plugins-market-pack-2026": {"hash":"57f5599463b0efcb","lastmod":"2026-12-11"},
   "/guides/zotero-ipad-mobile-sync": {"hash":"7ad00b8b8e380ba7","lastmod":"2026-11-27"},
   "/guides/zotero-journal-ranking-column": {"hash":"c352007cb8347500","lastmod":"2026-11-27"},
   "/guides/zotero-latex-overleaf": {"hash":"761f51d88b99e8da","lastmod":"2026-11-27"},
