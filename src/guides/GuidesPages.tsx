@@ -32,6 +32,7 @@ function BlockView({ b, headingId, highlight }: { b: Block; headingId?: string; 
   if (b.t === "h2") return <>{headingId ? <span id={headingId} className="toc-anchor" /> : null}<h2><InlineView inline={b.inline} /></h2></>;
   if (b.t === "h3") return <h3><InlineView inline={b.inline} /></h3>;
   if (b.t === "p") return <p className={highlight ? "callout-lead" : undefined}><InlineView inline={b.inline} /></p>;
+  if (b.t === "image") return <p><img src={b.src} alt={b.alt} loading="lazy" style={{ maxWidth: "100%", height: "auto" }} /></p>;
   if (b.t === "quote") return <blockquote><InlineView inline={b.inline} /></blockquote>;
   if (b.t === "code") return <pre className="codeblock"><code>{b.v}</code></pre>;
   const items = b.items.map((it, i) => <li key={i}><InlineView inline={it} /></li>);

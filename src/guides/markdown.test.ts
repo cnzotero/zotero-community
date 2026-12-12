@@ -41,6 +41,13 @@ test("HTML 输出全部转义,没有可执行内容", () => {
   assert.match(html, /<pre><code>&lt;b&gt;&amp;&lt;\/b&gt;<\/code><\/pre>/);
 });
 
+test("独立站内配图被渲染，替代文字经转义，站外来源不嵌入", () => {
+  const image = '![核对 "<版本>"](/images/guides/checklist.png)';
+  const html = blocksToHtml(parseBlocks(image));
+  assert.match(html, /<img src="\/images\/guides\/checklist\.png" alt="核对 &quot;&lt;版本&gt;&quot;"/);
+  assert.doesNotMatch(blocksToHtml(parseBlocks("![参考](https://example.org/checklist.png)")), /<img/);
+});
+
 test("文件头:分类取固定值;不认识的字段忽略不报错;分类写错直接报错", () => {
   const fm = (extra: string) => `---\ntitle: "T"\nslug: "a"\norder: 300\n${extra}\n---\n正文`;
   assert.equal(parseFrontmatter(fm('category: "styles"')).meta.category, "styles");
@@ -89,7 +96,7 @@ test("真实教程文稿:站内链接都能打开(教程链接指向已有文章
   const slugs = new Set(srcs.map((s) => parseArticle(s).slug));
   for (const src of srcs) {
     const a = parseArticle(src);
-    const links = a.blocks.flatMap((b) => (b.t === "ul" || b.t === "ol" ? b.items.flat() : b.t === "code" ? [] : b.inline)).filter((x) => x.t === "link");
+    const links = a.blocks.flatMap((b) => (b.t === "ul" || b.t === "ol" ? b.items.flat() : b.t === "code" || b.t === "image" ? [] : b.inline)).filter((x) => x.t === "link");
     for (const l of links) {
       if (l.t !== "link" || l.external) continue;
       const g = /^\/guides\/([a-z0-9-]+)$/.exec(l.href);
