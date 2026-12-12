@@ -1,5 +1,5 @@
 // 教程用的小型 Markdown 解析:只支持教程实际用到的语法(标题、段落、列表、代码块、引用、
-// 行内代码/加粗/链接)。不使用 innerHTML:浏览器里转成 React 元素,构建时转成已转义的 HTML 字符串。
+// 站内配图、行内代码/加粗/链接)。不使用 innerHTML:浏览器里转成 React 元素,构建时转成已转义的 HTML 字符串。
 // 链接只允许 http(s) 与站内路径,其余一律当普通文字,杜绝 javascript: 之类的注入。
 // HTML 注释(<!-- 截图:... -->,给贡献者的拍摄清单)只留在文稿里,不进页面。
 import { isGuideCategory, type GuideCategory } from "./categories.ts";
@@ -31,6 +31,7 @@ export type Block =
   | { t: "ul"; items: Inline[][] }
   | { t: "ol"; items: Inline[][] }
   | { t: "quote"; inline: Inline[] }
+  | { t: "image"; src: string; alt: string }
   | { t: "code"; lang: string; v: string };
 
 export interface Article extends Frontmatter {
@@ -131,6 +132,13 @@ export function parseBlocks(body: string): Block[] {
       i++; // 注释结束行
       continue;
     }
+    const image = /^!\[([^\]]+)\]\((\/images\/guides\/[a-z0-9-]+\.(?:png|jpg|webp))\)$/.exec(line.trim());
+    if (image) {
+      flush();
+      blocks.push({ t: "image", src: image[2], alt: image[1] });
+      i++;
+      continue;
+    }
     const h = /^(#{1,3})\s+(.*)$/.exec(line);
     if (h) {
       flush();
@@ -198,6 +206,7 @@ export function blocksToHtml(blocks: Block[]): string {
   return blocks.map((b) => {
     if (b.t === "h2" || b.t === "h3") return `<${b.t}>${inlineToHtml(b.inline)}</${b.t}>`;
     if (b.t === "p") return `<p>${inlineToHtml(b.inline)}</p>`;
+    if (b.t === "image") return `<p><img src="${esc(b.src)}" alt="${esc(b.alt)}" loading="lazy" style="max-width:100%;height:auto" /></p>`;
     if (b.t === "quote") return `<blockquote>${inlineToHtml(b.inline)}</blockquote>`;
     if (b.t === "code") return `<pre><code>${esc(b.v)}</code></pre>`;
     return `<${b.t}>${b.items.map((it: Inline[]) => `<li>${inlineToHtml(it)}</li>`).join("")}</${b.t}>`;
@@ -206,6 +215,6 @@ export function blocksToHtml(blocks: Block[]): string {
 
 /** 字数(汉字按 1 个,英文单词按 1 个),用来估算阅读时间。 */
 export function wordCount(blocks: Block[]): number {
-  const text = blocks.map((b) => (b.t === "ul" || b.t === "ol" ? b.items.map(textOf).join(" ") : b.t === "code" ? "" : textOf(b.inline))).join(" ");
+  const text = blocks.map((b) => (b.t === "ul" || b.t === "ol" ? b.items.map(textOf).join(" ") : b.t === "code" ? "" : b.t === "image" ? b.alt : textOf(b.inline))).join(" ");
   return (text.match(/[一-鿿]/g) ?? []).length + (text.replace(/[一-鿿]/g, " ").match(/[A-Za-z0-9]+/g) ?? []).length;
 }
