@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import data from "../data/plugins.json" with { type: "json" };
 import { CATEGORIES, type Plugin } from "../plugins/lib.ts";
-import { categoryMeta, categoryTopic, topicMeta, topicPath } from "./pages.ts";
+import { categoryMeta, categoryTopic, pluginMeta, topicMeta, topicPath } from "./pages.ts";
 import { TOPICS, topicList } from "../plugins/topics.ts";
 
 const PLUGINS = (data as unknown as { plugins: Plugin[] }).plugins;
@@ -50,4 +50,10 @@ test("专题页标题:数量与数据一致,描述不超长,路径与专题键�
   }
   assert.equal(categoryTopic("自动化与 MCP"), "Zotero 自动化与 MCP 插件");
   assert.equal(topicMeta("nope", PLUGINS), null);
+});
+
+test("详情页只在插件名称明确是翻译工具时才使用翻译标题，保留同名消歧", () => {
+  const item = { ...PLUGINS[0], name: "Translate for Zotero", category: "reading" as const };
+  assert.match(pluginMeta(item, true).title, /Translate for Zotero\(.+\)｜Zotero 翻译插件/);
+  assert.match(pluginMeta({ ...item, name: "Reader", summary: "批注、复制与翻译" }).title, /Zotero 阅读插件/);
 });

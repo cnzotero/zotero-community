@@ -2,7 +2,7 @@
 // 预渲染脚本(构建时)和前端路由(浏览器里切换页面时)共用这一份,保证两边一致。
 import { CATEGORIES, authorOf, cadenceText, compatSummary, downloadsText, formatStars, groupFacts, type Plugin } from "../plugins/lib.ts";
 
-import { topicList, topicOf } from "../plugins/topics.ts";
+import { matchesTopic, topicList, topicOf } from "../plugins/topics.ts";
 import { packOf } from "../plugins/packs.ts";
 import { styleDetailPath, type OfficialStyle } from "../content/style-pages.ts";
 import categoryCopy from "../content/category-copy.json" with { type: "json" };
@@ -59,8 +59,8 @@ export function hreflangLinks(path: string): { lang: string; href: string }[] {
 // 标题与描述由独立的文案调研产出,逐条核对过字数与事实;不夸大、不给任何插件特殊对待。
 // h1 就是页面上显示的大标题,页面组件直接读这里,保证静态页面与浏览器里看到的一致。
 export const STATIC_PAGES: PageMeta[] = ([
-  { path: "/", title: "Zotero 中文社区（zoterocn.org）｜Zotero 插件市场、文献下载、PDF 全文翻译与 AI 科研工具", description: "Zotero 中文社区（zoterocn.org）：汇聚全网 340+ 款精选 Zotero 插件，涵盖文献下载、知网论文抓取、PDF 全文翻译、AI 辅助读论文与写作、期刊分区查询及 GB/T 7714 国标引用样式，配套软件内插件市场一键安装。", h1: "让 Zotero 更顺手,让研究更有条理", kind: "home" },
-  { path: "/plugins", title: "Zotero 插件商店与插件下载｜文献下载、PDF 全文翻译、AI 辅助 340+ 插件", description: "一站浏览与下载全网 340+ 款精选 Zotero 插件：覆盖知网与外文文献下载、PDF 全文双语翻译、AI 辅助精读、期刊分区显示、笔记双链与 GB/T 7714 引用排版，支持按用途筛选或通过软件内插件市场一键安装。", h1: "Zotero 插件商店 · 最全插件市场" },
+  { path: "/", title: "Zotero 中文社区｜插件下载、中文教程与引用样式", description: "在 Zotero 中文社区按版本查找插件，阅读安装、论文翻译、中文元数据与文献管理教程，查询期刊分区和 GB/T 7714 引用样式。", h1: "让 Zotero 更顺手,让研究更有条理", kind: "home" },
+  { path: "/plugins", title: "Zotero 插件下载与插件商店｜按用途和版本选插件", description: "按 Zotero 版本筛选翻译、阅读、文献管理和引用插件。查看作者、兼容范围和更新记录，从作者发布页下载 .xpi，按图文教程在 Zotero 中安装。", h1: "Zotero 插件商店与插件下载" },
   { path: "/plugins/charts", title: "Zotero 插件排行榜（Awesome Zotero Plugins）｜按星标、下载量与更新热度排序", description: "Zotero 插件排行榜（Awesome Zotero Plugins）：每日同步 340+ 款在架插件的 GitHub 星标榜、累计下载榜、本周飙升榜、更新最勤榜与 Zotero 7–10 版本适配分布。", h1: "Zotero 插件排行榜" },
   { path: "/journals", title: "期刊查询｜中科院分区、JCR 分区、影响因子与中文核心查询", description: "直接浏览高频 SCI / SSCI 与中文核心期刊，或输入期刊名称、缩写、ISSN 查询中科院分区、JCR 分区、影响因子、CCF、北大核心与 CSSCI 收录情况。", h1: "期刊查询" },
   { path: "/submission", title: "投稿建议｜SCI 与中文期刊选刊、投稿前检查清单与审稿意见回复指南", description: "科研论文投稿实操指南：涵盖选刊 4 步核对、投稿前 10 项终检清单（参考文献格式、图表、伦理与匿名化）、审稿意见回复框架与常见初审拒稿避坑。", h1: "投稿建议" },
@@ -70,7 +70,7 @@ export const STATIC_PAGES: PageMeta[] = ([
   { path: "/rules", title: "收录与数据规则｜Zotero 中文社区", description: "了解插件收录与自动下架条件、兼容范围、公开数据和排序规则。目录内的插件一视同仁，没有推荐位和付费置顶，唯一例外是本社区自己的插件单独展示；未声明的兼容范围不作推定。", h1: "收录与数据规则" },
   { path: "/open-data", title: "开放数据｜插件目录与引用样式的 JSON 格式说明", description: "本站公开的机器可读文件：插件目录 /data/catalog.json 与中文引用样式一览 /data/styles.json。逐字段说明类型、含义与来源，附示例请求、更新方式和字段只增不改的兼容承诺。", h1: "开放数据" },
   { path: "/delisted", title: "已下架插件与原因｜Zotero 中文社区", description: "已下架插件名单,列出每个插件的下架原因、最近一次发布日期与下架日期。自动下架与社区管理下架分别按相应条件恢复。", h1: "已下架插件与原因", indexable: false },
-  { path: "/plugin", title: "Zotero 插件市场下载｜一键安装文献下载、PDF 翻译、AI 辅助 340+ 插件", description: "Zotero 中文社区官方软件内插件市场（zoterocn.org/plugin）：在 Zotero 内直接搜索、筛选并一键安装更新 340+ 款精选插件，一站配齐文献下载、PDF 全文翻译、AI 辅助阅读与期刊分区工具。", h1: "Zotero中文社区最全插件市场" },
+  { path: "/plugin", title: "Zotero 插件市场｜在桌面端搜索、安装和更新插件", description: "安装 Zotero 中文社区维护的开源插件市场，在文库中按版本和用途查找插件。安装或更新前可核对作者、来源和版本。", h1: "Zotero 桌面端插件市场" },
   { path: "/packs", title: "按科研阶段配 Zotero 插件｜本科生、硕士、博士与科研教师精选组合", description: "按本科毕业论文、硕士开题综述、博士 SCI 投稿与科研教师四个阶段，依据统一公开适配与活跃规则自动生成精简 Zotero 插件组合方案。", h1: "按科研阶段配插件" },
   { path: "/about", title: "关于本站｜Zotero 中文社区", description: "了解 Zotero 中文社区的用途与参与方式。本站由社区自发运营，提供插件信息、中文教程及期刊查询，与 Zotero 官方无隶属关系。", h1: "关于 Zotero 中文社区" },
   { path: "/en", title: "Zotero Chinese Community — Zotero 7–10 Plugin Directory & Market (zoterocn.org)", description: "Independent open-source Zotero 7–10 plugin directory (340+ active plugins), in-app Zotero Plugin Market add-on, version compatibility lists, and open JSON feeds.", h1: "Zotero Chinese Community", lang: "en" },
@@ -99,11 +99,15 @@ export function duplicateNames(list: Plugin[]): Set<string> {
 
 export function pluginMeta(p: Plugin, dup = false): PageMeta {
   const compat = compatSummary(p).text;
+  const translation = topicOf("translate");
+  // 名称明确指向翻译时才改用该用途。仅在简介里提到翻译的多功能插件保留原分类。
+  const purpose = translation && matchesTopic({ name: p.name, summary: "" }, translation)
+    ? translation.label : CAT[p.category] ?? "";
   // 动态字段缺失就整句省略,不填 0、不猜测;星标只是热度,不代表质量
   const facts = [`${formatStars(p.stars)} 星标`, p.cadence ? cadenceText(p) : null, downloadsText(p)].filter(Boolean).join(",");
   return {
     path: `/plugins/${p.id}`,
-    title: `${p.name}${dup ? `(${p.id})` : ""}｜Zotero ${CAT[p.category] ?? ""}插件`,
+    title: `${p.name}${dup ? `(${p.id})` : ""}｜Zotero ${purpose}插件`,
     description: `${p.summary} 作者 ${authorOf(p.id)}。适配范围:${compat}。${facts ? facts + "。" : ""}查看发布记录与下载入口。`.slice(0, 200),
     h1: p.name,
     kind: "plugin",

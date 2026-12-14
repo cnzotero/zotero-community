@@ -22,6 +22,7 @@ export function OfficialPluginPage() {
         <Link to="/en/plugin" className="inline-link">English</Link>
       </p>
 
+      <p>只想下载一个插件？可以直接去<Link to="/plugins" className="inline-link">网页插件商店</Link>选取安装包，再按<Link to="/guides/install-plugins" className="inline-link">从文件安装教程</Link>操作。</p>
       <h2>它能做什么</h2>
       <ul>
         <li>在 Zotero 里直接浏览本站插件广场收录的 340+ 款在架活跃插件,按名称、简介或作者搜索,按用途分类筛选。</li>

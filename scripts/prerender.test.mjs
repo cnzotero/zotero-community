@@ -311,6 +311,13 @@ test("功能专题页:只为在架插件不少于 3 款的专题生成,成员按
   const { dir, entries } = await run(plugins);
   const sm = readFileSync(join(dir, "sitemap.xml"), "utf8");
   const llms = readFileSync(join(dir, "llms.txt"), "utf8");
+  assert.ok(read(dir, "/plugins").includes('href="/guides/install-plugins"'));
+  assert.ok(read(dir, "/plugin").includes('href="/plugins"'));
+  const detail = read(dir, "/plugins/p/one");
+  assert.ok(detail.includes('href="/guides/install-plugins"'));
+  assert.ok(detail.includes('href="/guides/zotero-translate-plugins-bilingual-setup"'));
+  assert.ok(detail.includes('href="/guides/zotero-translate-plugin-export-annotations"'));
+  assert.ok(!read(dir, "/plugins/r/none").includes('href="/guides/zotero-translate-plugin-export-annotations"'));
   const path = "/topics/translate";
   assert.ok(entries.some((e) => e.path === path));
   assert.ok(sm.includes(`<loc>https://zoterocn.org${path}</loc>`));

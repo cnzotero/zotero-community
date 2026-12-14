@@ -322,14 +322,16 @@ export function PluginsList() {
 
   return (
     <section className="section">
-      <PageHero kind="hero" title={pageMeta("/plugins").h1} lead="汇聚全网 340+ 款精选 Zotero 插件，一站覆盖文献下载、PDF 全文翻译、AI 辅助精读、期刊分区显示与笔记同步；推荐安装软件内插件市场（zoterocn.org/plugin），在 Zotero 里一键搜索、安装与更新。">
+      <PageHero kind="hero" title={pageMeta("/plugins").h1} lead="先选 Zotero 版本，再按用途查找插件。下载前核对作者和兼容范围，保存扩展名为 .xpi 的安装包，在 Zotero 插件管理器中选择从文件安装。">
         {loaded.state === "ready" && loaded.data.generatedAt && (
           <>
             <time dateTime={loaded.data.generatedAt} className="hero-link">数据更新于 {loaded.data.generatedAt}</time>
             <span className="hero-sep"> · </span>
           </>
         )}
-        <Link to="/plugin" className="inline-link hero-link">安装软件内最全插件市场</Link>
+        <Link to="/guides/install-plugins" className="inline-link hero-link">从文件安装插件</Link>
+        <span className="hero-sep"> · </span>
+        <Link to="/plugin" className="inline-link hero-link">桌面端插件市场</Link>
         <span className="hero-sep"> · </span>
         <Link to="/plugins/charts" className="inline-link hero-link">插件排行榜</Link>
         <span className="hero-sep"> · </span>
@@ -560,6 +562,16 @@ export function PluginDetail() {
           </header>
           <h2>简介</h2>
           <p className="detail-summary">{p.summary}</p>
+          <nav className="chips" aria-label="安装与使用教程">
+            <Link to="/guides/install-plugins" className="chip">如何安装 .xpi 文件</Link>
+            <Link to="/guides/plugin-wont-install" className="chip">安装失败怎么办</Link>
+            {pluginTopics.some(({ topic }) => topic.key === "translate") && (
+              <>
+                <Link to="/guides/zotero-translate-plugins-bilingual-setup" className="chip">划词翻译与双语对照怎么选</Link>
+                <Link to="/guides/zotero-translate-plugin-export-annotations" className="chip">检查译文与批注导出</Link>
+              </>
+            )}
+          </nav>
           <dl className="facts">
             <div><dt>最新版本</dt><dd>{p.latest ? `v${p.latest.version}` : "未获取到"}</dd></div>
             <div><dt>发布日期</dt><dd title={p.updated}>{p.updated ? `${p.updated}(${relativeTime(p.updated, now)})` : "未知"}</dd></div>

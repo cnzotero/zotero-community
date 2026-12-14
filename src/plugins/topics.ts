@@ -149,7 +149,7 @@ export const TOPICS: Topic[] = [
 
 /** 与各功能专题强相关的站内教程 slug,用于专题页底部的内链互通。 */
 export const TOPIC_GUIDE_SLUGS: Partial<Record<string, string[]>> = {
-  translate: ["zotero-pdf-bilingual-translate", "read-and-annotate", "choose-plugins"],
+  translate: ["zotero-translate-plugins-bilingual-setup", "zotero-pdf-bilingual-translate", "zotero-translate-plugin-export-annotations", "read-and-annotate", "choose-plugins"],
   "ai-chat": ["zotero-ai-plugins-guide", "choose-plugins", "zotero-upgrade-plugin-incompatible"],
   search: ["add-items", "zotero-ai-plugins-guide"],
   citation: ["gb-t-7714", "word-switch-style", "numeric-vs-author-date", "chinese-references-language"],

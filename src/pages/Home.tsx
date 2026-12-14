@@ -188,7 +188,7 @@ export function Home() {
               )}
             </h1>
             <p className="hero-lead">
-              汇聚全网 340+ 款精选 Zotero 插件，一站覆盖文献下载、PDF 全文翻译、AI 辅助精读与综述写作、中科院/JCR 期刊分区查询及 GB/T 7714 国标引用样式，让学术研究事半功倍。
+              在 Zotero 中文社区按名称、用途或版本查找插件。第一次下载？先看<Link to="/guides/install-plugins" className="inline-link">插件安装教程</Link>，再选择<Link to="/topics/translate" className="inline-link">论文翻译插件</Link>或核对<Link to="/guides/chinese-metadata-fields" className="inline-link">中文文献的元数据</Link>。
             </p>
             <form onSubmit={submit} role="search" className="hero-search home-search-bar">
               <span className="home-search-icon" aria-hidden="true"><SearchLensIcon size={19} /></span>

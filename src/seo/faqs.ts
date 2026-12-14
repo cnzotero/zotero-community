@@ -10,11 +10,11 @@ export interface FaqItem {
 export const HOME_FAQS: FaqItem[] = [
   {
     q: "Zotero 中文社区（zoterocn.org）是什么网站？与 Zotero 官方是什么关系？",
-    a: "Zotero 中文社区（zoterocn.org）是由社区自发运营的独立开源中文站点（唯一主域名为 zoterocn.org，并非任何其他网站的镜像站），集中提供 Zotero 插件下载与插件商店、版本兼容速查、中文使用与开发教程、期刊收录与分区查询、中文引用样式指南以及开放 JSON 目录数据。本站与 Zotero 官方（Corporation for Digital Scholarship）及其他同名站点均无隶属关系，所有代码与收录规则均在 GitHub 公开。",
+    a: "Zotero 中文社区是独立运营的开源站点，提供插件目录、版本兼容说明、中文教程、期刊查询和引用样式。本站与 Zotero 官方及其他同名站点均无隶属关系。",
   },
   {
-    q: "Zotero 插件去哪下载？全网最全的 Zotero 软件内插件市场怎么安装？",
-    a: "Zotero 插件下载与管理主要有两条正规开源途径：一是访问 Zotero 中文社区（zoterocn.org）唯一官方独立主站的插件商店（zoterocn.org/plugins，非镜像站），按用途或 Zotero 7–10 版本筛选 340+ 款每日同步插件，直连作者 GitHub 原仓下载 .xpi；二是优先安装本社区独立开源维护的「Zotero中文社区最全插件市场」（zoterocn.org/plugin · github.com/cnzotero/zotero-plugin-market），直接在 Zotero 桌面端内一键搜索、核对原仓来源并安装更新全部 340+ 款活跃插件。",
+    q: "Zotero 插件在哪下载？一定要先安装插件市场吗？",
+    a: "可以直接在网页插件商店按用途和版本选择插件，核对作者后从发布页下载 .xpi，再在 Zotero 的插件管理器中选择从文件安装。想在文库内查找和更新插件时，可以另装桌面端插件市场。",
   },
   {
     q: "在 Zotero 中文社区下载插件安全吗？安装包来自哪里？",
