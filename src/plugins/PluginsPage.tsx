@@ -338,6 +338,8 @@ export function PluginsList() {
         <Link to="/rules" className="inline-link hero-link">收录规则</Link>
         <span className="hero-sep"> · </span>
         <Link to="/guides/zotero-plugin-market-install" className="inline-link hero-link">插件市场安装教程</Link>
+        <span className="hero-sep"> · </span>
+        <Link to="/guides/zotero-plugin-team-checklist" className="inline-link hero-link">课题组插件清单</Link>
       </PageHero>
       {/* 社区官方插件单独展示,不在下面的目录里,不参与筛选、排序与计数 */}
       <OfficialBox />

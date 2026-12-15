@@ -1,4 +1,5 @@
 import type { GuideEntry, PluginCategory, PluginEntry } from "./content.ts";
+import type { Article } from "./guides/markdown.ts";
 
 function norm(s: string): string {
   return s.normalize("NFKC").toLowerCase().trim();
@@ -21,6 +22,30 @@ export function filterPlugins(
       (category === "all" || p.category === category) &&
       matches([p.name, p.author, p.summary], opts.query ?? ""),
   );
+}
+
+/** 按文章的可见文字匹配，链接地址、图片路径和标记不参与。 */
+export function filterArticles(articles: Article[], query: string): Article[] {
+  if (!query.trim()) return articles;
+  const terms = norm(query).split(/\s+/);
+  const hits = (value: string) => {
+    const compact = norm(value).replace(/\s+/g, "");
+    return terms.every(t => compact.includes(t));
+  };
+  const top: Article[] = [], summaries: Article[] = [], body: Article[] = [];
+  for (const a of articles) {
+    if (hits(a.title)) { top.push(a); continue; }
+    const intro = a.title + "\n" + a.description;
+    if (hits(intro)) { summaries.push(a); continue; }
+    const blocks = a.blocks.map(b => {
+      if (b.t === "image") return b.alt;
+      if (b.t === "code") return b.v;
+      if ("items" in b) return b.items.map(row => row.map(x => x.v).join("")).join(" ");
+      return b.inline.map(x => x.v).join("");
+    });
+    if (hits(intro + "\n" + blocks.join("\n"))) body.push(a);
+  }
+  return [...top, ...summaries, ...body];
 }
 
 export function filterGuides(
