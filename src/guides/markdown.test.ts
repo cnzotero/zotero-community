@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { blocksToHtml, guideSections, parseArticle, parseBlocks, parseFrontmatter, parseInline, wordCount } from "./markdown.ts";
 import { ORDER_RANGES, isGuideCategory } from "./categories.ts";
+import { topicSteps } from "../plugins/topicSteps.ts";
 import { relatedSteps } from "./related.ts";
 import { routeFromPath } from "../router.ts";
 
@@ -98,6 +99,15 @@ test("真实教程文稿:站内链接都能打开(教程链接指向已有文章
     const article = parseArticle(src);
     return [article.slug, new Set(guideSections(article.blocks).map((section) => section.id))] as const;
   }));
+  for (const [key, entries] of Object.entries(topicSteps)) {
+    assert.equal(routeFromPath("/topics/" + key), "topic");
+    assert.ok(entries?.length, key);
+    assert.equal(new Set(entries.map(row => row.to)).size, entries.length);
+    for (const { to, label } of entries) {
+      const [, slug, anchor] = /^\/guides\/([a-z0-9-]+)#(sec-\d+)$/.exec(to) ?? [];
+      assert.ok(label && sections.get(slug)?.has(anchor), to);
+    }
+  }
   for (const [slug, entries] of Object.entries(relatedSteps)) {
     assert.ok(sections.has(slug) && entries?.length, slug);
     assert.equal(new Set(entries.map(row => row.to)).size, entries.length);
