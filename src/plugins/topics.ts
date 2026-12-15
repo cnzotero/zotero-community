@@ -23,7 +23,7 @@ export const TOPICS: Topic[] = [
     key: "translate",
     label: "翻译",
     terms: ["翻译", "translat", "bilingual", "双语", "沉浸"],
-    intro: "翻译类插件覆盖划词翻译、标题与摘要翻译、整篇 PDF 全文翻译等不同范围。选择时可先确认要翻译的是一句话、一篇论文还是整批文献，再核对支持的翻译服务、是否需要自备密钥、译文如何保存，以及适配的 Zotero 版本。",
+    intro: "英文文献翻译可以从阅读任务选起。查一句话看划词翻译，筛选文献看标题和摘要翻译，通读论文则要确认是否支持 PDF 全文翻译。需要离线阅读时，先查能否导出双语文件，再核对翻译服务、密钥要求和 Zotero 版本。",
   },
   {
     key: "ai-chat",
@@ -149,7 +149,7 @@ export const TOPICS: Topic[] = [
 
 /** 与各功能专题强相关的站内教程 slug,用于专题页底部的内链互通。 */
 export const TOPIC_GUIDE_SLUGS: Partial<Record<string, string[]>> = {
-  translate: ["zotero-translate-plugins-bilingual-setup", "zotero-pdf-bilingual-translate", "zotero-translate-plugin-export-annotations", "read-and-annotate", "choose-plugins"],
+  translate: ["zotero-pdf-bilingual-translate", "zotero-translate-plugins-bilingual-setup", "zotero-translate-plugin-export-annotations", "read-and-annotate", "choose-plugins"],
   "ai-chat": ["zotero-ai-plugins-guide", "choose-plugins", "zotero-upgrade-plugin-incompatible"],
   search: ["add-items", "zotero-ai-plugins-guide"],
   citation: ["gb-t-7714", "word-switch-style", "numeric-vs-author-date", "chinese-references-language"],
