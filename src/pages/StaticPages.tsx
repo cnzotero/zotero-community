@@ -225,6 +225,7 @@ const FORUM_CATEGORIES = [
     desc: "`.xpi` 装不上、浏览器自动解压、翻译/AI/期刊分区等高频插件按需选型。",
     links: [
       { to: "/guides/plugin-wont-install", label: "插件装不上怎么办" },
+      { to: "/guides/zotero-where-to-download-plugins#sec-3", label: "插件下载地址和安装包核对" },
       { to: "/guides/zotero-ai-plugins-guide", label: "Zotero AI 插件怎么选" },
       { to: "/guides/zotero-pdf-bilingual-translate#sec-3", label: "论文全文翻译中的扫描件、公式和漏页" },
     ],
@@ -252,7 +253,9 @@ const FORUM_CATEGORIES = [
     desc: "GB/T 7714 中英文混排“等 / et al.”、文献列表显示中科院/JCR 分区与影响因子。",
     links: [
       { to: "/guides/gb-t-7714", label: "GB/T 7714 样式查找与配置" },
+      { to: "/guides/chinese-metadata-fields#sec-3", label: "中文元数据作者姓名填写" },
       { to: "/guides/chinese-references-language", label: "解决中文显示 et al." },
+      { to: "/guides/literature-search-connector#sec-4", label: "文献检索后保存题录" },
       { to: "/guides/zotero-journal-ranking-column", label: "列表显示期刊分区列" },
     ],
   },

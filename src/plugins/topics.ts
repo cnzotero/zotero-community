@@ -151,10 +151,10 @@ export const TOPICS: Topic[] = [
 export const TOPIC_GUIDE_SLUGS: Partial<Record<string, string[]>> = {
   translate: ["zotero-pdf-bilingual-translate", "zotero-translate-plugins-bilingual-setup", "zotero-translate-plugin-export-annotations", "read-and-annotate", "choose-plugins"],
   "ai-chat": ["zotero-ai-plugins-guide", "choose-plugins", "zotero-upgrade-plugin-incompatible"],
-  search: ["add-items", "zotero-ai-plugins-guide"],
-  citation: ["gb-t-7714", "word-switch-style", "numeric-vs-author-date", "chinese-references-language"],
-  notes: ["take-notes", "read-and-annotate"],
-  metadata: ["chinese-metadata-fields", "chinese-items", "add-items"],
+  search: ["literature-search-connector", "zotero-connector-troubleshoot", "add-items", "zotero-ai-plugins-guide"],
+  citation: ["gb-t-7714", "word-citation-page-numbers", "word-switch-style", "numeric-vs-author-date", "chinese-references-language"],
+  notes: ["literature-review-evidence-table", "take-notes", "read-and-annotate"],
+  metadata: ["chinese-metadata-fields", "literature-search-connector", "chinese-items", "add-items"],
   chinese: ["chinese-items", "chinese-metadata-fields", "chinese-references-language", "gb-t-7714"],
   journal: ["zotero-journal-ranking-column", "choose-plugins"],
   sync: ["sync-vs-backup", "zotero-webdav-sync", "zotero-ipad-mobile-sync", "zotero-migration-new-computer", "restore-library"],
@@ -166,7 +166,7 @@ export const TOPIC_GUIDE_SLUGS: Partial<Record<string, string[]>> = {
   reader: ["read-and-annotate", "zotero-pdf-bilingual-translate"],
   obsidian: ["zotero-obsidian-workflow", "take-notes", "import-export-formats"],
   latex: ["zotero-latex-overleaf", "import-export-formats", "quick-copy-bibliography"],
-  writing: ["word-insert-citations", "zotero-word-wps-plugin", "zotero-latex-overleaf", "word-switch-style", "libreoffice-google-docs"],
+  writing: ["word-insert-citations", "proposal-research-question", "literature-review-evidence-table", "zotero-word-wps-plugin", "zotero-latex-overleaf", "word-switch-style", "libreoffice-google-docs"],
   summary: ["zotero-ai-plugins-guide", "take-notes"],
 };
 

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { blocksToHtml, guideSections, parseArticle, parseBlocks, parseFrontmatter, parseInline, wordCount } from "./markdown.ts";
 import { ORDER_RANGES, isGuideCategory } from "./categories.ts";
+import { relatedSteps } from "./related.ts";
 import { routeFromPath } from "../router.ts";
 
 test("文件头:标题、slug、顺序、来源列表;非法 slug 被拒绝", () => {
@@ -97,6 +98,19 @@ test("真实教程文稿:站内链接都能打开(教程链接指向已有文章
     const article = parseArticle(src);
     return [article.slug, new Set(guideSections(article.blocks).map((section) => section.id))] as const;
   }));
+  for (const [slug, entries] of Object.entries(relatedSteps)) {
+    assert.ok(sections.has(slug) && entries?.length, slug);
+    assert.equal(new Set(entries.map(row => row.to)).size, entries.length);
+    for (const { to, label } of entries) {
+      assert.ok(label);
+      const [path, anchor] = to.split("#");
+      if (path.startsWith("/guides/")) {
+        assert.ok(sections.get(path.slice("/guides/".length))?.has(anchor), to);
+      } else {
+        assert.notEqual(routeFromPath(path), "notfound", to);
+      }
+    }
+  }
   for (const src of srcs) {
     const a = parseArticle(src);
     const links = a.blocks.flatMap((b) => (b.t === "ul" || b.t === "ol" ? b.items.flat() : b.t === "code" || b.t === "image" ? [] : b.inline)).filter((x) => x.t === "link");
