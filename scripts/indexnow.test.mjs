@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { INDEXNOW_KEY, parseSitemap, selectUrls, SITE } from "./indexnow.mjs";
+import { awaitPublished, INDEXNOW_KEY, parseSitemap, selectUrls, SITE } from "./indexnow.mjs";
 
 const xml = `<urlset>
 <url><loc>${SITE}/</loc><lastmod>2026-11-10</lastmod></url>
@@ -24,4 +24,23 @@ test("密钥文件随站点发布,内容与脚本里的一致", () => {
   assert.ok(existsSync(file));
   assert.equal(readFileSync(file, "utf8").trim(), INDEXNOW_KEY);
   assert.match(INDEXNOW_KEY, /^[0-9a-f]{32}$/);
+});
+
+test("公网仍为旧版本、请求超时或返回错误时，等到当前批次上线才放行", async () => {
+  const queue = [new Response("old"), null, new Response("42-1", { status: 404 }), new Response("42-1\n")];
+  const request = async () => {
+    const next = queue.shift();
+    if (!next) throw new Error("timeout");
+    return next;
+  };
+  const delays = [];
+  assert.equal(await awaitPublished("42-1", { request, pause: ms => delays.push(ms), attempts: 4 }), true);
+  assert.deepEqual(delays, [30000, 30000, 30000, 5000]);
+});
+
+test("重跑流水线时旧批次不能放行，达到上限后停止", async () => {
+  let count = 0;
+  const request = async () => { count++; return new Response("42-1"); };
+  assert.equal(await awaitPublished("42-2", { request, pause: async () => {}, attempts: 2 }), false);
+  assert.equal(count, 2);
 });

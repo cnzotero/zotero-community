@@ -952,6 +952,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       console.log(`  未进目录的安装包 ${dropped.releases} 个(涉及 ${dropped.plugins} 个插件;因此没有任何安装包的 ${dropped.lostAll.length} 个),按原因:${JSON.stringify(dropped.byReason)}`);
       for (const d of dropped.examples) console.log(`    ${d.reason} ${d.id} ${d.u}`);
     }
+    // 仅发布流水线写入公开批次号，供 IndexNow 确认源站已同步。
+    if (process.env.GITHUB_RUN_ID) {
+      writeFileSync(join(dist, "build-id.txt"), process.env.GITHUB_RUN_ID + "-" + process.env.GITHUB_RUN_ATTEMPT);
+    }
     console.log(`预渲染完成:${entries.length} 个可收录页面(含 ${catalog.listed.length} 个在架插件详情页、${articles.length} 篇教程;下架 ${catalog.delisted.length} 个),已生成 sitemap.xml、robots.txt、llms.txt 与 404.html`);
   }
 }
