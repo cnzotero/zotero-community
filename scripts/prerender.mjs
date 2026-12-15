@@ -10,7 +10,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { parseArticle, wordCount } from "../src/guides/markdown.ts";
+import { parseArticle, wordCount, guideSections } from "../src/guides/markdown.ts";
 import { guideCategoryLabel } from "../src/guides/categories.ts";
 import { FORUM_FAQS, HOME_FAQS, JOURNALS_FAQS, OFFICIAL_PLUGIN_FAQS, STYLES_FAQS, SUBMISSION_FAQS, extractGuideFaqs } from "../src/seo/faqs.ts";
 import {
@@ -236,6 +236,9 @@ function articleLd(a, path) {
       url: `${SITE}${path}`,
       mainEntityOfPage: `${SITE}${path}`,
       wordCount: wordCount(a.blocks),
+      hasPart: guideSections(a.blocks).map(({ id, text }) => ({
+        "@type": "WebPageElement", name: text, url: `${SITE}${path}#${id}`,
+      })),
       ...(a.published ? { datePublished: a.published } : {}),
       ...(a.updated ? { dateModified: a.updated } : {}),
       ...(a.category ? { articleSection: guideCategoryLabel(a.category) } : {}),

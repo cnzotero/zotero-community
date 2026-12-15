@@ -156,7 +156,7 @@ test("教程文章:全文进入静态页面、带作者与日期的 TechArticle�
     const path = `/guides/${a.slug}`;
     assert.ok(entries.some((e) => e.path === path));
     const html = read(dir, path);
-    assert.match(html, /<h2>[^<]+<\/h2>/);
+    assert.match(html, /<h2 id="sec-1" class="toc-anchor">[^<]+<a class="guide-permalink"[^>]+href="#sec-1">#<\/a><\/h2>/);
     assert.match(html, new RegExp(`发布于 <time dateTime="${a.published}">`));
     assert.match(html, new RegExp(`更新于 <time dateTime="${a.updated}">`));
     const art = jsonLd(html).find((j) => j["@type"] === "TechArticle");
@@ -187,6 +187,9 @@ test("教程分类:总览页按固定顺序分组并有锚点导航,文章页标
     const html = read(dir, `/guides/${a.slug}`);
     const art = jsonLd(html).find((j) => j["@type"] === "TechArticle");
     assert.equal(art.articleSection, guideCategoryLabel(a.category));
+    const sections = art.hasPart.map(x => x.url.split("#")[1]);
+    assert.deepEqual(sections, [...html.matchAll(/<h2 id="(sec-\d+)"/g)].map(m => m[1]));
+    for (const id of sections) assert.ok(html.includes('href="#' + id + '"'));
     const others = sameCategory(ARTICLES, a).filter((x) => x.slug !== a.slug);
     if (others.length === 0) { assert.ok(!html.includes("同分类的其他教程")); continue; }
     const rel = /同分类的其他教程<\/h2>([\s\S]*?)<\/section>/.exec(html)[1];

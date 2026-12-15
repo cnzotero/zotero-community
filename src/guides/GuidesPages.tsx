@@ -7,7 +7,7 @@ import { SITE_NAME, guideImage, pageMeta } from "../seo/pages.ts";
 import { currentPath } from "../ssr.ts";
 import { categoryAnchor, groupArticles, guideCategoryLabel, sameCategory } from "./categories.ts";
 import { ARTICLES, articleBySlug, articlePath, articleSlugFromPath } from "./content.ts";
-import { wordCount, type Article, type Block, type Inline } from "./markdown.ts";
+import { guideSections, wordCount, type Article, type Block, type Inline } from "./markdown.ts";
 
 function InlineView({ inline }: { inline: Inline[] }) {
   return (
@@ -26,7 +26,7 @@ function InlineView({ inline }: { inline: Inline[] }) {
   );
 }
 
-const inlinePlain = (inline: Inline[]): string => inline.map((x) => x.v).join("").trim();
+
 
 function Template({ text }: { text: string }) {
   const [message, setMessage] = useState("");
@@ -52,7 +52,12 @@ function Template({ text }: { text: string }) {
 }
 
 function BlockView({ b, headingId, highlight }: { b: Block; headingId?: string; highlight?: boolean }) {
-  if (b.t === "h2") return <>{headingId ? <span id={headingId} className="toc-anchor" /> : null}<h2><InlineView inline={b.inline} /></h2></>;
+  if (b.t === "h2") return (
+    <h2 id={headingId} className="toc-anchor">
+      <InlineView inline={b.inline} />
+      {headingId && <a className="guide-permalink" aria-label={`定位到${b.inline.map(x => x.v).join("")}`} href={`#${headingId}`}>#</a>}
+    </h2>
+  );
   if (b.t === "h3") return <h3><InlineView inline={b.inline} /></h3>;
   if (b.t === "p") return <p className={highlight ? "callout-lead" : undefined}><InlineView inline={b.inline} /></p>;
   if (b.t === "image") return <p><img src={b.src} alt={b.alt} loading="lazy" style={{ maxWidth: "100%", height: "auto" }} /></p>;
@@ -101,6 +106,7 @@ export function GuideIndex({ articles = ARTICLES, searching = false }: { article
 export function GuideArticle() {
   const slug = articleSlugFromPath(currentPath());
   const a = slug ? articleBySlug(slug) : undefined;
+  useScrollToHash(slug);
   useEffect(() => {
     if (!a) return;
     applyMeta({ path: articlePath(a.slug), title: `${a.title}｜${SITE_NAME}`, description: a.description, h1: a.title, image: guideImage(a.blocks), kind: "guide" });
@@ -120,20 +126,14 @@ export function GuideArticle() {
   const next = group[i + 1];
   const others = group.filter((x) => x.slug !== a.slug);
   const label = guideCategoryLabel(a.category);
-  const toc: { id: string; text: string }[] = [];
-  const headingIds = new Map<number, string>();
+  const toc = guideSections(a.blocks);
+  const headingIds = new Map(toc.map(({ index, id }) => [index, id]));
   const highlightIdx = new Set<number>();
-  a.blocks.forEach((b, k) => {
-    if (b.t === "h2") {
-      const id = `sec-${toc.length + 1}`;
-      const text = inlinePlain(b.inline);
-      toc.push({ id, text });
-      headingIds.set(k, id);
-      if ((text === "一句话结论" || text === "你要解决什么") && a.blocks[k + 1]?.t === "p") {
-        highlightIdx.add(k + 1);
-      }
+  for (const { index, text } of toc) {
+    if ((text === "一句话结论" || text === "你要解决什么") && a.blocks[index + 1]?.t === "p") {
+      highlightIdx.add(index + 1);
     }
-  });
+  }
   return (
     <div className={toc.length >= 2 ? "article-layout" : "article-layout article-layout-single"}>
       <article className="section prose article article-paper">
@@ -152,6 +152,12 @@ export function GuideArticle() {
           {a.published && <span>发布于 <time dateTime={a.published}>{a.published}</time></span>}
           {a.updated && <span>更新于 <time dateTime={a.updated}>{a.updated}</time></span>}
         </div>
+        {toc.length >= 2 && (
+          <details className="guide-mobile-contents">
+            <summary>本页目录 · {toc.length} 节</summary>
+            {toc.map(item => <a key={item.id} href={`#${item.id}`}>{item.text}</a>)}
+          </details>
+        )}
         {a.blocks.map((b, k) => <BlockView key={k} b={b} headingId={headingIds.get(k)} highlight={highlightIdx.has(k)} />)}
         <section className="sources" aria-labelledby="src-title">
           <h2 id="src-title">参考来源</h2>
@@ -212,11 +218,13 @@ function Empty({ text }: { text: string }) {
 }
 
 /** 从别的页面带着分类锚点(/guides#cat-xxx)跳进来时,页面渲染后滚到对应分类。 */
-function useScrollToHash() {
+function useScrollToHash(page?: string | null) {
   useEffect(() => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    if (id) document.getElementById(id)?.scrollIntoView();
-  }, []);
+    const id = location.hash.slice(1);
+    if (!/^(?:sec-\d+|cat-[a-z]+)$/.test(id)) return;
+    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
+  }, [page]);
 }
 
 /** 教程栏目页:按分类整理的站内教程 + 更多使用教程(外链到官方文档)。 */
@@ -252,6 +260,22 @@ export function Guides() {
             <Link to="/guides/literature-review-evidence-table">整理综述证据表</Link>
             <Link to="/guides/word-insert-citations">在 Word 插入引文</Link>
             <Link to="/guides/word-citation-page-numbers">分别标注引文页码</Link>
+          </div>
+          <div>
+            <h2>查常用步骤</h2>
+            <Link to="/guides/install-plugins#sec-3">从文件安装 Zotero 插件</Link>
+            <Link to="/guides/zotero-plugin-market-install#sec-5">从插件市场安装与更新</Link>
+            <Link to="/guides/zotero-translate-plugins-bilingual-setup#sec-3">对比翻译插件的输出</Link>
+            <Link to="/guides/chinese-metadata-fields#sec-6">核对中文刊名与卷期</Link>
+            <Link to="/guides/zotero-journal-ranking-column#sec-3">排查期刊分区不显示</Link>
+          </div>
+          <div>
+            <h2>直接使用写作样例</h2>
+            <Link to="/guides/proposal-research-question#sec-5">开题讨论一页纸</Link>
+            <Link to="/guides/literature-review-evidence-table#sec-3">三篇文献的对照示例</Link>
+            <Link to="/guides/literature-review-evidence-table#sec-5">复制综述证据空表</Link>
+            <Link to="/guides/word-citation-page-numbers#sec-2">同篇论文的两处引文页码</Link>
+            <Link to="/guides/zotero-plugin-team-checklist#sec-2">复制课题组插件配置单</Link>
           </div>
         </nav>
       )}
