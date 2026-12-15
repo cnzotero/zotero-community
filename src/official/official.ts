@@ -17,6 +17,8 @@ export interface OfficialPlugin {
   compatText: string;
   /** 该版本的 GitHub 发布页(下载安装包) */
   releaseUrl: string;
+  /** 与页面显示版本一致的发布文件 */
+  downloadUrl: string;
   /** 独立插件市场 GitHub 仓库 */
   marketRepoUrl: string;
   /** 独立插件市场仓库最新版 .xpi 直链 */
@@ -31,15 +33,16 @@ export interface OfficialPlugin {
 export const OFFICIAL: OfficialPlugin = {
   name: manifest.name,
   badge: "社区官方插件 · 由本社区维护",
-  summary: "Zotero 中文社区维护的开源插件市场可在文库里搜索插件，按当前版本筛选。安装或更新前，请先核对作者仓库和安装包地址。",
+  summary: "安装后，在 Zotero 文库搜索框左侧打开「插件市场」，按当前版本查找插件。安装或更新前，先核对作者仓库和安装包地址。",
   version: manifest.version,
   minMajor: major(z.strict_min_version),
   maxMajor: major(z.strict_max_version),
   compatText: `适配 Zotero ${major(z.strict_min_version)}–${major(z.strict_max_version)}`,
   releaseUrl: `${REPO}/releases/tag/plugin-v${manifest.version}`,
+  downloadUrl: `${REPO}/releases/download/plugin-v${manifest.version}/zotero-community.xpi`,
   marketRepoUrl: MARKET_REPO,
   marketReleaseUrl: `${MARKET_REPO}/releases/latest/download/zotero-community.xpi`,
   pagePath: "/plugin",
-  docUrl: "/guides/community-plugin-market",
+  docUrl: "/guides/zotero-plugin-market-install",
   sourceUrl: `${REPO}/tree/main/plugin`,
 };

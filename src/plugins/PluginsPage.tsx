@@ -329,9 +329,9 @@ export function PluginsList() {
             <span className="hero-sep"> · </span>
           </>
         )}
-        <Link to="/guides/install-plugins" className="inline-link hero-link">从文件安装插件</Link>
+        <Link to="/guides/install-plugins" className="inline-link hero-link">Zotero 插件安装教程</Link>
         <span className="hero-sep"> · </span>
-        <Link to="/plugin" className="inline-link hero-link">桌面端插件市场</Link>
+        <Link to="/plugin" className="inline-link hero-link">下载桌面插件市场</Link>
         <span className="hero-sep"> · </span>
         <Link to="/plugins/charts" className="inline-link hero-link">插件排行榜</Link>
         <span className="hero-sep"> · </span>
@@ -563,7 +563,7 @@ export function PluginDetail() {
           <h2>简介</h2>
           <p className="detail-summary">{p.summary}</p>
           <nav className="chips" aria-label="安装与使用教程">
-            <Link to="/guides/install-plugins" className="chip">如何安装 .xpi 文件</Link>
+            <Link to="/guides/install-plugins" className="chip">插件安装步骤（.xpi）</Link>
             <Link to="/guides/plugin-wont-install" className="chip">安装失败怎么办</Link>
             {pluginTopics.some(({ topic }) => topic.key === "translate") && (
               <>

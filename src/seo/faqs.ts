@@ -36,6 +36,10 @@ export const HOME_FAQS: FaqItem[] = [
 
 export const OFFICIAL_PLUGIN_FAQS: FaqItem[] = [
   {
+    q: "Zotero 插件市场和网页插件商店有什么区别？",
+    a: "网页商店可以在浏览器里查找插件并下载单个安装包。桌面市场需要先安装 zotero-community.xpi，之后可在 Zotero 文库内查找、安装和更新符合条件的插件。",
+  },
+  {
     q: "插件市场会自动安装或更新其他插件吗？",
     a: "不会。每次安装或更新都要你在确认框里核对插件名、版本、来源仓库与安装包地址并确认后才会执行。",
   },
@@ -45,7 +49,7 @@ export const OFFICIAL_PLUGIN_FAQS: FaqItem[] = [
   },
   {
     q: "入口在哪里？「工具」菜单里能找到吗？",
-    a: "入口在文库工具栏、搜索框左侧。需要在「工具」菜单里也显示入口的，可在 Zotero 设置的「高级 → 设置编辑器」里搜索 zotero-community.showToolsMenuItem，改为 true 后重启 Zotero。",
+    a: "入口在文库工具栏、搜索框左侧。需要在「工具」菜单里也显示入口的，可在 Zotero 设置的「高级 → 设置编辑器」里搜索 extensions.zotero-community.showToolsMenuItem，改为 true 后重启 Zotero。",
   },
   {
     q: "插件广场为什么把它单独放在顶部？",

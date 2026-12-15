@@ -3,7 +3,7 @@ import { GUIDES, type GuideEntry } from "../content.ts";
 import { Link } from "../link.tsx";
 import { filterGuides } from "../search.ts";
 import { applyMeta } from "../seo/head.ts";
-import { SITE_NAME, pageMeta } from "../seo/pages.ts";
+import { SITE_NAME, guideImage, pageMeta } from "../seo/pages.ts";
 import { currentPath } from "../ssr.ts";
 import { categoryAnchor, groupArticles, guideCategoryLabel, sameCategory } from "./categories.ts";
 import { ARTICLES, articleBySlug, articlePath, articleSlugFromPath } from "./content.ts";
@@ -79,7 +79,7 @@ export function GuideArticle() {
   const a = slug ? articleBySlug(slug) : undefined;
   useEffect(() => {
     if (!a) return;
-    applyMeta({ path: articlePath(a.slug), title: `${a.title}｜${SITE_NAME}`, description: a.description, h1: a.title, kind: "guide" });
+    applyMeta({ path: articlePath(a.slug), title: `${a.title}｜${SITE_NAME}`, description: a.description, h1: a.title, image: guideImage(a.blocks), kind: "guide" });
   }, [a]);
   if (!a) {
     return (
