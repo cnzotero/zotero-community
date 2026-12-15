@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
-import { blocksToHtml, parseArticle, parseBlocks, parseFrontmatter, parseInline, wordCount } from "./markdown.ts";
+import { blocksToHtml, guideSections, parseArticle, parseBlocks, parseFrontmatter, parseInline, wordCount } from "./markdown.ts";
 import { ORDER_RANGES, isGuideCategory } from "./categories.ts";
 import { routeFromPath } from "../router.ts";
 
@@ -93,18 +93,25 @@ test("真实教程文稿:全部能解析,slug 唯一、分类与 order 区间对
 test("真实教程文稿:站内链接都能打开(教程链接指向已有文章,其余是站内已有页面),没有残留的相对路径或截图注释", () => {
   const files = guideFiles();
   const srcs = files.map((f) => readFileSync(new URL(f, GUIDE_DIR), "utf8"));
-  const slugs = new Set(srcs.map((s) => parseArticle(s).slug));
+  const sections = new Map(srcs.map((src) => {
+    const article = parseArticle(src);
+    return [article.slug, new Set(guideSections(article.blocks).map((section) => section.id))] as const;
+  }));
   for (const src of srcs) {
     const a = parseArticle(src);
     const links = a.blocks.flatMap((b) => (b.t === "ul" || b.t === "ol" ? b.items.flat() : b.t === "code" || b.t === "image" ? [] : b.inline)).filter((x) => x.t === "link");
     for (const l of links) {
       if (l.t !== "link" || l.external) continue;
-      const g = /^\/guides\/([a-z0-9-]+)$/.exec(l.href);
-      if (g) assert.ok(slugs.has(g[1]), `${a.slug} 链接到不存在的教程:${l.href}`);
-      else assert.notEqual(routeFromPath(l.href), "notfound", `${a.slug} 链接到站内不存在的页面:${l.href}`);
+      const g = /^\/guides\/([a-z0-9-]+)(#.*)?$/.exec(l.href);
+      if (g || l.href.startsWith("#")) {
+        const ids = sections.get(g ? g[1] : a.slug);
+        assert.ok(ids, `${a.slug} 链接到不存在的教程:${l.href}`);
+        const hash = g ? g[2] : l.href;
+        if (hash) assert.ok(ids.has(hash.slice(1)), `${a.slug} 链接到不存在的章节:${l.href}`);
+      } else assert.notEqual(routeFromPath(l.href), "notfound", `${a.slug} 链接到站内不存在的页面:${l.href}`);
     }
     // 原稿里的 ../xxx.md 之类相对链接会被当成普通文字,必须全部改成站内路径
-    assert.ok(!/\]\((?!https:\/\/|\/)[^)]*\)/.test(src.replace(/^---[\s\S]*?---/, "")), `${a.slug} 还有相对链接`);
+    assert.ok(!/\]\((?!https:\/\/|\/|#sec-[1-9]\d*\))[^)]*\)/.test(src.replace(/^---[\s\S]*?---/, "")), `${a.slug} 还有相对链接`);
     assert.ok(!blocksToHtml(a.blocks).includes("&lt;!--"), `${a.slug} 注释漏进了页面`);
   }
 });

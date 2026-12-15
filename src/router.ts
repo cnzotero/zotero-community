@@ -90,11 +90,12 @@ export function navigate(path: string): void {
 }
 
 export function useRoute(): Route {
-  const [route, setRoute] = useState<Route>(() => routeFromPath(currentPath()));
+  // 教程之间跳转时 route 同为 guide，路径变化也要让正文和章节定位重新渲染。
+  const [path, setPath] = useState(currentPath);
   useEffect(() => {
-    const on = () => setRoute(routeFromPath(location.pathname));
+    const on = () => setPath(location.pathname);
     window.addEventListener("popstate", on);
     return () => window.removeEventListener("popstate", on);
   }, []);
-  return route;
+  return routeFromPath(path);
 }

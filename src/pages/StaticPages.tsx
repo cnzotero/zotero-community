@@ -226,7 +226,7 @@ const FORUM_CATEGORIES = [
     links: [
       { to: "/guides/plugin-wont-install", label: "插件装不上怎么办" },
       { to: "/guides/zotero-ai-plugins-guide", label: "Zotero AI 插件怎么选" },
-      { to: "/guides/zotero-pdf-bilingual-translate", label: "PDF 翻译插件选型" },
+      { to: "/guides/zotero-pdf-bilingual-translate#sec-3", label: "论文全文翻译中的扫描件、公式和漏页" },
     ],
   },
   {

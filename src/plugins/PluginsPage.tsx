@@ -570,6 +570,7 @@ export function PluginDetail() {
             {pluginTopics.some(({ topic }) => topic.key === "translate") && (
               <>
                 <Link to="/guides/zotero-translate-plugins-bilingual-setup" className="chip">划词翻译与双语对照怎么选</Link>
+                <Link to="/guides/zotero-pdf-bilingual-translate#sec-1" className="chip">全文翻译能否保存双语 PDF</Link>
                 <Link to="/guides/zotero-translate-plugin-export-annotations" className="chip">检查译文与批注导出</Link>
               </>
             )}

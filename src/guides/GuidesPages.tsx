@@ -16,6 +16,7 @@ function InlineView({ inline }: { inline: Inline[] }) {
         if (x.t === "code") return <code key={i}>{x.v}</code>;
         if (x.t === "strong") return <strong key={i}>{x.v}</strong>;
         if (x.t === "link") {
+          if (x.href.startsWith("#")) return <a key={i} href={`#${x.href.slice(1)}`} className="inline-link">{x.v}</a>;
           return x.external
             ? <a key={i} href={x.href} target="_blank" rel="noopener noreferrer" className="inline-link">{x.v}</a>
             : <Link key={i} to={x.href} className="inline-link">{x.v}</Link>;
@@ -266,6 +267,7 @@ export function Guides() {
             <Link to="/guides/install-plugins#sec-3">从文件安装 Zotero 插件</Link>
             <Link to="/guides/zotero-plugin-market-install#sec-5">从插件市场安装与更新</Link>
             <Link to="/guides/zotero-translate-plugins-bilingual-setup#sec-3">对比翻译插件的输出</Link>
+            <Link to="/guides/zotero-pdf-bilingual-translate#sec-2">英文论文全文翻译与双语 PDF 保存</Link>
             <Link to="/guides/chinese-metadata-fields#sec-6">核对中文刊名与卷期</Link>
             <Link to="/guides/zotero-journal-ranking-column#sec-3">排查期刊分区不显示</Link>
           </div>
