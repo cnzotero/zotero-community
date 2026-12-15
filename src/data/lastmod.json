@@ -1,5 +1,5 @@
 {
-  "/": {"hash":"665bdf9408e4c5b8","lastmod":"2026-12-15"},
+  "/": {"hash":"86c7ab5d5fe7065b","lastmod":"2026-12-15"},
   "/about": {"hash":"3ca40a2f95427f32","lastmod":"2026-11-27"},
   "/categories/ai": {"hash":"6ffce9fd563313dc","lastmod":"2026-11-26"},
   "/categories/attachment": {"hash":"509b3ecbb504652d","lastmod":"2026-11-26"},
@@ -19,8 +19,8 @@
   "/en/compat/zotero-10": {"hash":"3cbda6aef28f2ef9","lastmod":"2026-12-15"},
   "/en/plugin": {"hash":"e38324327a86f41f","lastmod":"2026-11-29"},
   "/en/plugins": {"hash":"f38d2f4a34a2b867","lastmod":"2026-12-15"},
-  "/forum": {"hash":"663a47f7f929aa47","lastmod":"2026-11-27"},
-  "/guides": {"hash":"f178d2d8e354a5a5","lastmod":"2026-12-15"},
+  "/forum": {"hash":"77812ed2921c9740","lastmod":"2026-12-15"},
+  "/guides": {"hash":"98d02656d016c221","lastmod":"2026-12-15"},
   "/guides/add-items": {"hash":"7e819ba7e243156e","lastmod":"2026-11-17"},
   "/guides/chinese-items": {"hash":"22015b059551089a","lastmod":"2026-11-17"},
   "/guides/chinese-metadata-fields": {"hash":"b242353dd03d792f","lastmod":"2026-11-17"},
@@ -69,7 +69,7 @@
   "/guides/zotero-move-data-directory": {"hash":"329236ce52f32f31","lastmod":"2026-12-04"},
   "/guides/zotero-obsidian-workflow": {"hash":"c224df38ce7544a8","lastmod":"2026-11-27"},
   "/guides/zotero-pdf-batch-rename": {"hash":"b018ff5e8a94a870","lastmod":"2026-11-30"},
-  "/guides/zotero-pdf-bilingual-translate": {"hash":"b82bd2fbfa359693","lastmod":"2026-11-27"},
+  "/guides/zotero-pdf-bilingual-translate": {"hash":"aa19f03e824b9a6b","lastmod":"2026-12-15"},
   "/guides/zotero-plugin-download-guide-2026": {"hash":"0fef06cdf6f15c79","lastmod":"2026-12-12"},
   "/guides/zotero-plugin-install-browser-desktop-word": {"hash":"86fbfa61f144a151","lastmod":"2026-12-15"},
   "/guides/zotero-plugin-market-install": {"hash":"700a08304071ded9","lastmod":"2026-12-15"},
@@ -478,7 +478,7 @@
   "/topics/search": {"hash":"4a827b57a4722a4a","lastmod":"2026-11-26"},
   "/topics/summary": {"hash":"e4fa000dd50dc2e4","lastmod":"2026-11-26"},
   "/topics/sync": {"hash":"2c5ddb8036c4c293","lastmod":"2026-11-15"},
-  "/topics/translate": {"hash":"29bbe985a5e7a518","lastmod":"2026-11-26"},
+  "/topics/translate": {"hash":"f20aa413eb68939c","lastmod":"2026-12-15"},
   "/topics/visual": {"hash":"9a5a4cc09e6094f1","lastmod":"2026-11-15"},
   "/topics/writing": {"hash":"f2bd35ad7be4ec05","lastmod":"2026-11-26"}
 }
