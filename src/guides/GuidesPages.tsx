@@ -262,6 +262,7 @@ export function Guides() {
             <Link to="/guides/install-plugins">安装 .xpi 文件</Link>
             <Link to="/guides/zotero-plugin-market-install">在桌面市场更新插件</Link>
             <Link to="/guides/zotero-plugin-team-checklist">复制课题组插件清单</Link>
+            <Link to="/guides/chinese-pdf-plugin-check#sec-4">比较 Zotero 插件合集</Link>
           </div>
           <div>
             <h2>从开题到写作</h2>
@@ -271,6 +272,9 @@ export function Guides() {
             <Link to="/guides/gb-t-7714#sec-2">核对参考文献格式与国标样式</Link>
             <Link to="/guides/word-insert-citations">在 Word 插入引文</Link>
             <Link to="/guides/word-citation-page-numbers">分别标注引文页码</Link>
+            <Link to="/guides/similarity-citation-check#sec-1">论文查重后回查引文</Link>
+            <Link to="/guides/thesis-notes-outline#sec-2">从笔记写毕业论文大纲</Link>
+            <Link to="/guides/research-methods-notes#sec-1">开题报告里的研究方法</Link>
           </div>
           <div>
             <h2>查常用步骤</h2>
