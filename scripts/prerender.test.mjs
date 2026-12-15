@@ -518,3 +518,27 @@ test("SEO/GEO 全面增强:llms-full.txt、FAQPage/Dataset 结构化数据、art
   assert.match(read(dir, "/plugin"), /https:\/\/github\.com\/cnzotero\/zotero-plugin-market/);
   assert.ok(homeLd.some((j) => j["@type"] === "Organization" && j.sameAs.includes("https://github.com/cnzotero/zotero-plugin-market")));
 });
+
+test("安装与市场教程保留不同入口，正文插图与分享、文章元数据一致", async () => {
+  const { dir } = await run(PLUGINS, ARTICLES);
+  for (const [slug, image, other] of [
+    ["install-plugins", "zotero-install-steps", "zotero-plugin-market-install"],
+    ["zotero-plugin-market-install", "zotero-market-steps", "install-plugins"],
+  ]) {
+    const html = read(dir, "/guides/" + slug);
+    const src = "/images/guides/" + image + ".webp";
+    const url = "https://zoterocn.org" + src;
+    assert.ok(html.includes('src="' + src + '"'));
+    assert.ok(html.includes('href="/guides/' + other + '"'));
+    assert.ok(html.includes('property="og:image" content="' + url + '"'));
+    assert.ok(html.includes('name="twitter:image" content="' + url + '"'));
+    assert.equal(jsonLd(html).find((x) => x["@type"] === "TechArticle").image, url);
+    assert.ok(jsonLd(html).find((x) => x["@type"] === "FAQPage").mainEntity.length >= 3);
+    assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
+  }
+  const market = read(dir, "/plugin");
+  const app = jsonLd(market).find((x) => x["@type"] === "SoftwareApplication");
+  assert.ok(market.includes('href="' + app.downloadUrl + '"'));
+  assert.ok(market.includes('href="/guides/zotero-plugin-market-install"'));
+  assert.ok(market.indexOf("<h2>安装四步</h2>") < market.indexOf("<h2>它能做什么</h2>"));
+});

@@ -14,7 +14,7 @@ import { parseArticle, wordCount } from "../src/guides/markdown.ts";
 import { guideCategoryLabel } from "../src/guides/categories.ts";
 import { FORUM_FAQS, HOME_FAQS, JOURNALS_FAQS, OFFICIAL_PLUGIN_FAQS, STYLES_FAQS, SUBMISSION_FAQS, extractGuideFaqs } from "../src/seo/faqs.ts";
 import {
-  CATEGORY_KEYS, SITE, SITE_NAME, STATIC_PAGES, categoryIntro, categoryLabel, categoryMeta, categoryPath, categoryStableFacts, compatMeta, duplicateNames, hreflangLinks, isIndexable, ogImage, packMeta, pageUrl, pluginMeta, styleDetailMeta, topicIntro, topicMeta,
+  CATEGORY_KEYS, SITE, SITE_NAME, STATIC_PAGES, categoryIntro, categoryLabel, categoryMeta, categoryPath, categoryStableFacts, compatMeta, duplicateNames, guideImage, hreflangLinks, isIndexable, ogImage, packMeta, pageUrl, pluginMeta, styleDetailMeta, topicIntro, topicMeta,
 } from "../src/seo/pages.ts";
 import { OFFICIAL_STYLES, styleFaqs } from "../src/content/style-pages.ts";
 import { STYLE_SOURCE_LIST } from "../src/content/styles.ts";
@@ -47,7 +47,7 @@ export const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(
 
 export function head(meta, extra = "") {
   const url = pageUrl(meta.path);
-  const img = ogImage(meta.kind);
+  const img = meta.image ?? ogImage(meta.kind);
   const isArticle = meta.kind === "guide" || meta.kind === "style";
   const locale = meta.lang === "en" ? "en_US" : "zh_CN";
   const alternates = hreflangLinks(meta.path).map((h) => `<link rel="alternate" hreflang="${esc(h.lang)}" href="${esc(h.href)}" />`);
@@ -231,7 +231,7 @@ function articleLd(a, path) {
       "@type": "TechArticle",
       headline: a.title,
       description: a.description,
-      image: ogImage("guide"),
+      image: guideImage(a.blocks),
       inLanguage: "zh-CN",
       url: `${SITE}${path}`,
       mainEntityOfPage: `${SITE}${path}`,
@@ -307,7 +307,7 @@ export function officialLd(meta) {
       softwareRequirements: `Zotero ${OFFICIAL.minMajor}–${OFFICIAL.maxMajor}`,
       url: pageUrl(meta.path),
       softwareVersion: OFFICIAL.version,
-      downloadUrl: `https://github.com/cnzotero/zotero-community/releases/download/plugin-v${OFFICIAL.version}/zotero-community.xpi`,
+      downloadUrl: OFFICIAL.downloadUrl,
       installUrl: OFFICIAL.releaseUrl,
       codeRepository: OFFICIAL.marketRepoUrl,
       license: "https://opensource.org/licenses/MIT",
@@ -862,6 +862,7 @@ export async function build(distDir, plugins, today = new Date().toISOString().s
       description: a.description,
       h1: a.title,
       kind: "guide",
+      image: guideImage(a.blocks),
       published: a.published,
       updated: a.updated,
       section: a.category ? guideCategoryLabel(a.category) : undefined,

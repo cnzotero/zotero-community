@@ -1,5 +1,6 @@
 // 各页面的 SEO 元信息(标题、描述、规范路径)与插件详情页的生成规则。
 // 预渲染脚本(构建时)和前端路由(浏览器里切换页面时)共用这一份,保证两边一致。
+import type { Block } from "../guides/markdown.ts";
 import { CATEGORIES, authorOf, cadenceText, compatSummary, downloadsText, formatStars, groupFacts, type Plugin } from "../plugins/lib.ts";
 
 import { matchesTopic, topicList, topicOf } from "../plugins/topics.ts";
@@ -21,7 +22,14 @@ export type PageKind = "home" | "section" | "plugin" | "category" | "compat" | "
 export const OG_IMAGES: Partial<Record<PageKind, string>> = {};
 export const ogImage = (kind: PageKind | undefined): string => (kind && OG_IMAGES[kind]) || OG_IMAGE;
 
+/** 只使用正文中经 Markdown 解析器校验过的站内插图。 */
+export function guideImage(blocks: readonly Block[]): string {
+  const first = blocks.find((b) => b.t === "image");
+  return first ? SITE + first.src : ogImage("guide");
+}
+
 export interface PageMeta {
+  image?: string;
   path: string;
   title: string;
   description: string;
@@ -70,7 +78,7 @@ export const STATIC_PAGES: PageMeta[] = ([
   { path: "/rules", title: "收录与数据规则｜Zotero 中文社区", description: "了解插件收录与自动下架条件、兼容范围、公开数据和排序规则。目录内的插件一视同仁，没有推荐位和付费置顶，唯一例外是本社区自己的插件单独展示；未声明的兼容范围不作推定。", h1: "收录与数据规则" },
   { path: "/open-data", title: "开放数据｜插件目录与引用样式的 JSON 格式说明", description: "本站公开的机器可读文件：插件目录 /data/catalog.json 与中文引用样式一览 /data/styles.json。逐字段说明类型、含义与来源，附示例请求、更新方式和字段只增不改的兼容承诺。", h1: "开放数据" },
   { path: "/delisted", title: "已下架插件与原因｜Zotero 中文社区", description: "已下架插件名单,列出每个插件的下架原因、最近一次发布日期与下架日期。自动下架与社区管理下架分别按相应条件恢复。", h1: "已下架插件与原因", indexable: false },
-  { path: "/plugin", title: "Zotero 插件市场｜在桌面端搜索、安装和更新插件", description: "安装 Zotero 中文社区维护的开源插件市场，在文库中按版本和用途查找插件。安装或更新前可核对作者、来源和版本。", h1: "Zotero 桌面端插件市场" },
+  { path: "/plugin", title: "Zotero 插件市场下载与安装｜桌面端搜索和更新插件", description: "下载 zotero-community.xpi，拖入 Zotero 的「工具 → 插件」窗口。安装后从文库搜索框左侧打开市场，按版本筛选并核对作者来源。", h1: "Zotero 插件市场下载与安装" },
   { path: "/packs", title: "按科研阶段配 Zotero 插件｜本科生、硕士、博士与科研教师精选组合", description: "按本科毕业论文、硕士开题综述、博士 SCI 投稿与科研教师四个阶段，依据统一公开适配与活跃规则自动生成精简 Zotero 插件组合方案。", h1: "按科研阶段配插件" },
   { path: "/about", title: "关于本站｜Zotero 中文社区", description: "了解 Zotero 中文社区的用途与参与方式。本站由社区自发运营，提供插件信息、中文教程及期刊查询，与 Zotero 官方无隶属关系。", h1: "关于 Zotero 中文社区" },
   { path: "/en", title: "Zotero Chinese Community — Zotero 7–10 Plugin Directory & Market (zoterocn.org)", description: "Independent open-source Zotero 7–10 plugin directory (340+ active plugins), in-app Zotero Plugin Market add-on, version compatibility lists, and open JSON feeds.", h1: "Zotero Chinese Community", lang: "en" },

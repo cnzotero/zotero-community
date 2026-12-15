@@ -14,15 +14,23 @@ export function OfficialPluginPage() {
     <article className="section prose official-page">
       <p className="official-badge">{OFFICIAL.badge}</p>
       <h1 className="page-title">{pageMeta(OFFICIAL.pagePath).h1}</h1>
-      <p className="lead">{OFFICIAL.summary}当前版本 v{OFFICIAL.version},{OFFICIAL.compatText}。</p>
+      <p className="lead">在 Zotero 桌面端搜索、安装和更新插件。由 Zotero中文社区（zoterocn）独立维护，市场版本 v{OFFICIAL.version}，{OFFICIAL.compatText}。</p>
       <p>
-        <a className="btn" href={OFFICIAL.releaseUrl} target="_blank" rel="noopener noreferrer"><DownloadIcon size={14} /> 下载安装 v{OFFICIAL.version}</a>{" "}
-        <a className="btn btn-ghost" href={OFFICIAL.marketRepoUrl} target="_blank" rel="noopener noreferrer"><GithubIcon size={14} /> 插件市场独立仓库</a>{" "}
-        <Link to={OFFICIAL.docUrl} className="inline-link">图文使用教程</Link>{" "}
+        <a className="btn" href={OFFICIAL.downloadUrl} target="_blank" rel="noopener noreferrer"><DownloadIcon size={14} /> 下载 zotero-community.xpi</a>{" "}
+        <a className="btn btn-ghost" href={OFFICIAL.releaseUrl} target="_blank" rel="noopener noreferrer"><GithubIcon size={14} /> 查看 v{OFFICIAL.version} 发布说明</a>{" "}
+        <Link to={OFFICIAL.docUrl} className="inline-link">插件市场安装图解</Link>{" "}
         <Link to="/en/plugin" className="inline-link">English</Link>
       </p>
+      <p>只需要一个插件？到<Link to="/plugins" className="inline-link">网页插件商店</Link>选取安装包，再按<Link to="/guides/install-plugins" className="inline-link">Zotero 插件安装教程</Link>操作，无需另装市场。</p>
 
-      <p>只想下载一个插件？可以直接去<Link to="/plugins" className="inline-link">网页插件商店</Link>选取安装包，再按<Link to="/guides/install-plugins" className="inline-link">从文件安装教程</Link>操作。</p>
+      <h2>安装四步</h2>
+      <ol className="steps">
+        <li>保存上方的 <code>zotero-community.xpi</code> 文件。也可在发布页的 Assets 下找到它。</li>
+        <li>在 Zotero 桌面端选择「工具 → 插件」，把文件拖入插件窗口，或点齿轮选择「从文件安装附加组件」。</li>
+        <li>确认名称为「{OFFICIAL.name}」，核对版本和来源，再按提示安装。检查插件是否已启用。</li>
+        <li>回到文库窗口，点搜索框左侧的「插件市场」。首次使用可查看<Link to="/guides/community-plugin-market" className="inline-link">筛选与更新说明</Link>。</li>
+      </ol>
+
       <h2>它能做什么</h2>
       <ul>
         <li>在 Zotero 里直接浏览本站插件广场收录的 340+ 款在架活跃插件,按名称、简介或作者搜索,按用途分类筛选。</li>
@@ -66,14 +74,6 @@ export function OfficialPluginPage() {
           </tbody>
         </table>
       </div>
-
-      <h2>安装四步</h2>
-      <ol className="steps">
-        <li>打开 <Ext href={OFFICIAL.releaseUrl}>v{OFFICIAL.version} 发布页</Ext> 或 <Ext href={OFFICIAL.marketReleaseUrl}>独立插件仓库直链</Ext>,下载 <code>zotero-community.xpi</code>(不要下载源码压缩包)。</li>
-        <li>打开 Zotero,在菜单栏选「工具 → 插件」,点右上角的齿轮,选「从文件安装附加组件…」。</li>
-        <li>选择刚下载的 <code>zotero-community.xpi</code>,按提示完成安装。</li>
-        <li>回到文库界面,点工具栏里搜索框左侧的「插件市场」按钮,即可打开。</li>
-      </ol>
 
       <h2>使用流程</h2>
       <img className="flow-img" src="/images/plugin/install-flow.webp" alt="使用流程示意:浏览目录、筛选适配的插件、核对来源后确认、安装完成" width={1600} height={700} loading="lazy" decoding="async" />

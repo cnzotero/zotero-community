@@ -19,7 +19,7 @@ const meta = (key: "name" | "property", name: string) => () => {
 
 export function applyMeta(m: PageMeta): void {
   const url = pageUrl(m.path);
-  const img = ogImage(m.kind);
+  const img = m.image ?? ogImage(m.kind);
   document.documentElement.lang = m.lang ?? "zh-CN";
   document.title = m.title;
   upsert('meta[name="description"]', meta("name", "description"), "content", m.description);
@@ -39,6 +39,7 @@ export function applyMeta(m: PageMeta): void {
   upsert('meta[property="og:description"]', meta("property", "og:description"), "content", m.description);
   upsert('meta[property="og:url"]', meta("property", "og:url"), "content", url);
   upsert('meta[property="og:image"]', meta("property", "og:image"), "content", img);
+  upsert('meta[property="og:image:alt"]', meta("property", "og:image:alt"), "content", m.title);
   upsert('meta[name="twitter:title"]', meta("name", "twitter:title"), "content", m.title);
   upsert('meta[name="twitter:description"]', meta("name", "twitter:description"), "content", m.description);
   upsert('meta[name="twitter:image"]', meta("name", "twitter:image"), "content", img);

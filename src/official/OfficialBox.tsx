@@ -15,7 +15,7 @@ export function OfficialBox({ compact = false }: { compact?: boolean }) {
       </picture>
       <div className="official-body">
         <p className="official-badge">{OFFICIAL.badge}</p>
-        <h2 className="official-name">{OFFICIAL.name}</h2>
+        <h2 className="official-name">Zotero 桌面端插件市场</h2>
         <p className="official-summary">{OFFICIAL.summary}</p>
         <p className="meta official-facts">
           <span>当前版本 v{OFFICIAL.version}</span>
@@ -24,9 +24,9 @@ export function OfficialBox({ compact = false }: { compact?: boolean }) {
       </div>
       <div className="official-actions">
         <a className="btn" href={OFFICIAL.releaseUrl} target="_blank" rel="noopener noreferrer">
-          <DownloadIcon size={14} /> 下载安装
+          <DownloadIcon size={14} /> 查看发布页
         </a>
-        <Link to={OFFICIAL.pagePath} className="btn btn-ghost">安装教程</Link>
+        <Link to={OFFICIAL.pagePath} className="btn btn-ghost">下载与安装市场</Link>
       </div>
     </aside>
   );
