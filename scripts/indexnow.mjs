@@ -32,6 +32,24 @@ export function selectUrls(entries, { all = false, today = "" } = {}) {
   )];
 }
 
+// 推到 deploy 分支后，源站每十分钟拉取一次。只在公网批次一致后通知。
+export async function awaitPublished(id, {
+  request = fetch, pause = (ms) => new Promise(resolve => setTimeout(resolve, ms)), attempts = 25,
+} = {}) {
+  for (let n = 0; n < attempts; n++) {
+    if (n) await pause(30000);
+    try {
+      const r = await request(SITE + "/build-id.txt?check=" + encodeURIComponent(id) + "-" + n,
+        { cache: "no-store", signal: AbortSignal.timeout(5000) });
+      if (r.ok && (await r.text()).trim() === id) {
+        await pause(5000); // 等待同批次其他文件同步完毕
+        return true;
+      }
+    } catch { /* 同步期间的短暂网络错误在下一轮复查 */ }
+  }
+  return false;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const all = args.includes("--all");
@@ -41,6 +59,16 @@ async function main() {
   const urls = selectUrls(parseSitemap(xml), { all, today });
   console.log(`待通知 ${urls.length} 个地址${dryRun ? "(dry-run,不发送)" : ""}`);
   if (dryRun || urls.length === 0) return;
+  if (process.env.GITHUB_RUN_ID) {
+    const id = process.env.GITHUB_RUN_ID + "-" + process.env.GITHUB_RUN_ATTEMPT;
+    console.log("等待公网同步批次", id);
+    if (!await awaitPublished(id)) {
+      console.warn("::warning::公网未确认本批次，跳过 IndexNow 通知，请检查源站同步");
+      return;
+    }
+    console.log("已确认公网同步批次", id);
+  }
+
 
   const keyUrl = `${SITE}/${INDEXNOW_KEY}.txt`;
   const live = await fetch(keyUrl).then(async (r) => r.ok && (await r.text()).trim() === INDEXNOW_KEY).catch(() => false);
