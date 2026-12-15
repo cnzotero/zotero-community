@@ -218,3 +218,12 @@ export function wordCount(blocks: Block[]): number {
   const text = blocks.map((b) => (b.t === "ul" || b.t === "ol" ? b.items.map(textOf).join(" ") : b.t === "code" ? "" : b.t === "image" ? b.alt : textOf(b.inline))).join(" ");
   return (text.match(/[一-鿿]/g) ?? []).length + (text.replace(/[一-鿿]/g, " ").match(/[A-Za-z0-9]+/g) ?? []).length;
 }
+
+/** 保留站内已有的 #sec-N；正文、导航和结构化数据使用同一份章节位置。 */
+export function guideSections(blocks: readonly Block[]) {
+  const sections: { id: string; text: string; index: number }[] = [];
+  blocks.forEach((b, index) => {
+    if (b.t === "h2") sections.push({ id: "sec-" + (sections.length + 1), text: b.inline.map(x => x.v).join("").trim(), index });
+  });
+  return sections;
+}
