@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from "react";
+import { topicSteps } from "./topicSteps.ts";
 import { Link } from "../link.tsx";
 import { PageHero } from "../pageHero.tsx";
 import { PluginCard, PluginIndex, usePluginData } from "./PluginsPage.tsx";
@@ -14,6 +15,7 @@ const SHOWN = 24;
 export function TopicPage() {
   const key = /^\/topics\/([a-z0-9-]+)/.exec(currentPath())?.[1] ?? "";
   const topic = topicOf(key);
+  const steps = topicSteps[key];
   const loaded = usePluginData();
   const now = useNow();
   const all = loaded.state === "ready" ? loaded.data.plugins : [];
@@ -43,6 +45,11 @@ export function TopicPage() {
       <PageHero kind="hero" title={meta.h1} lead={topicIntro(key)}>
         <Link to="/plugins" className="inline-link hero-link">← 返回插件广场</Link>
       </PageHero>
+      {steps && (
+        <nav className="chips" aria-label="操作教程">
+          {steps.map(({ to, label }) => <Link key={to} to={to} className="chip">{label}</Link>)}
+        </nav>
+      )}
       {loaded.state === "loading" && <p className="empty" role="status">正在加载…</p>}
       {loaded.state === "error" && <div className="empty" role="alert">加载失败。<button className="linklike" onClick={loaded.retry}>重试</button></div>}
       {loaded.state === "ready" && list.length < MIN_TOPIC_PLUGINS && (
