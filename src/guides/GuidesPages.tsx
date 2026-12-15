@@ -4,6 +4,7 @@ import { Link } from "../link.tsx";
 import { filterArticles, filterGuides } from "../search.ts";
 import { applyMeta } from "../seo/head.ts";
 import { SITE_NAME, guideImage, pageMeta } from "../seo/pages.ts";
+import { relatedSteps } from "./related.ts";
 import { currentPath } from "../ssr.ts";
 import { categoryAnchor, groupArticles, guideCategoryLabel, sameCategory } from "./categories.ts";
 import { ARTICLES, articleBySlug, articlePath, articleSlugFromPath } from "./content.ts";
@@ -127,6 +128,7 @@ export function GuideArticle() {
   const next = group[i + 1];
   const others = group.filter((x) => x.slug !== a.slug);
   const label = guideCategoryLabel(a.category);
+  const steps = relatedSteps[a.slug];
   const toc = guideSections(a.blocks);
   const headingIds = new Map(toc.map(({ index, id }) => [index, id]));
   const highlightIdx = new Set<number>();
@@ -160,6 +162,12 @@ export function GuideArticle() {
           </details>
         )}
         {a.blocks.map((b, k) => <BlockView key={k} b={b} headingId={headingIds.get(k)} highlight={highlightIdx.has(k)} />)}
+        {steps && (
+          <nav className="related-guides" id="related-steps" aria-label="下一步操作">
+            <strong>接下来可以做什么</strong>
+            <ul>{steps.map(({ to, label }) => <li key={to}><Link to={to} className="inline-link">{label}</Link></li>)}</ul>
+          </nav>
+        )}
         <section className="sources" aria-labelledby="src-title">
           <h2 id="src-title">参考来源</h2>
           <ul>{a.sources.map((s) => <li key={s}><a href={s} target="_blank" rel="noopener noreferrer" className="inline-link">{s}</a></li>)}</ul>
@@ -257,13 +265,16 @@ export function Guides() {
           </div>
           <div>
             <h2>从开题到写作</h2>
+            <Link to="/guides/literature-search-connector#sec-2">文献检索与中英文检索式</Link>
             <Link to="/guides/proposal-research-question">缩小开题问题</Link>
             <Link to="/guides/literature-review-evidence-table">整理综述证据表</Link>
+            <Link to="/guides/gb-t-7714#sec-2">核对参考文献格式与国标样式</Link>
             <Link to="/guides/word-insert-citations">在 Word 插入引文</Link>
             <Link to="/guides/word-citation-page-numbers">分别标注引文页码</Link>
           </div>
           <div>
             <h2>查常用步骤</h2>
+            <Link to="/guides/zotero-where-to-download-plugins#sec-3">Zotero 插件下载与来源核对</Link>
             <Link to="/guides/install-plugins#sec-3">从文件安装 Zotero 插件</Link>
             <Link to="/guides/zotero-plugin-market-install#sec-5">从插件市场安装与更新</Link>
             <Link to="/guides/zotero-translate-plugins-bilingual-setup#sec-3">对比翻译插件的输出</Link>
