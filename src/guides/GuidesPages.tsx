@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { GUIDES, type GuideEntry } from "../content.ts";
 import { Link } from "../link.tsx";
-import { filterGuides } from "../search.ts";
+import { filterArticles, filterGuides } from "../search.ts";
 import { applyMeta } from "../seo/head.ts";
 import { SITE_NAME, guideImage, pageMeta } from "../seo/pages.ts";
 import { currentPath } from "../ssr.ts";
@@ -28,12 +28,36 @@ function InlineView({ inline }: { inline: Inline[] }) {
 
 const inlinePlain = (inline: Inline[]): string => inline.map((x) => x.v).join("").trim();
 
+function Template({ text }: { text: string }) {
+  const [message, setMessage] = useState("");
+  useEffect(() => {
+    if (!message) return;
+    const timer = window.setTimeout(() => setMessage(""), 3000);
+    return () => window.clearTimeout(timer);
+  }, [message]);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setMessage("已复制");
+    } catch {
+      setMessage("请选中下方文字手动复制");
+    }
+  };
+  return (
+    <div className="guide-template">
+      <div className="guide-copy"><span role="status">{message}</span><button type="button" className="chip" onClick={copy}>复制示例</button></div>
+      <pre className="codeblock"><code>{text}</code></pre>
+    </div>
+  );
+}
+
 function BlockView({ b, headingId, highlight }: { b: Block; headingId?: string; highlight?: boolean }) {
   if (b.t === "h2") return <>{headingId ? <span id={headingId} className="toc-anchor" /> : null}<h2><InlineView inline={b.inline} /></h2></>;
   if (b.t === "h3") return <h3><InlineView inline={b.inline} /></h3>;
   if (b.t === "p") return <p className={highlight ? "callout-lead" : undefined}><InlineView inline={b.inline} /></p>;
   if (b.t === "image") return <p><img src={b.src} alt={b.alt} loading="lazy" style={{ maxWidth: "100%", height: "auto" }} /></p>;
   if (b.t === "quote") return <blockquote><InlineView inline={b.inline} /></blockquote>;
+  if (b.t === "code" && b.lang === "text") return <Template key={b.v} text={b.v} />;
   if (b.t === "code") return <pre className="codeblock"><code>{b.v}</code></pre>;
   const items = b.items.map((it, i) => <li key={i}><InlineView inline={it} /></li>);
   return b.t === "ol" ? <ol>{items}</ol> : <ul>{items}</ul>;
@@ -42,15 +66,15 @@ function BlockView({ b, headingId, highlight }: { b: Block; headingId?: string; 
 const minutes = (a: Article) => Math.max(1, Math.round(wordCount(a.blocks) / 400));
 
 /** 教程总览:顶部是分类锚点导航,下面按分类分组(分类顺序固定,没有文章的分类不显示,组内按 order)。 */
-export function GuideIndex() {
-  const groups = groupArticles(ARTICLES);
+export function GuideIndex({ articles = ARTICLES, searching = false }: { articles?: Article[]; searching?: boolean }) {
+  const groups = searching ? [{ key: "matches", label: "搜索结果", articles }] : groupArticles(articles);
   return (
     <>
-      <nav className="chips guide-cats" aria-label="教程分类">
+      {!searching && <nav className="chips guide-cats" aria-label="教程分类">
         {groups.map((g) => (
           <a key={g.key} href={`#${categoryAnchor(g.key)}`} className="chip">{g.label}<span className="guide-cat-n">{g.articles.length}</span></a>
         ))}
-      </nav>
+      </nav>}
       {groups.map((g) => (
         <section key={g.key} id={categoryAnchor(g.key)} className="series guide-group" aria-labelledby={`${categoryAnchor(g.key)}-title`}>
           <h2 id={`${categoryAnchor(g.key)}-title`}>{g.label}</h2>
@@ -201,14 +225,38 @@ export function Guides() {
   const [q, setQ] = useState("");
   const [topic, setTopic] = useState<GuideEntry["topic"] | "all">("all");
   const topics = useMemo(() => Array.from(new Set(GUIDES.map((g) => g.topic))), []);
+  const articles = useMemo(() => filterArticles(ARTICLES, q), [q]);
   const list = filterGuides(GUIDES, { query: q, topic });
   return (
     <section className="section">
       <h1 className="page-title">{pageMeta("/guides").h1}</h1>
-      <p className="lead">按分类整理的 Zotero 使用教程与插件开发教程。每篇写明适用版本、核对日期与参考来源,未亲自验证的步骤会标注「未实测」或「待核实」。</p>
-      <GuideIndex />
-      <h2 className="more-guides">更多使用教程</h2>
-      <SearchBox value={q} onChange={setQ} placeholder="搜索教程" />
+      <p className="lead">从安装插件到写开题报告，按任务选一条路线，或在 {ARTICLES.length} 篇中文教程中搜索具体问题。</p>
+      <SearchBox value={q} onChange={setQ} placeholder="搜索教程标题和正文，如插件安装、页码" />
+      {q.trim() ? (
+        <div className="guide-results">
+          <span role="status">找到 {articles.length} 篇站内教程</span>
+          <button type="button" className="chip" onClick={() => setQ("")}>清除搜索</button>
+        </div>
+      ) : (
+        <nav className="guide-routes" aria-label="按任务阅读">
+          <div>
+            <h2>安装和管理插件</h2>
+            <Link to="/plugins">按用途下载插件</Link>
+            <Link to="/guides/install-plugins">安装 .xpi 文件</Link>
+            <Link to="/guides/zotero-plugin-market-install">在桌面市场更新插件</Link>
+            <Link to="/guides/zotero-plugin-team-checklist">复制课题组插件清单</Link>
+          </div>
+          <div>
+            <h2>从开题到写作</h2>
+            <Link to="/guides/proposal-research-question">缩小开题问题</Link>
+            <Link to="/guides/literature-review-evidence-table">整理综述证据表</Link>
+            <Link to="/guides/word-insert-citations">在 Word 插入引文</Link>
+            <Link to="/guides/word-citation-page-numbers">分别标注引文页码</Link>
+          </div>
+        </nav>
+      )}
+      {articles.length > 0 && <GuideIndex articles={articles} searching={!!q.trim()} />}
+      <h2 className="more-guides">Zotero 官方文档</h2>
       <div className="chips" role="group" aria-label="主题">
         <button className={topic === "all" ? "chip on" : "chip"} onClick={() => setTopic("all")}>全部</button>
         {topics.map((t) => (

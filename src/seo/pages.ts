@@ -72,7 +72,7 @@ export const STATIC_PAGES: PageMeta[] = ([
   { path: "/plugins/charts", title: "Zotero 插件排行榜（Awesome Zotero Plugins）｜按星标、下载量与更新热度排序", description: "Zotero 插件排行榜（Awesome Zotero Plugins）：每日同步 340+ 款在架插件的 GitHub 星标榜、累计下载榜、本周飙升榜、更新最勤榜与 Zotero 7–10 版本适配分布。", h1: "Zotero 插件排行榜" },
   { path: "/journals", title: "期刊查询｜中科院分区、JCR 分区、影响因子与中文核心查询", description: "直接浏览高频 SCI / SSCI 与中文核心期刊，或输入期刊名称、缩写、ISSN 查询中科院分区、JCR 分区、影响因子、CCF、北大核心与 CSSCI 收录情况。", h1: "期刊查询" },
   { path: "/submission", title: "投稿建议｜SCI 与中文期刊选刊、投稿前检查清单与审稿意见回复指南", description: "科研论文投稿实操指南：涵盖选刊 4 步核对、投稿前 10 项终检清单（参考文献格式、图表、伦理与匿名化）、审稿意见回复框架与常见初审拒稿避坑。", h1: "投稿建议" },
-  { path: "/guides", title: "Zotero 使用教程｜安装、插件、引用样式、同步备份与插件开发", description: "Zotero 中文使用教程：安装 Zotero 与浏览器 Connector，安装、挑选和排查插件，查找 GB/T 7714 等引用样式并在 Word 中切换，同步与备份文库，以及插件开发入门。每篇附官方参考来源。", h1: "Zotero 使用教程" },
+  { path: "/guides", title: "Zotero 使用教程｜插件安装、文献综述、开题报告与 Word 引用", description: "查找 Zotero 插件下载与安装步骤，整理中文文献、同步与备份文库，用证据表写文献综述、缩小开题问题，在 Word 中标注引文页码和切换 GB/T 7714 样式。另有插件开发教程。", h1: "Zotero 使用教程" },
   { path: "/styles", title: "Zotero 引用样式｜添加、切换与中文样式查找", description: "依据 Zotero 官方文档，说明引用样式（CSL）从哪里来、如何从官方样式库或本地文件添加、如何在 Word 与 LibreOffice 中切换，以及到哪里查找 GB/T 7714 等中文样式。投稿前以目标期刊最新要求为准。", h1: "Zotero 引用样式" },
   { path: "/forum", title: "Zotero 问答讨论｜高频排错速查与社区交流入口", description: "Zotero 中文社区问答与排错中心：按安装升级、插件兼容、Word/WPS 引用、WebDAV 同步与中文样式分类速查高频问题，并直达 GitHub Discussions 参与公开交流。", h1: "Zotero 问答讨论" },
   { path: "/rules", title: "收录与数据规则｜Zotero 中文社区", description: "了解插件收录与自动下架条件、兼容范围、公开数据和排序规则。目录内的插件一视同仁，没有推荐位和付费置顶，唯一例外是本社区自己的插件单独展示；未声明的兼容范围不作推定。", h1: "收录与数据规则" },

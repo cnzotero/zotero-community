@@ -458,6 +458,15 @@ body { background: var(--bg); }
 .guide-cats .chip { gap: 6px; }
 .guide-cat-n { font-size: 12px; color: var(--muted); }
 .guide-group { scroll-margin-top: 72px; }
+.guide-routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; margin: 20px 0; }
+.guide-routes > div { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; }
+.guide-routes h2 { font-size: 18px; margin: 0 0 8px; }
+.guide-routes a { color: var(--accent); display: block; font-size: 15px; padding: 8px 0; }
+.guide-routes a + a { border-top: 1px solid var(--line); }
+.guide-routes a:hover { text-decoration: underline; }
+.guide-results, .guide-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; margin-top: 12px; }
+.guide-copy { justify-content: flex-end; }
+.guide-template .codeblock { margin-top: 6px; }
 .guide-home-group ul, .related-guides ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 .guide-home-group li { font-size: 14px; }
 .guide-home-group h3 a:hover { color: var(--accent); }
