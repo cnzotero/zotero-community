@@ -50,7 +50,7 @@ test("历史快照:同一天覆盖、按日期排序、只留最近 N 天", () =
 
 import {
   applyRelease, applySiteDownloads, fetchSiteDownloads, formatCarryover, manifestInfo, mergeCadence, needsManifest, pickLatestRelease, refreshPlugin,
-  shiftHistory, shiftMonthly, trackDownloads, versionFromTag,
+  shiftHistory, shiftMonthly, syncDeclaredMajors, trackDownloads, versionFromTag,
 } from "./refresh-plugins.mjs";
 import { findCollapses, mergeCandidates, persistentDrop } from "./carryover-scan.mjs";
 import { feedReleases, validateFeed, buildFeed } from "./catalog-feed.mjs";
@@ -118,6 +118,7 @@ test("并入新发布:更新最新版本与范围覆盖的各大版本安装包;
   assert.deepEqual(p.latest, { version: "2.0.0", date: "2026-11-15", releaseUrl: `${GH}/releases/tag/v2.0.0` });
   assert.equal(p.updated, "2026-11-15");
   assert.deepEqual(p.downloads.map((d) => [d.t, d.v]), [[6, "0.9.0"], [7, "1.0.0"], [8, "2.0.0"], [9, "2.0.0"], [10, "2.0.0"]]);
+  assert.deepEqual(p.zotero, { declared: true, majors: [7, 8, 9, 10] });
   assert.deepEqual(p.downloads.find((d) => d.t === 10), { t: 10, v: "2.0.0", u: `${GH}/releases/download/v2.0.0/demo-v2.0.0.xpi`, min: "7.9", max: "10.*", d: "2026-11-15" });
   assert.equal(needsManifest(p, r), false); // 已经并入,明天不再下载
   const dropped = [];
@@ -138,6 +139,26 @@ test("并入新发布:版本更低的补丁发布不把最新版本拉回去;读
   applyRelease(q, pickLatestRelease([rel("v1.2.0", "2026-11-16T00:00:00Z", ["demo-v1.2.0.xpi"])], "acme/demo"), null);
   assert.equal(q.latest.version, "1.2.0");
   assert.equal(JSON.stringify(q.downloads), before);
+});
+
+test("并入新发布:作者扩大适配范围或首次声明兼容范围时,同步补齐 zotero.majors", () => {
+  const p = {
+    ...basePlugin(),
+    zotero: { declared: true, majors: [7] },
+    downloads: [{ t: 7, v: "1.0.0", u: `${GH}/releases/download/v1.0.0/demo-v1.0.0.xpi`, min: "6.999", max: "7.*", d: "2026-01-01" }],
+  };
+  const r = pickLatestRelease([rel("v2.1.1", "2026-12-13T00:00:00Z", ["demo-v2.1.1.xpi"])], "acme/demo", ["demo-v1.0.0.xpi"]);
+  applyRelease(p, r, { version: "2.1.1", min: "6.999", max: "10.0.*" });
+  assert.deepEqual(p.zotero, { declared: true, majors: [7, 8, 9, 10] });
+
+  const u = {
+    ...basePlugin(),
+    zotero: { declared: false, majors: [] },
+    downloads: [{ t: 7, v: "0.1.0", u: `${GH}/releases/download/v0.1.0/demo-v0.1.0.xpi`, min: "6.999", max: "10.0.*" }],
+  };
+  assert.equal(syncDeclaredMajors(u), true);
+  assert.deepEqual(u.zotero, { declared: true, majors: [7, 8, 9, 10] });
+  assert.equal(syncDeclaredMajors(u), false);
 });
 
 test("单个插件读安装包失败:保留旧安装包,星标与节奏照常更新,不抛错", async () => {
