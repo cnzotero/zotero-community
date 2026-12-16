@@ -381,6 +381,18 @@
     return { kind: "installed", version: inst.version, active };
   }
 
+  // Keep the search, category and compatibility filters when switching views.
+  function marketViews(plugins, version, installed) {
+    const views = { all: plugins, installed: [], update: [] };
+    for (const p of plugins) {
+      const { kind } = installState(p, pickRelease(p, version), installed);
+      if (kind === "installed" || kind === "update") views.installed.push(p);
+      if (kind === "update") views.update.push(p);
+    }
+    return views;
+  }
+
+
   /**
    * 点击「安装 / 更新」时重新取安装目标:只从目录里这个插件适配当前版本的那条发布记录取地址,并再次校验。
    * 返回 { ok: true, release, host } 或 { ok: false, message }。
@@ -631,6 +643,7 @@
     filterPlugins,
     sortPlugins,
     installState,
+    marketViews,
     installTarget,
     installErrorText,
     detailUrl,

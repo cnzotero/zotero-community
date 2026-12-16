@@ -540,3 +540,15 @@ test("缓存大小上限:超过上限或大小未知时不读,读回的文本超
   assert.equal(L.readCacheEntry(huge, now), null);
   assert.ok(L.readCacheEntry(L.makeCacheEntry(catalog([plugin()]), now), now));
 });
+
+test("本机筛选保留原顺序，可更新计入已安装，缺标识不计入", () => {
+  const pkg = (i, v) => plugin({ releases: [rel({ i, v })] });
+  const a = pkg("id1", "1.1"), b = pkg("id2", "1.0");
+  const list = [a, pkg("absent", "2.0"), b, plugin()];
+  const items = new Map([["id1", { version: "1.0" }], ["id2", { version: "1.0", active: false }]]);
+  const views = L.marketViews(list, "10.0.2", items);
+  assert.deepEqual(views.all, list);
+  assert.deepEqual(views.installed, [a, b]);
+  assert.deepEqual(views.update, [a]);
+  assert.deepEqual(L.marketViews([b], "10.0.2", items).update, []);
+});
