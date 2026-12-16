@@ -2,6 +2,7 @@ import { Link } from "../link.tsx";
 import { DownloadIcon, GithubIcon } from "../icons.tsx";
 import { pageMeta } from "../seo/pages.ts";
 import { OFFICIAL_PLUGIN_FAQS } from "../seo/faqs.ts";
+import downloads from "../data/market-downloads.json" with { type: "json" };
 import { OFFICIAL } from "./official.ts";
 
 function Ext({ href, children }: { href: string; children: React.ReactNode }) {
@@ -21,6 +22,11 @@ export function OfficialPluginPage() {
         <Link to={OFFICIAL.docUrl} className="inline-link">插件市场安装图解</Link>{" "}
         <Link to="/en/plugin" className="inline-link">English</Link>
       </p>
+      <p className="meta">
+        <strong>安装包累计下载 {(downloads.community + downloads.market).toLocaleString("zh-CN")} 次</strong>
+        <span>截至 {downloads.date}</span>
+      </p>
+      <p>统计两个 GitHub 发布仓库的正式版安装包，含重复下载和更新。插件不收集用户身份，无法据此统计独立安装人数。</p>
       <p>只需要一个插件？到<Link to="/plugins" className="inline-link">网页插件商店</Link>选取安装包，再按<Link to="/guides/install-plugins" className="inline-link">Zotero 插件安装教程</Link>操作，无需另装市场。</p>
 
       <h2>安装四步</h2>

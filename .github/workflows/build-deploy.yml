@@ -51,6 +51,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: 刷新社区插件安装包下载汇总
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: node scripts/refresh-market-downloads.mjs
+
       # 内容指纹台账:按页面的有意义内容算指纹,内容没变就沿用旧日期(sitemap 的 lastmod 不再每天变)。
       # 同一步还更新下架台账 src/data/delisted.json(按收录规则自动下架的插件从哪天起下架;恢复上架的删除),
       # 它也在 src/data 下,下一步的 git add src/data 会一并提交,所以不需要另加步骤。
