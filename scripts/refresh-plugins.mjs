@@ -148,11 +148,25 @@ const covers = (min, max, major) => {
   return !(min && compareVersions(v, min) < 0) && !(max && compareVersions(v, max) > 0);
 };
 
+/** 按安装包清单里已声明的兼容范围补齐 p.zotero(只覆盖 ZOTERO_VERSIONS,不缩小既有声明)。 */
+export function syncDeclaredMajors(p) {
+  const fromDl = ZOTERO_VERSIONS.filter((t) =>
+    (p.downloads ?? []).some((d) => (d.min || d.max) && covers(d.min, d.max, t))
+  );
+  if (fromDl.length === 0) return false;
+  const prev = p.zotero?.declared && Array.isArray(p.zotero.majors) ? p.zotero.majors : [];
+  const merged = [...new Set([...prev, ...fromDl])].sort((a, b) => a - b);
+  if (p.zotero?.declared === true && merged.length === prev.length && merged.every((v, i) => v === prev[i])) return false;
+  p.zotero = { declared: true, majors: merged };
+  return true;
+}
+
 /**
  * 把一个发布并入插件数据。info 是安装包 manifest 的信息(可为 null)。
  * - latest:版本号(manifest 优先,其次标签)高于现有的才更新;不让「后补的旧大版本修订」把最新版本拉回去。
  * - downloads:只有 manifest 声明了兼容范围时才动。范围覆盖的每个大版本(现有条目的大版本 ∪ 7–当前已知最大版本):
  *   已有条目且新版本更高 → 替换;没有条目 → 新增。范围不覆盖的大版本保留旧条目(那是给旧版 Zotero 的安装包)。
+ * - zotero:同步补齐安装包清单里声明覆盖的 ZOTERO_VERSIONS 大版本,避免新版本扩展适配范围后目录页仍停留在旧范围。
  * 返回 { latest: boolean, downloads: boolean }。
  */
 export function applyRelease(p, rel, info) {
@@ -177,6 +191,7 @@ export function applyRelease(p, rel, info) {
       changed.downloads = true;
     }
     if (changed.downloads) p.downloads = downloads.sort((a, b) => a.t - b.t);
+    syncDeclaredMajors(p);
   }
   if (p.latest && p.latest.date > (p.updated || "")) p.updated = p.latest.date;
   return changed;
@@ -330,6 +345,7 @@ export async function refreshPlugin(p, repo, nodes, truncated, ctx) {
       }
     }
     applyRelease(p, rel, info);
+    syncDeclaredMajors(p);
   } catch (e) {
     log(`${p.id} 最新版本未更新:${String(e).slice(0, 100)}`);
   }
