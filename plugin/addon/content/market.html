@@ -17,6 +17,11 @@
       <label class="check"><input id="compat" type="checkbox" checked="checked" /> <span id="compat-label">只显示适配当前 Zotero 的插件</span></label>
     </div>
     <div class="bar-row status-row">
+      <div class="scope" role="group" aria-label="按本机安装状态筛选">
+        <button type="button" id="all" aria-pressed="true">全部</button>
+        <button type="button" id="installed" aria-pressed="false">已安装</button>
+        <button type="button" id="update" aria-pressed="false">可更新</button>
+      </div>
       <span id="status" role="status"></span>
       <button id="reload" type="button">刷新目录</button>
     </div>
@@ -26,7 +31,7 @@
   <main id="list" aria-live="polite"></main>
 
   <footer class="foot">
-    插件信息来自 Zotero 中文社区(zoterocn.org)公开的插件目录,所有插件按同一套规则排序,没有推荐位、没有置顶。安装包来自作者在 github.com 的发布页。
+    目录来自 Zotero 中文社区 · 安装状态仅在本机识别 · 安装包来自作者的 GitHub 发布页
   </footer>
 
   <dialog id="confirm" aria-labelledby="confirm-title">

@@ -20,6 +20,8 @@
     source: null, // "network" | "cache"
     savedAt: null,
     installed: new Map(),
+    readable: false,
+    scope: "all",
     busy: new Set(),
     results: new Map(), // 插件 id → { text, error, restart }
     zoteroVersion: String(Zotero.version || ""),
@@ -167,8 +169,11 @@
   async function refreshInstalled() {
     try {
       const addons = await AddonManager.getAllAddons();
+      state.readable = true;
       state.installed = new Map(addons.map((a) => [a.id, { version: a.version, active: a.isActive }]));
     } catch (e) {
+      state.readable = false;
+      state.scope = "all";
       Zotero.logError(e);
     }
   }
@@ -211,18 +216,26 @@
 
   function visiblePlugins() {
     if (!state.catalog) return [];
-    return L.sortPlugins(L.filterPlugins(state.catalog.plugins, filters()), $("sort").value);
+    const views = L.marketViews(L.filterPlugins(state.catalog.plugins, filters()), state.zoteroVersion, state.installed);
+    for (const [key, name] of [["all", "全部"], ["installed", "已安装"], ["update", "可更新"]]) {
+      const tab = $(key);
+      tab.disabled = key !== "all" && !state.readable;
+      tab.textContent = name + " " + (tab.disabled ? "—" : views[key].length);
+      tab.title = tab.disabled ? "未能读取本机安装状态" : "当前筛选范围内的目录条目";
+      tab.setAttribute("aria-pressed", String(key === state.scope));
+    }
+    return L.sortPlugins(views[state.scope], $("sort").value);
   }
 
   /** 状态行:数据日期、来源、显示条数、当前 Zotero 版本。shownCount 省略时按当前筛选重新计算。 */
   function renderStatus(shownCount) {
     if (!state.catalog) return;
-    const n = shownCount === undefined ? visiblePlugins().length : shownCount;
+    if (shownCount === undefined) visiblePlugins();
     const parts = [];
-    const from = state.checking ? "(本机保存的目录,正在检查更新…)" : state.source === "cache" ? "(离线缓存)" : "";
-    if (state.catalog.generatedAt) parts.push("数据更新于 " + state.catalog.generatedAt + from);
-    parts.push("显示 " + n + " / " + state.catalog.plugins.length + " 款");
-    if (state.zoteroVersion) parts.push("当前 Zotero " + state.zoteroVersion);
+    const from = state.checking ? " · 正在检查更新…" : state.source === "cache" ? "(离线缓存)" : "";
+    if (state.catalog.generatedAt) parts.push("目录 " + state.catalog.generatedAt + from);
+
+    if (!state.readable) parts.push("无法读取本机状态");
     setStatus(parts.join(" · "));
   }
 
@@ -236,7 +249,9 @@
     const shown = visiblePlugins();
     renderStatus(shown.length);
     if (shown.length === 0) {
-      const tip = $("compat").checked ? "没有符合条件的插件。可以取消勾选「只显示适配当前 Zotero 的插件」查看全部。" : "没有符合条件的插件。";
+      const tip = state.scope === "update" ? "当前筛选范围内没有可更新的插件。" :
+        state.scope === "installed" ? "当前筛选范围内没有识别到已安装的插件。" :
+        $("compat").checked ? "没有符合条件的插件。请尝试取消兼容筛选。" : "没有符合条件的插件。";
       list.appendChild(el("p", { class: "empty" }, tip));
       return;
     }
@@ -429,12 +444,20 @@
     const sort = $("sort");
     for (const s of L.SORTS) sort.appendChild(el("option", { value: s.key }, s.label));
     sort.value = "stars";
-    $("compat-label").textContent = state.major ? "只显示适配 Zotero " + state.major + " 的插件" : "只显示适配当前 Zotero 的插件";
+    $("compat-label").textContent = state.major ? "适配 Zotero " + state.major : "仅看兼容";
     $("q").addEventListener("input", () => {
       cancelTimer(searchTimer);
       searchTimer = later(render, 150);
     });
     for (const id of ["cat", "sort", "compat"]) $(id).addEventListener("change", render);
+    for (const key of ["all", "installed", "update"]) {
+      $(key).addEventListener("click", () => {
+        if (!state.catalog) return;
+        state.scope = key;
+        $("list").scrollTop = 0;
+        render();
+      });
+    }
     $("reload").addEventListener("click", () => load());
     // 在附加组件管理器里安装、卸载、启用或停用插件后,刷新卡片上的安装状态
     const refresh = () => {
