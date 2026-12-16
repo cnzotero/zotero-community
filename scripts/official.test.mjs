@@ -84,6 +84,8 @@ test("介绍页 /plugin:进 sitemap,带 SoftwareApplication 结构化数据,版�
   assert.ok(entries.some((e) => e.path === "/plugin"));
   assert.match(readFileSync(join(dir, "sitemap.xml"), "utf8"), /<loc>https:\/\/zoterocn\.org\/plugin<\/loc>/);
   const html = read("/plugin");
+  assert.match(html.replace(/<!-- -->/g, ""), /安装包累计下载 [\d,]+ 次/);
+  assert.match(html.replace(/<!-- -->/g, ""), /无法据此统计独立安装人数/);
   assert.match(html, /<link rel="canonical" href="https:\/\/zoterocn\.org\/plugin" \/>/);
   const lds = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const app = lds.find((j) => j["@type"] === "SoftwareApplication");
