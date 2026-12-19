@@ -38,6 +38,12 @@ export function OfficialPluginPage() {
         <li>回到文库窗口，点搜索框左侧的「插件市场」。首次使用可查看<Link to="/guides/community-plugin-market" className="inline-link">筛选与更新说明</Link>。</li>
       </ol>
 
+      <h2 id="market-first">第一次打开插件市场</h2>
+      <p>先搜一个用途，例如「翻译」。保留当前版本筛选，打开一个结果，核对作者、支持的版本和安装状态。选中「已安装」的插件时，先看有没有更新，无需重复安装。</p>
+      <p>文库里还没有「插件市场」？在「工具 → 插件」确认市场已启用，再回到文库窗口。
+        <span onClick={() => countEntry("market-guide")}><Link className="inline-link" to="/guides/community-plugin-market">对照市场操作图解</Link></span>
+      </p>
+
       <h2>它能做什么</h2>
       <ul>
         <li>在 Zotero 里直接浏览本站插件广场收录的 340+ 款在架活跃插件,按名称、简介或作者搜索,按用途分类筛选。</li>
