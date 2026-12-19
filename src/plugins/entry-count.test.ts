@@ -9,3 +9,10 @@ test("anonymous counts separate the market from the product and omit URLs", () =
   }
   assert.equal(entryPath("market-xpi", "/plugin"), "/entry-count.txt?action=market-xpi&surface=market");
 });
+
+test("first-use help and desktop market downloads stay out of product download totals", () => {
+  assert.equal(entryPath("market-xpi", "/"), "/entry-count.txt?action=market-xpi&surface=home");
+  assert.equal(entryPath("market-xpi", "/plugins"), "/entry-count.txt?action=market-xpi&surface=catalog");
+  assert.equal(entryPath("market-guide", "/plugin"), "/entry-count.txt?action=market-guide&surface=market");
+  assert.equal(entryPath("first-use", "/plugins/wdcpclover/ai4paper"), "/entry-count.txt?action=first-use&surface=detail");
+});
