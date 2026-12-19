@@ -3,6 +3,7 @@ import { DownloadIcon, GithubIcon } from "../icons.tsx";
 import { pageMeta } from "../seo/pages.ts";
 import { OFFICIAL_PLUGIN_FAQS } from "../seo/faqs.ts";
 import downloads from "../data/market-downloads.json" with { type: "json" };
+import { countEntry } from "../plugins/entry-count.ts";
 import { OFFICIAL } from "./official.ts";
 
 function Ext({ href, children }: { href: string; children: React.ReactNode }) {
@@ -17,7 +18,7 @@ export function OfficialPluginPage() {
       <h1 className="page-title">{pageMeta(OFFICIAL.pagePath).h1}</h1>
       <p className="lead">在 Zotero 桌面端搜索、安装和更新插件。由 Zotero中文社区（zoterocn）独立维护，市场版本 v{OFFICIAL.version}，{OFFICIAL.compatText}。</p>
       <p>
-        <a className="btn" href={OFFICIAL.downloadUrl} target="_blank" rel="noopener noreferrer"><DownloadIcon size={14} /> 下载 zotero-community.xpi</a>{" "}
+        <a className="btn" href={OFFICIAL.downloadUrl} onClick={() => countEntry("market-xpi")} target="_blank" rel="noopener noreferrer"><DownloadIcon size={14} /> 下载 zotero-community.xpi</a>{" "}
         <a className="btn btn-ghost" href={OFFICIAL.releaseUrl} target="_blank" rel="noopener noreferrer"><GithubIcon size={14} /> 查看 v{OFFICIAL.version} 发布说明</a>{" "}
         <Link to={OFFICIAL.docUrl} className="inline-link">插件市场安装图解</Link>{" "}
         <Link to="/en/plugin" className="inline-link">English</Link>
@@ -29,7 +30,7 @@ export function OfficialPluginPage() {
       <p>统计两个 GitHub 发布仓库的正式版安装包，含重复下载和更新。插件不收集用户身份，无法据此统计独立安装人数。</p>
       <p>只需要一个插件？到<Link to="/plugins" className="inline-link">网页插件商店</Link>选取安装包，再按<Link to="/guides/install-plugins" className="inline-link">Zotero 插件安装教程</Link>操作，无需另装市场。</p>
 
-      <h2>安装四步</h2>
+      <h2 id="market-install">安装四步</h2>
       <ol className="steps">
         <li>保存上方的 <code>zotero-community.xpi</code> 文件。也可在发布页的 Assets 下找到它。</li>
         <li>在 Zotero 桌面端选择「工具 → 插件」，把文件拖入插件窗口，或点齿轮选择「从文件安装附加组件」。</li>
@@ -46,7 +47,8 @@ export function OfficialPluginPage() {
         <li>目录内的插件一视同仁:目录内的插件没有推荐位、没有付费置顶,也不按作者区别对待。</li>
       </ul>
 
-      <h2>插件市场 vs 手动找 .xpi 安装</h2>
+      <h2 id="market-or-download">插件市场 vs 手动找 .xpi 安装</h2>
+      <p>例如只想翻译 PDF，可先看<Link to="/topics/translate" className="inline-link">翻译插件列表</Link>，对照划词和全文翻译功能。如果还需要管理多个插件，安装市场后，在文库搜索框左侧打开「插件市场」，按当前 Zotero 版本筛选。</p>
       <div className="table-wrap">
         <table className="data-table">
           <thead>

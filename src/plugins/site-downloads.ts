@@ -4,6 +4,8 @@
 // 口径:算经本站发起的下载(本站按钮,以及作者通过自己的下载入口汇总给本站的数字,见 deploy/dl_stats.py),不含从 GitHub 直接下载;从本站开始统计之日起累计。
 import { useEffect, useState, type MouseEvent } from "react";
 
+import { countEntry } from "./entry-count.ts";
+
 const HIT_URL = "/api/dl";
 const STATS_URL = "/dl-stats.json";
 /** 同一个按钮在这段时间内连点(例如双击)只记一次。 */
@@ -53,7 +55,12 @@ export function createDownloadReporter(send: Send = defaultSend, now: () => numb
   };
 }
 
-const report = createDownloadReporter();
+const sendDownload = createDownloadReporter();
+function report(id: string, version: string) {
+  const sent = sendDownload(id, version);
+  if (sent && id === "wdcpclover/ai4paper") countEntry("product-xpi");
+  return sent;
+}
 
 type LinkEvent = Pick<MouseEvent<HTMLAnchorElement>, "button">;
 

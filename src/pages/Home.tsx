@@ -188,7 +188,7 @@ export function Home() {
               )}
             </h1>
             <p className="hero-lead">
-              在 Zotero 中文社区按名称、用途或版本查找插件。第一次下载？先看<Link to="/guides/install-plugins" className="inline-link">插件安装教程</Link>，再选择<Link to="/topics/translate" className="inline-link">论文翻译插件</Link>或核对<Link to="/guides/chinese-metadata-fields" className="inline-link">中文文献的元数据</Link>。
+              到<Link to="/plugins" className="inline-link">Zotero 插件下载与商店</Link>按版本选安装包，或使用<Link to="/plugin" className="inline-link">桌面插件市场</Link>在文库中更新插件。第一次下载？先看<Link to="/guides/install-plugins" className="inline-link">插件安装教程</Link>，再选择<Link to="/topics/translate" className="inline-link">论文翻译插件</Link>或核对<Link to="/guides/chinese-metadata-fields" className="inline-link">中文文献的元数据</Link>。
             </p>
             <form onSubmit={submit} role="search" className="hero-search home-search-bar">
               <span className="home-search-icon" aria-hidden="true"><SearchLensIcon size={19} /></span>
