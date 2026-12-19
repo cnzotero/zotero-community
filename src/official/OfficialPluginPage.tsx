@@ -18,7 +18,7 @@ export function OfficialPluginPage() {
       <h1 className="page-title">{pageMeta(OFFICIAL.pagePath).h1}</h1>
       <p className="lead">在 Zotero 桌面端搜索、安装和更新插件。由 Zotero中文社区（zoterocn）独立维护，市场版本 v{OFFICIAL.version}，{OFFICIAL.compatText}。</p>
       <p>
-        <a className="btn" href={OFFICIAL.downloadUrl} onClick={() => countEntry("market-xpi")} target="_blank" rel="noopener noreferrer"><DownloadIcon size={14} /> 下载 zotero-community.xpi</a>{" "}
+        <a className="btn" href={OFFICIAL.downloadUrl} target="_blank" rel="noopener noreferrer" onClick={() => countEntry("market-xpi")}><DownloadIcon size={14} /> 下载 zotero-community.xpi</a>{" "}
         <a className="btn btn-ghost" href={OFFICIAL.releaseUrl} target="_blank" rel="noopener noreferrer"><GithubIcon size={14} /> 查看 v{OFFICIAL.version} 发布说明</a>{" "}
         <Link to={OFFICIAL.docUrl} className="inline-link">插件市场安装图解</Link>{" "}
         <Link to="/en/plugin" className="inline-link">English</Link>
@@ -30,8 +30,8 @@ export function OfficialPluginPage() {
       <p>统计两个 GitHub 发布仓库的正式版安装包，含重复下载和更新。插件不收集用户身份，无法据此统计独立安装人数。</p>
       <p>只需要一个插件？到<Link to="/plugins" className="inline-link">网页插件商店</Link>选取安装包，再按<Link to="/guides/install-plugins" className="inline-link">Zotero 插件安装教程</Link>操作，无需另装市场。</p>
 
-      <h2 id="market-install">安装四步</h2>
-      <ol className="steps">
+      <h2>安装四步</h2>
+      <ol className="steps" id="market-install">
         <li>保存上方的 <code>zotero-community.xpi</code> 文件。也可在发布页的 Assets 下找到它。</li>
         <li>在 Zotero 桌面端选择「工具 → 插件」，把文件拖入插件窗口，或点齿轮选择「从文件安装附加组件」。</li>
         <li>确认名称为「{OFFICIAL.name}」，核对版本和来源，再按提示安装。检查插件是否已启用。</li>
