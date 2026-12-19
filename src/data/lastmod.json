@@ -1,5 +1,5 @@
 {
-  "/": {"hash":"f7392b084931efa6","lastmod":"2026-12-19"},
+  "/": {"hash":"b4d8d3fdd2a87b61","lastmod":"2026-12-19"},
   "/about": {"hash":"3ca40a2f95427f32","lastmod":"2026-11-27"},
   "/categories/ai": {"hash":"e04f99174e092e24","lastmod":"2026-12-16"},
   "/categories/attachment": {"hash":"509b3ecbb504652d","lastmod":"2026-11-26"},
@@ -20,8 +20,9 @@
   "/en/plugin": {"hash":"affbb535bd3025a3","lastmod":"2026-12-16"},
   "/en/plugins": {"hash":"9ec0d519660ec89d","lastmod":"2026-12-18"},
   "/forum": {"hash":"8354ca6dbd319023","lastmod":"2026-12-15"},
-  "/guides": {"hash":"215066e4cad76cfe","lastmod":"2026-12-15"},
+  "/guides": {"hash":"2c15dd8abf90329c","lastmod":"2026-12-19"},
   "/guides/add-items": {"hash":"7e819ba7e243156e","lastmod":"2026-11-17"},
+  "/guides/better-notes-literature-review": {"hash":"929b324fcba51914","lastmod":"2026-12-19"},
   "/guides/chinese-items": {"hash":"22015b059551089a","lastmod":"2026-11-17"},
   "/guides/chinese-metadata-fields": {"hash":"b242353dd03d792f","lastmod":"2026-11-17"},
   "/guides/chinese-pdf-plugin-check": {"hash":"40b5a572b8f0defc","lastmod":"2026-12-16"},
