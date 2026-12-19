@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "../link.tsx";
 import { PageHero } from "../pageHero.tsx";
 import { downloadsPerDay } from "./charts-lib.ts";
+import { countEntry } from "./entry-count.ts";
 import { downloadLinkHandlers, siteDownloadsOf, useSiteDownloads } from "./site-downloads.ts";
 import { cachedPluginData, loadPluginData, type PluginData } from "./data.ts";
 import { applyMeta } from "../seo/head.ts";
@@ -322,7 +323,7 @@ export function PluginsList() {
 
   return (
     <section className="section">
-      <PageHero kind="hero" title={pageMeta("/plugins").h1} lead="先选 Zotero 版本，再按用途查找插件。下载前核对作者和兼容范围，保存扩展名为 .xpi 的安装包，在 Zotero 插件管理器中选择从文件安装。">
+      <PageHero kind="hero" title={pageMeta("/plugins").h1} lead="下载单个插件，先选 Zotero 版本，再按用途筛选。核对作者与兼容范围后，保存 .xpi 文件，在插件管理器中选择从文件安装。想在文库里搜索和更新多个插件，可用桌面插件市场。">
         {loaded.state === "ready" && loaded.data.generatedAt && (
           <>
             <time dateTime={loaded.data.generatedAt} className="hero-link">数据更新于 {loaded.data.generatedAt}</time>
@@ -343,7 +344,7 @@ export function PluginsList() {
       </PageHero>
       {/* 社区官方插件单独展示,不在下面的目录里,不参与筛选、排序与计数 */}
       <OfficialBox />
-      <div className="plugins-toolbar">
+      <div className="plugins-toolbar" id="plugin-downloads">
         <input
           className="search"
           type="search"
@@ -559,6 +560,10 @@ export function PluginDetail() {
                   <a className="btn btn-ghost" href={p.latest.releaseUrl} target="_blank" rel="noopener noreferrer nofollow ugc">发布页 <ExternalIcon size={13} /></a>
                 )}
                 <ShareButton p={p} label />
+                {p.id === "wdcpclover/ai4paper" && (
+                  <a className="inline-link" target="_blank" rel="noopener noreferrer" href="https://ai4paper.pro/zotero/?utm_source=zoterocn&utm_medium=referral&utm_campaign=plugin_detail"
+                    onClick={() => countEntry("product-guide")}>爱为学术（AI4Paper）安装与使用说明</a>
+                )}
               </div>
             </div>
           </header>
