@@ -1,3 +1,4 @@
+import { countEntry } from "../plugins/entry-count.ts";
 import { Link } from "../link.tsx";
 import { DownloadIcon } from "../icons.tsx";
 import { OFFICIAL } from "./official.ts";
@@ -20,13 +21,15 @@ export function OfficialBox({ compact = false }: { compact?: boolean }) {
         <p className="meta official-facts">
           <span>当前版本 v{OFFICIAL.version}</span>
           <span>{OFFICIAL.compatText}</span>
+          <a className="inline-link" href={OFFICIAL.releaseUrl} target="_blank" rel="noopener noreferrer">查看发布页</a>
         </p>
       </div>
       <div className="official-actions">
-        <a className="btn" href={OFFICIAL.releaseUrl} target="_blank" rel="noopener noreferrer">
-          <DownloadIcon size={14} /> 查看发布页
+        <a className="btn" href={OFFICIAL.downloadUrl} target="_blank" rel="noopener noreferrer"
+          onClick={() => countEntry("market-xpi")}>
+          <DownloadIcon size={14} /> 下载插件市场 .xpi
         </a>
-        <Link to={OFFICIAL.pagePath} className="btn btn-ghost">下载与安装市场</Link>
+        <Link to={OFFICIAL.pagePath} className="btn btn-ghost">安装与首次使用</Link>
       </div>
     </aside>
   );
