@@ -1789,3 +1789,7 @@ html[data-skin="red"] .hero-h1-accent {
 
 
 
+
+.install-followup { margin: 12px; padding: 14px; background: var(--mist); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; font-size: 14px; line-height: 1.65; }
+.install-followup p { margin: 6px 0; color: var(--ink-soft); }
+.install-followup .icon-btn { float: right; font-size: 18px; }

@@ -3,7 +3,8 @@ import { Link } from "../link.tsx";
 import { PageHero } from "../pageHero.tsx";
 import { downloadsPerDay } from "./charts-lib.ts";
 import { countEntry } from "./entry-count.ts";
-import { downloadLinkHandlers, siteDownloadsOf, useSiteDownloads } from "./site-downloads.ts";
+import { useInstallFollowup } from "./InstallFollowup.tsx";
+import { siteDownloadsOf, useSiteDownloads } from "./site-downloads.ts";
 import { cachedPluginData, loadPluginData, type PluginData } from "./data.ts";
 import { applyMeta } from "../seo/head.ts";
 import { categoryPath, compatPath, duplicateNames, pageMeta, pluginMeta, topicPath } from "../seo/pages.ts";
@@ -150,6 +151,7 @@ function CardTags({ p, now }: { p: Plugin; now: Date }) {
 /** compact:首页榜单用的紧凑卡片(一行放 5 个),只保留星标、下载、版本三项数字与前两个标签。siteFirst:「下载最多(本站下载)」榜用,下载数显示本站下载(榜单按它排序),取不到时仍显示 GitHub 累计下载。 */
 export function PluginCard({ p, now, zv, onAuthor, compact = false, siteFirst = false }: { p: Plugin; now: Date; zv: number | null; onAuthor?: (a: string) => void; compact?: boolean; siteFirst?: boolean }) {
   const dl = pickDownload(p, zv ?? 10) ?? (zv === null ? ZV.map((v) => pickDownload(p, v)).find(Boolean) ?? null : null);
+  const followup = useInstallFollowup(p.id, dl);
   const site = siteDownloadsOf(useSiteDownloads(), p.id, p.siteDl?.total);
   return (
     <article className={compact ? "card plugin-card plugin-card-compact" : "card plugin-card"}>
@@ -175,7 +177,7 @@ export function PluginCard({ p, now, zv, onAuthor, compact = false, siteFirst = 
       </Link>
       <div className="card-actions">
         {dl ? (
-          <a className="btn btn-sm" href={dl.u} target="_blank" rel="noopener noreferrer nofollow ugc" title={`下载 v${dl.v}`} {...downloadLinkHandlers(p.id, dl.v)}>
+          <a className="btn btn-sm" href={dl.u} target="_blank" rel="noopener noreferrer nofollow ugc" title={`下载 v${dl.v}`} {...followup.handlers}>
             <DownloadIcon size={14} /> 下载
           </a>
         ) : (
@@ -193,6 +195,7 @@ export function PluginCard({ p, now, zv, onAuthor, compact = false, siteFirst = 
         </a>
         <ShareButton p={p} />
       </div>
+      {followup.panel}
     </article>
   );
 }
@@ -448,6 +451,7 @@ function DownloadBox({ p }: { p: Plugin }) {
   const majors = ZV.filter((v) => pickDownload(p, v));
   const [major, setMajor] = useState<number>(() => (majors.length ? Math.max(...majors) : 10));
   const d = pickDownload(p, major);
+  const followup = useInstallFollowup(p.id, d);
   const fallback = (p.downloads ?? []).filter((r) => isAllowedXpiUrl(r.u));
   if (fallback.length === 0) {
     // 本站没有收录到任何安装包:不显示版本选择和下载按钮,只引导到项目主页
@@ -478,7 +482,7 @@ function DownloadBox({ p }: { p: Plugin }) {
       </div>
       {d ? (
         <p className="dl-main">
-          <a className="btn" href={d.u} target="_blank" rel="noopener noreferrer nofollow ugc" {...downloadLinkHandlers(p.id, d.v)}><DownloadIcon size={15} /> 下载 v{d.v}(.xpi)</a>
+          <a className="btn" href={d.u} target="_blank" rel="noopener noreferrer nofollow ugc" {...followup.handlers}><DownloadIcon size={15} /> 下载 v{d.v}(.xpi)</a>
           <span className="meta">{downloadFilename(d.u)} · 来自 {downloadHost(d.u)}</span>
         </p>
       ) : (
@@ -486,6 +490,7 @@ function DownloadBox({ p }: { p: Plugin }) {
           {`没有找到明确适配 Zotero ${major} 的安装包,请换一个版本,或到项目主页确认。`}
         </p>
       )}
+      {followup.panel}
       <p className="data-note">
         不想手动下载 <code>.xpi</code>？安装开源的 <Link to="/plugin" className="inline-link">Zotero中文社区插件市场</Link>，直接在 Zotero 内核对来源并一键安装与更新。
       </p>
@@ -517,6 +522,7 @@ export function PluginDetail() {
   );
   const headerDl = useMemo(() => (p ? ([10, 9, 8, 7].map((v) => pickDownload(p, v)).find(Boolean) ?? null) : null), [p]);
   const siteStats = useSiteDownloads();
+  const followup = useInstallFollowup(p?.id ?? "", headerDl);
   const site = p ? siteDownloadsOf(siteStats, p.id, p.siteDl?.total) : null;
 
   useEffect(() => {
@@ -553,7 +559,7 @@ export function PluginDetail() {
               <p className="meta">作者 {authorOf(p.id)} · <Link to={categoryPath(p.category)} className="inline-link">{CATEGORY_LABEL[p.category]}类插件</Link></p>
               <div className="detail-actions">
                 {headerDl ? (
-                  <a className="btn" href={headerDl.u} target="_blank" rel="noopener noreferrer nofollow ugc" {...downloadLinkHandlers(p.id, headerDl.v)}><DownloadIcon size={15} /> 下载 v{headerDl.v}</a>
+                  <a className="btn" href={headerDl.u} target="_blank" rel="noopener noreferrer nofollow ugc" {...followup.handlers}><DownloadIcon size={15} /> 下载 v{headerDl.v}</a>
                 ) : null}
                 <a className={headerDl ? "btn btn-ghost" : "btn"} href={p.homepage} target="_blank" rel="noopener noreferrer nofollow ugc"><GithubIcon size={15} /> GitHub 仓库</a>
                 {p.latest && (
@@ -567,6 +573,7 @@ export function PluginDetail() {
               </div>
             </div>
           </header>
+          {followup.panel}
           <h2>简介</h2>
           <p className="detail-summary">{p.summary}</p>
           <nav className="chips" aria-label="安装与使用教程">
