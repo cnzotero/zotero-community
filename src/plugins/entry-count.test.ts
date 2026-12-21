@@ -16,3 +16,11 @@ test("first-use help and desktop market downloads stay out of product download t
   assert.equal(entryPath("market-guide", "/plugin"), "/entry-count.txt?action=market-guide&surface=market");
   assert.equal(entryPath("first-use", "/plugins/wdcpclover/ai4paper"), "/entry-count.txt?action=first-use&surface=detail");
 });
+
+test("author guides have their own anonymous counts, separate from XPI clicks", () => {
+  for (const [path, surface] of [["/plugins", "catalog"], ["/plugin", "market"], ["/plugins/wdcpclover/ai4paper", "detail"], ["/topics/translate/", "translate"]]) {
+    for (const action of ["product-start", "product-translate"] as const) {
+      assert.equal(entryPath(action, path), `/entry-count.txt?action=${action}&surface=${surface}`);
+    }
+  }
+});

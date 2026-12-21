@@ -14,6 +14,8 @@
 
 **直达入口：[在线插件商店](https://zoterocn.org/plugins)** · **[插件排行榜](https://zoterocn.org/plugins/charts)** · **[插件市场插件](https://zoterocn.org/plugin)** · **[Zotero 10 兼容清单](https://zoterocn.org/compat/zotero-10)** · **[中文教程](https://zoterocn.org/guides)**
 
+只装一款插件？[按用途核对作者与版本](https://zoterocn.org/plugins#author-downloads)，直接下载作者发布的文件。想在文库里管理多款插件，再安装市场。[两种安装方式与验收步骤](docs/plugin-download.md) · [翻译插件选择与试译](https://zoterocn.org/topics/translate#compare-translation)
+
 ## 快速安装：Zotero 插件市场（适配 Zotero 7–10）
 
 想直接在 Zotero 软件内部搜索、安装与检查更新 340+ 款插件，推荐使用社区开源维护的 **Zotero中文社区插件市场**（独立仓库：[cnzotero/zotero-plugin-market](https://github.com/cnzotero/zotero-plugin-market)）：

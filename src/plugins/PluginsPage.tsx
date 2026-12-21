@@ -347,6 +347,10 @@ export function PluginsList() {
       </PageHero>
       {/* 社区官方插件单独展示,不在下面的目录里,不参与筛选、排序与计数 */}
       <OfficialBox />
+      <details id="author-downloads">
+        <summary>只想下载一个插件，需要安装市场吗？</summary>
+        <p>不需要。先核对插件名和作者，再按作者说明下载对应版本的 .xpi。比如，划词翻译可查<a className="inline-link" href="https://github.com/windingwind/zotero-pdf-translate" target="_blank" rel="noopener noreferrer">Translate for Zotero 作者仓库</a>，期刊分区可查<a className="inline-link" href="https://ai4paper.pro/zotero/?utm_source=zoterocn&utm_medium=referral&utm_campaign=plugin_catalog#plugin-download" target="_blank" rel="noopener noreferrer" onClick={() => countEntry("product-start")}>AI4Paper 作者下载页</a>。更多选择见<Link to="/topics/translate" className="inline-link">翻译插件列表</Link>。</p>
+      </details>
       <div className="plugins-toolbar" id="plugin-downloads">
         <input
           className="search"
@@ -574,6 +578,9 @@ export function PluginDetail() {
             </div>
           </header>
           {followup.panel}
+          {p.id === "wdcpclover/ai4paper" && (
+            <p id="author-first-use">已启用插件？用一篇有期刊名的文献，按作者说明<a className="inline-link" href="https://ai4paper.pro/zotero/?utm_source=zoterocn&utm_medium=referral&utm_campaign=plugin_detail_start#first-use" target="_blank" rel="noopener noreferrer" onClick={() => countEntry("product-start")}>显示分区列</a>。打开英文 PDF 后，也可以<a className="inline-link" href="https://ai4paper.pro/zotero/?utm_source=zoterocn&utm_medium=referral&utm_campaign=plugin_detail_translate#translate-first" target="_blank" rel="noopener noreferrer" onClick={() => countEntry("product-translate")}>试译一句摘要</a>。</p>
+          )}
           <h2>简介</h2>
           <p className="detail-summary">{p.summary}</p>
           <nav className="chips" aria-label="安装与使用教程">

@@ -9,6 +9,8 @@ import { applyMeta } from "../seo/head.ts";
 import { topicIntro, topicMeta, topicPath } from "../seo/pages.ts";
 import { currentPath, useNow } from "../ssr.ts";
 
+import { countEntry } from "./entry-count.ts";
+
 const SHOWN = 24;
 
 /** 功能专题页(翻译、引用、笔记……):列出名称或简介里写明该用途的在架插件,排序与分类页相同。 */
@@ -63,6 +65,9 @@ export function TopicPage() {
           {relatedGuides.length > 0 && (
             <>
               <h2>相关使用教程</h2>
+              {key === "translate" && (
+                <p id="compare-translation">试译同一段摘要，核对数字、单位和否定词。只需选中文字查看译文，可参考<a className="inline-link" href="https://github.com/windingwind/zotero-pdf-translate" target="_blank" rel="noopener noreferrer">Translate for Zotero 作者仓库</a>。需要对照整篇 PDF，可查看<a className="inline-link" href="https://ai4paper.pro/zotero/?utm_source=zoterocn&utm_medium=referral&utm_campaign=plugin_translate#translate-first" target="_blank" rel="noopener noreferrer" onClick={() => countEntry("product-translate")}>AI4Paper 作者的试译步骤</a>。提交前先核对服务费用和文档权限。</p>
+              )}
               <ul>
                 {relatedGuides.map((g) => <li key={g.slug}><Link to={articlePath(g.slug)} className="inline-link">{g.title}</Link></li>)}
               </ul>
