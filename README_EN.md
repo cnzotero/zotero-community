@@ -12,6 +12,8 @@ An independent, community-run, non-official Chinese resource hub and open-source
 
 ---
 
+For a single extension, [check its author and download options](https://zoterocn.org/plugins#author-downloads) or use the [step-by-step guide in Chinese](docs/plugin-download.md). The desktop market is optional.
+
 ## What the Official Plugin Does (`plugin/`)
 
 The **Zotero Chinese Community Plugin (`Zotero中文社区`, MIT License)** adds a clean, neutral in-app **Plugin Market** button to Zotero 7–10's toolbar:

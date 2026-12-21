@@ -44,6 +44,8 @@ export function OfficialPluginPage() {
         <span onClick={() => countEntry("market-guide")}><Link className="inline-link" to="/guides/community-plugin-market">对照市场操作图解</Link></span>
       </p>
 
+      <p>已选定单个插件？可从<Link className="inline-link" to="/plugins#author-downloads">插件目录</Link>核对作者，直接按作者说明安装。例如，<a className="inline-link" href="https://github.com/windingwind/zotero-pdf-translate" target="_blank" rel="noopener noreferrer">Translate for Zotero 作者仓库</a>提供翻译扩展，<a className="inline-link" href="https://ai4paper.pro/zotero/?utm_source=zoterocn&utm_medium=referral&utm_campaign=plugin_market#plugin-download" target="_blank" rel="noopener noreferrer" onClick={() => countEntry("product-start")}>AI4Paper 作者下载页</a>提供期刊分区等工具。两者均可独立安装。</p>
+
       <h2>它能做什么</h2>
       <ul>
         <li>在 Zotero 里直接浏览本站插件广场收录的 340+ 款在架活跃插件,按名称、简介或作者搜索,按用途分类筛选。</li>

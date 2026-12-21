@@ -1,11 +1,11 @@
 // Fixed anonymous counters, independent of the catalogue's /api/dl totals.
 // Never forward search terms, document URLs, visitor IDs or cookies.
-type Action = "market-xpi" | "product-xpi" | "product-guide" | "enabled-login" | "market-guide" | "first-use";
+type Action = "product-start" | "product-translate" | "market-xpi" | "product-xpi" | "product-guide" | "enabled-login" | "market-guide" | "first-use";
 
 export function entryPath(action: Action, path: string) {
   const page = path.replace(/\/+$/, "");
   const surface = !page ? "home" : page === "/plugins" ? "catalog"
-    : page === "/plugin" ? "market" : page === "/plugins/wdcpclover/ai4paper" ? "detail" : "other";
+    : page === "/topics/translate" ? "translate" : page === "/plugin" ? "market" : page === "/plugins/wdcpclover/ai4paper" ? "detail" : "other";
   return `/entry-count.txt?action=${action}&surface=${surface}`;
 }
 
