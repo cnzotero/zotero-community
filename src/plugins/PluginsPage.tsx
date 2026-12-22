@@ -407,7 +407,7 @@ export function PluginsList() {
         <div className="empty empty-state">
           <EmptyArt />
           当前在架目录中没有符合条件的插件。可先清除版本和分类筛选，再按用途搜索。
-          <p><Link to="/delisted" className="inline-link">查看下架记录</Link> · <a href="/rules#correction" className="inline-link">申请收录或更正</a></p>
+          <p><Link to="/delisted" className="inline-link">查看下架记录</Link> · <a href="/rules#correction" target="_blank" rel="noopener noreferrer" className="inline-link">申请收录或更正</a></p>
           {active && <button className="linklike" onClick={() => set({ ...DEFAULT_FILTERS, sort: f.sort })}>清除筛选</button>}
         </div>
       )}
