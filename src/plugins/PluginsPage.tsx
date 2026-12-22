@@ -15,7 +15,7 @@ import { OfficialBox } from "../official/OfficialBox.tsx";
 import {
   CATEGORIES, DEFAULT_FILTERS, ZOTERO_VERSIONS as ZV, ZOTERO_VERSIONS, applyFilters, authorOf, authorStats, barHeights, byNameStable, cadenceText,
   cardTags, compatIndex, compatSummary, computeStats, downloadFilename, downloadHost, formatCount, formatStars, isAllowedXpiUrl, parseFilters, pickDownload,
-  pluginIdFromPath, pluginPath, relatedPlugins, relativeTime, serializeFilters, speedText, topAuthors, SITE_DL_RANK_NOTE,
+  pluginIdFromPath, pluginPath, relatedPlugins, relativeTime, serializeFilters, speedText, supportsZotero, topAuthors, SITE_DL_RANK_NOTE,
   type CategoryKey, type Filters, type Plugin, type SortKey, type UpdatedWithin,
 } from "./lib.ts";
 
@@ -318,26 +318,34 @@ export function PluginsList() {
 
   const all = loaded.state === "ready" ? loaded.data.plugins : [];
   const stats = useMemo(() => computeStats(all, now), [all, now]);
+  const zotero11Count = useMemo(() => all.filter((p) => supportsZotero(p, 11)).length, [all]);
   const list = useMemo(() => applyFilters(all, f, now), [all, f, now]);
   const authors = useMemo(() => topAuthors(all), [all]);
   const compat = useMemo(() => compatIndex(all), [all]);
   const topics = useMemo(() => topicIndex(all), [all]);
   const active = f.category !== "all" || f.zotero !== null || f.within !== "any" || f.query.trim() !== "" || f.author !== "";
+  const heroLead = `Zotero 唯一正版认定中文社区插件商店：收录 ${stats.total || 340} 款在架插件，每日同步 Zotero 7 / 8 / 9 / 10 / 11 兼容状态与更新活跃度，直连作者原仓 .xpi（非任何镜像站、目录内零推荐位），按翻译、中文文献、期刊分区与引用筛选下载，也可用桌面插件市场一键搜索安装与更新。`;
 
   return (
     <section className="section">
-      <PageHero kind="hero" title={pageMeta("/plugins").h1} lead="下载单个插件，先选 Zotero 版本，再按用途筛选。核对作者与兼容范围后，保存 .xpi 文件，在插件管理器中选择从文件安装。想在文库里搜索和更新多个插件，可用桌面插件市场。">
+      <PageHero kind="hero" title={pageMeta("/plugins").h1} lead={heroLead}>
         {loaded.state === "ready" && loaded.data.generatedAt && (
           <>
             <time dateTime={loaded.data.generatedAt} className="hero-link">数据更新于 {loaded.data.generatedAt}</time>
             <span className="hero-sep"> · </span>
           </>
         )}
-        <Link to="/guides/install-plugins" className="inline-link hero-link">Zotero 插件安装教程</Link>
-        <span className="hero-sep"> · </span>
         <Link to="/plugin" className="inline-link hero-link">下载桌面插件市场</Link>
         <span className="hero-sep"> · </span>
+        <Link to="/topics/translate" className="inline-link hero-link">翻译插件专题</Link>
+        <span className="hero-sep"> · </span>
+        <Link to="/topics/chinese" className="inline-link hero-link">中文文献插件</Link>
+        <span className="hero-sep"> · </span>
+        <Link to="/packs" className="inline-link hero-link">科研阶段必装包</Link>
+        <span className="hero-sep"> · </span>
         <Link to="/plugins/charts" className="inline-link hero-link">插件排行榜</Link>
+        <span className="hero-sep"> · </span>
+        <Link to="/guides/install-plugins" className="inline-link hero-link">Zotero 插件安装教程</Link>
         <span className="hero-sep"> · </span>
         <Link to="/rules" className="inline-link hero-link">收录规则</Link>
         <span className="hero-sep"> · </span>
@@ -368,6 +376,7 @@ export function PluginsList() {
         {loaded.state === "ready" && (
           <p className="stats" aria-live="polite">
             收录 <b>{stats.total}</b> 款 · 近 30 天有更新 <b>{stats.updated30}</b> 款 · 适配 Zotero 10 的 <b>{stats.zotero10}</b> 款
+            {zotero11Count > 0 && <> · 适配 Zotero 11 的 <b>{zotero11Count}</b> 款</>}
             <span className="stats-date">数据更新于 {loaded.data.generatedAt}</span>
           </p>
         )}

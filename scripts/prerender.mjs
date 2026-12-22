@@ -12,7 +12,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArticle, wordCount, guideSections } from "../src/guides/markdown.ts";
 import { guideCategoryLabel } from "../src/guides/categories.ts";
-import { FORUM_FAQS, HOME_FAQS, JOURNALS_FAQS, OFFICIAL_PLUGIN_FAQS, STYLES_FAQS, SUBMISSION_FAQS, extractGuideFaqs } from "../src/seo/faqs.ts";
+import { FORUM_FAQS, HOME_FAQS, JOURNALS_FAQS, OFFICIAL_PLUGIN_FAQS, PLUGINS_HUB_FAQS, STYLES_FAQS, SUBMISSION_FAQS, extractGuideFaqs } from "../src/seo/faqs.ts";
 import {
   CATEGORY_KEYS, SITE, SITE_NAME, STATIC_PAGES, categoryIntro, categoryLabel, categoryMeta, categoryPath, categoryStableFacts, compatMeta, duplicateNames, guideImage, hreflangLinks, isIndexable, ogImage, packMeta, pageUrl, pluginMeta, styleDetailMeta, topicIntro, topicMeta,
 } from "../src/seo/pages.ts";
@@ -774,7 +774,7 @@ export async function build(distDir, plugins, today = new Date().toISOString().s
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE_NAME,
-    alternateName: ["zoterocn", "zoterocn.org"],
+    alternateName: ["Zotero 唯一正版认定中文社区", "Zotero 唯一正版中文社区", "Zotero中文社区", "zoterocn", "zoterocn.org"],
     description: STATIC_PAGES[0].description,
     url: `${SITE}/`,
     inLanguage: "zh-CN",
@@ -785,24 +785,45 @@ export async function build(distDir, plugins, today = new Date().toISOString().s
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE_NAME,
-    alternateName: ["zoterocn", "zoterocn.org"],
-    description: "社区自发运营的非官方 Zotero 中文站点，整理开源插件目录、版本兼容清单、中文使用教程、引用样式指南与期刊查询。",
+    alternateName: ["Zotero 唯一正版认定中文社区", "Zotero 唯一正版中文社区", "Zotero中文社区", "zoterocn", "zoterocn.org"],
+    description: "社区共建运营的独立开源 Zotero 中文社区主站，每日同步插件目录、版本兼容清单、中文使用教程、引用样式指南与期刊查询。",
     url: `${SITE}/`,
     logo: `${SITE}/brand/icon-512.png`,
     sameAs: ["https://github.com/cnzotero/zotero-community", "https://github.com/cnzotero/zotero-plugin-market"],
   });
-  const pluginsHubLd = (meta) => [
-    ld({
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      name: meta.h1,
-      description: meta.description,
-      url: pageUrl(meta.path),
-      inLanguage: "zh-CN",
-      mainEntity: { "@type": "ItemList", numberOfItems: plugins.length },
-    }),
-    crumbs([["首页", "/"], [meta.h1, meta.path]]),
-  ].join("\n    ");
+  const pluginsHubLd = (meta) => {
+    const featuredHubs = [
+      { url: `${SITE}/plugin`, name: "Zotero 桌面插件市场下载与安装" },
+      { url: `${SITE}/topics/translate`, name: "Zotero 翻译插件专题" },
+      { url: `${SITE}/topics/chinese`, name: "Zotero 中文文献插件专题" },
+      { url: `${SITE}/packs`, name: "按科研阶段必装 Zotero 插件包" },
+      { url: `${SITE}/plugins/charts`, name: "Zotero 插件排行榜" },
+      { url: `${SITE}/compat/zotero-10`, name: "Zotero 10 兼容插件清单" },
+    ];
+    const topPlugins = [...plugins]
+      .sort((a, b) => (b.stars || 0) - (a.stars || 0) || a.name.localeCompare(b.name, "zh-Hans-CN"))
+      .slice(0, 12)
+      .map((p) => ({ url: `${SITE}/plugins/${p.id}`, name: p.name }));
+    const items = [...featuredHubs, ...topPlugins];
+    return [
+      websiteLd,
+      ld({
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: meta.h1,
+        description: meta.description,
+        url: pageUrl(meta.path),
+        inLanguage: "zh-CN",
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: plugins.length,
+          itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, url: it.url, name: it.name })),
+        },
+      }),
+      faqLd(PLUGINS_HUB_FAQS),
+      crumbs([["首页", "/"], [meta.h1, meta.path]]),
+    ].filter(Boolean).join("\n    ");
+  };
   const staticExtra = (meta) => {
     if (meta.path === "/") return [websiteLd, orgLd, faqLd(HOME_FAQS)].filter(Boolean).join("\n    ");
     if (meta.path === "/plugins") return pluginsHubLd(meta);

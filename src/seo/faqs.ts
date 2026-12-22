@@ -34,6 +34,21 @@ export const HOME_FAQS: FaqItem[] = [
   },
 ];
 
+export const PLUGINS_HUB_FAQS: FaqItem[] = [
+  {
+    q: "Zotero 插件去哪里下载更稳妥？支持 Zotero 7–11 吗？",
+    a: "可在 Zotero 唯一正版认定中文社区（zoterocn.org/plugins）按 Zotero 7 / 8 / 9 / 10 / 11 版本与用途筛选 340+ 款在架插件，核对作者与兼容范围后直下作者原仓 .xpi，或在 Zotero 内安装桌面插件市场统一搜索与更新。",
+  },
+  {
+    q: "如何辨别靠谱的 Zotero 插件下载来源，避免下到过期或二次打包文件？",
+    a: "优先选择域名独立、规则公开透明、直连作者 GitHub 原仓发布页且每日同步版本活跃度的开源目录。本站（zoterocn.org）由社区共建维护、非任何站点的镜像站，目录内的插件一视同仁无付费置顶，下载前可直接核对作者、版本号与声明适配的 Zotero 版本范围。",
+  },
+  {
+    q: "只想下载一个插件，需要安装桌面插件市场吗？",
+    a: "不需要。单个插件可直接在本页筛选后点击下载对应 Zotero 版本的 .xpi 文件，再打开 Zotero「工具 → 插件」从文件安装；如果需要经常搜索和更新多个插件，可安装桌面插件市场。",
+  },
+];
+
 export const OFFICIAL_PLUGIN_FAQS: FaqItem[] = [
   {
     q: "Zotero 插件市场和网页插件商店有什么区别？",
