@@ -3,6 +3,7 @@
 // 自动从全站目录里按统一客观口径筛出「声明适配当前最新 Zotero 版本 + 近 1 年有更新 + 按 GitHub 星标排序」的前若干款插件。
 // 源码里绝不写死任何单个插件名或作者名,对所有插件一视同仁。
 import { ZOTERO_VERSIONS, type Plugin } from "./lib.ts";
+import { ZOTERO_CURRENT_MAJOR } from "./lifecycle.ts";
 import { topicList, topicOf } from "./topics.ts";
 
 export interface PackSlot {
@@ -111,8 +112,8 @@ export const STAGE_PACKS: StagePack[] = [
 export const PACK_KEYS = STAGE_PACKS.map((p) => p.key);
 export const packOf = (key: string): StagePack | undefined => STAGE_PACKS.find((p) => p.key === key);
 
-/** 当前最新 Zotero 大版本(取 ZOTERO_VERSIONS 最大值)。 */
-const LATEST_MAJOR = Math.max(...ZOTERO_VERSIONS);
+/** 优先认定的活跃大版本门槛：过渡期沿用 ZOTERO_CURRENT_MAJOR（如 10），允许同时纳入声明 10 与 11 的活跃插件。 */
+const ACTIVE_MAJOR_FLOOR = ZOTERO_CURRENT_MAJOR ?? Math.max(...ZOTERO_VERSIONS);
 
 /**
  * 按统一客观规则为某一环节挑选候选插件:
@@ -129,7 +130,7 @@ export function selectSlotPlugins(all: Plugin[], topicKey: string, limit: number
     const t = Date.parse(d);
     return !Number.isNaN(t) && t >= yearAgo;
   };
-  const tier1 = candidates.filter((p) => p.zotero.declared && p.zotero.majors.includes(LATEST_MAJOR) && isFresh(p));
+  const tier1 = candidates.filter((p) => p.zotero.declared && p.zotero.majors.some((m) => m >= ACTIVE_MAJOR_FLOOR) && isFresh(p));
   if (tier1.length >= limit) return tier1.slice(0, limit);
   const picked = new Set(tier1.map((p) => p.id));
   const tier2 = candidates.filter((p) => !picked.has(p.id) && p.zotero.declared);
@@ -154,6 +155,6 @@ export function packAllPlugins(all: Plugin[], pack: StagePack, now: Date): Plugi
   return out;
 }
 
-export const PACK_RULE_NOTE = `筛选口径：本页所有推荐均由同一套公开规则自动计算，不设人工指定位或付费推荐。每个环节对应一个公开功能专题，优先从声明适配 Zotero ${LATEST_MAJOR} 且近一年保持更新的在架插件中按 GitHub 星标选取前若干款；点击对应专题可查看该方向的全部插件。`;
+export const PACK_RULE_NOTE = `筛选口径：本页所有推荐均由同一套公开规则自动计算，不设人工指定位或付费推荐。每个环节对应一个公开功能专题，优先从声明适配 Zotero ${ACTIVE_MAJOR_FLOOR}+ 且近一年保持更新的在架插件中按 GitHub 星标选取前若干款；点击对应专题可查看该方向的全部插件。`;
 
 export const packTopicLabel = (topicKey: string): string => topicOf(topicKey)?.label ?? topicKey;

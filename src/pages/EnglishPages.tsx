@@ -96,6 +96,7 @@ function PluginPreviewTable({ plugins, limit = 30 }: { plugins: Plugin[]; limit?
 
 export function EnglishHomePage() {
   const plugins = useListedPlugins();
+  const z11 = compatList(plugins, 11).length;
   const z10 = compatList(plugins, 10).length;
   const z8 = compatList(plugins, 8).length;
   const z7 = compatList(plugins, 7).length;
@@ -105,7 +106,7 @@ export function EnglishHomePage() {
       <EnNav current="/en" />
       <h1 className="page-title">{pageMeta("/en").h1}</h1>
       <p className="lead">
-        Zotero Chinese Community (<code>zoterocn.org</code>) is an independent, MIT-licensed open-source hub for Zotero 7, 8, 9, and 10 users.
+        Zotero Chinese Community (<code>zoterocn.org</code>) is an independent, MIT-licensed open-source hub for Zotero 7, 8, 9, 10, and 11 users.
         It maintains a transparent, daily-synced directory of {plugins.length || "340+"} active Zotero plugins, an in-app Zotero Plugin Market add-on,
         verified version compatibility lists, Chinese CSL citation style guides, and open JSON feeds.
       </p>
@@ -128,7 +129,7 @@ export function EnglishHomePage() {
         </li>
         <li>
           <strong><Link to="/en/compat/zotero-10" className="inline-link">Zotero Version Compatibility Lists</Link>:</strong>{" "}
-          Real-time counts based strictly on each plugin&apos;s declared manifest range — currently {z10} plugins declare Zotero 10 support, {z8} declare Zotero 8, and {z7} declare Zotero 7.
+          Real-time counts based strictly on each plugin&apos;s declared manifest range — currently {z11 > 0 ? `${z11} plugins declare Zotero 11 support, ` : ""}{z10} declare Zotero 10, {z8} declare Zotero 8, and {z7} declare Zotero 7.
         </li>
         <li>
           <strong><Link to="/open-data" className="inline-link">Open JSON Catalog</Link>:</strong>{" "}

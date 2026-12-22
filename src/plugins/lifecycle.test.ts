@@ -134,17 +134,15 @@ test("恢复是自动的:同一个插件在新数据下(作者发布了新版本
   assert.equal(evaluatePlugin(before, new Date(new Date(before.latest!.date).getTime() + 300 * DAY), 10).listed, true);
 });
 
-test("当前 Zotero 大版本:默认取数据集中声明过的最大大版本,不写死", () => {
-  assert.equal(ZOTERO_CURRENT_MAJOR, null);
-  assert.equal(currentZoteroMajor([mk("a/a", 1, [7, 8]), mk("b/b", 1, [9]), mk("c/c", 1, null)]), 9);
-  assert.equal(currentZoteroMajor([mk("c/c", 1, null)]), null);
-  // 数据集只声明到 9 时,声明到 9 的插件 1–2 年未发布也在架;声明到 8 的下架
-  const s = splitCatalog([mk("a/a", 400, [8]), mk("b/b", 400, [7, 8, 9])], NOW);
-  assert.equal(s.currentMajor, 9);
-  assert.deepEqual(s.listed.map((p) => p.id), ["b/b"]);
+test("当前 Zotero 大版本:Zotero 11 过渡期暂锁 10，防止提前下架 Zotero 10 插件", () => {
+  assert.equal(ZOTERO_CURRENT_MAJOR, 10);
+  assert.equal(currentZoteroMajor([mk("a/a", 1, [7, 8]), mk("b/b", 1, [11]), mk("c/c", 1, null)]), 10);
+  assert.equal(currentZoteroMajor([mk("c/c", 1, null)]), 10);
+  // 过渡期内，声明到 10 的插件 1–2 年未发布仍留在架上；只声明到 9 的下架
+  const s = splitCatalog([mk("a/a", 400, [9]), mk("b/b", 400, [7, 8, 9, 10]), mk("c/c", 1, [11])], NOW);
+  assert.equal(s.currentMajor, 10);
+  assert.deepEqual(s.listed.map((p) => p.id), ["b/b", "c/c"]);
   assert.deepEqual(s.delisted.map((d) => d.plugin.id), ["a/a"]);
-  // 下架插件声明过的版本也参与计算:当前版本按全部插件算,而不是只看在架的
-  assert.equal(splitCatalog([mk("a/a", 900, [7, 8, 9, 10]), mk("b/b", 1, [9])], NOW).currentMajor, 10);
 });
 
 test("一视同仁:同样的条件,不同的插件(id、作者、名称、星标都不同)得到同样的结果", () => {

@@ -137,10 +137,10 @@ test("合格的申请:收录,并带上适配范围、安装包、星标与插件
   assert.equal(r.plugin.latest.version, "1.0.0");
 });
 
-test("适配范围只收 7–10:声明到 11 也不写 11(避免抬高「当前 Zotero 版本」影响其它插件的判断)", async () => {
-  const r = await evaluateRequest(form(), ctx({ fetchXpi: async () => xpi({ strict_min_version: "10.0", strict_max_version: "11.*" }) }));
+test("适配范围只收 7–11:声明到 12 也不写 12(避免收录尚未正式发布的大版本)", async () => {
+  const r = await evaluateRequest(form(), ctx({ fetchXpi: async () => xpi({ strict_min_version: "10.0", strict_max_version: "12.*" }) }));
   assert.equal(r.status, "accepted");
-  assert.deepEqual(r.plugin.zotero.majors, [10]);
+  assert.deepEqual(r.plugin.zotero.majors, [10, 11]);
 });
 
 test("不收的情形:认不出地址 / Gitee 转人工 / 已在目录 / 作者被排除 / 找不到仓库", async () => {
