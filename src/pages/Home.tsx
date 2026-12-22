@@ -73,7 +73,7 @@ function HeroScene({ listed }: { listed: number }) {
         <span className="hero-float-icon hero-float-icon-emerald"><ShieldCheckIcon size={18} /></span>
         <div>
           <b>GitHub 原仓直链</b>
-          <span>不二次打包 · 零篡改</span>
+          <span>下载前核对作者和版本</span>
         </div>
       </div>
     </div>
@@ -175,7 +175,7 @@ export function Home() {
           <div className="home-hero-copy">
             <p className="hero-eyebrow">
               <span className="eyebrow-dot" aria-hidden="true" />
-              <span>Zotero 中文开源社区 · zoterocn.org</span>
+              <span>Zotero 中文社区 · zoterocn.org</span>
             </p>
             <h1>
               {commaIdx > 0 ? (
@@ -188,7 +188,7 @@ export function Home() {
               )}
             </h1>
             <p className="hero-lead">
-              到<Link to="/plugins" className="inline-link">Zotero 插件下载与商店</Link>按版本选安装包，或使用<Link to="/plugin" className="inline-link">桌面插件市场</Link>在文库中更新插件。第一次下载？先看<Link to="/guides/install-plugins" className="inline-link">插件安装教程</Link>，再选择<Link to="/topics/translate" className="inline-link">论文翻译插件</Link>或核对<Link to="/guides/chinese-metadata-fields" className="inline-link">中文文献的元数据</Link>。
+              本站由中文用户独立维护，<Link to="/about" className="inline-link">非 Zotero 官方站点</Link>。到<Link to="/plugins" className="inline-link">Zotero 插件下载与商店</Link>按版本选安装包，或使用<Link to="/plugin" className="inline-link">桌面插件市场</Link>在文库中更新插件。第一次下载？先看<Link to="/guides/install-plugins" className="inline-link">插件安装教程</Link>，再选择<Link to="/topics/translate" className="inline-link">论文翻译插件</Link>或核对<Link to="/guides/chinese-metadata-fields" className="inline-link">中文文献的元数据</Link>。
             </p>
             <form onSubmit={submit} role="search" className="hero-search home-search-bar">
               <span className="home-search-icon" aria-hidden="true"><SearchLensIcon size={19} /></span>
@@ -244,7 +244,7 @@ export function Home() {
             <p className="section-kicker">CORE ECOSYSTEM</p>
             <h2 id="home-eco-title">一站式科研与文献管理导航</h2>
           </div>
-          <span className="section-subnote">独立开源维护 · 公开数据每日自动更新</span>
+          <span className="section-subnote"><Link to="/rules" className="inline-link">收录规则</Link> · <Link to="/open-data" className="inline-link">公开目录数据</Link></span>
         </div>
         <div className="eco-grid">
           {ecoCards.map((item) => (
