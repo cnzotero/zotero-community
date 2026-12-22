@@ -33,7 +33,7 @@ test("版本号与适配范围从插件 manifest 读取,与 package.json 一致;
   assert.equal(OFFICIAL.version, manifest.version);
   assert.equal(OFFICIAL.version, pkg.version);
   assert.equal(OFFICIAL.releaseUrl, `https://github.com/cnzotero/zotero-community/releases/tag/plugin-v${manifest.version}`);
-  assert.equal(OFFICIAL.compatText, "适配 Zotero 7–10");
+  assert.equal(OFFICIAL.compatText, "适配 Zotero 7–11");
   assert.equal(OFFICIAL.name, manifest.name);
 });
 
@@ -44,7 +44,7 @@ test("插件广场:社区官方插件单独展示在目录之外,不进排序结
   assert.ok(box, "有官方展示位");
   assert.match(box[1], /社区官方插件 · 由本社区维护/);
   assert.match(box[1], new RegExp(`当前版本 v<!-- -->${OFFICIAL.version.replace(/\./g, "\\.")}|当前版本 v${OFFICIAL.version.replace(/\./g, "\\.")}`));
-  assert.match(box[1], /适配 Zotero 7–10/);
+  assert.match(box[1], /适配 Zotero 7–11/);
   assert.ok(box[1].includes(`href="${OFFICIAL.releaseUrl}" target="_blank" rel="noopener noreferrer"`));
   assert.match(box[1], /href="\/plugin"/);
   assert.ok(!/星标|下载次数|plugin-stats/.test(box[1]), "展示位里没有星标、下载等目录指标");

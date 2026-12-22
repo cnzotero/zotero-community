@@ -38,7 +38,7 @@ test("身份:显示名、标识、版本、主页、更新清单与适配范围"
   assert.ok(u.pathname.startsWith("/cnzotero/zotero-community/"), u.pathname);
   assert.ok(!/zoterocn\.org/.test(z.update_url));
   assert.equal(z.strict_min_version, "7.0");
-  assert.equal(z.strict_max_version, "10.*");
+  assert.equal(z.strict_max_version, "11.*");
   for (const icon of Object.values(manifest.icons)) assert.ok(existsSync(join(addon, icon)), icon);
 });
 
@@ -134,7 +134,7 @@ test("打包:一条命令产出 dist/zotero-community.xpi 与 dist/update.json,m
   const hash = createHash("sha256").update(buf).digest("hex");
   // 更新清单:只列当前版本,指向该版本 Release 的安装包,带哈希与适配范围
   const update = JSON.parse(readFileSync(join(root, "dist/update.json"), "utf8"));
-  assert.deepEqual(update, { addons: { [manifest.applications.zotero.id]: { updates: [{ version: pkg.version, update_link: releaseXpiUrl(pkg.version), update_hash: `sha256:${hash}`, applications: { zotero: { strict_min_version: "7.0", strict_max_version: "10.*" } } }] } } });
+  assert.deepEqual(update, { addons: { [manifest.applications.zotero.id]: { updates: [{ version: pkg.version, update_link: releaseXpiUrl(pkg.version), update_hash: `sha256:${hash}`, applications: { zotero: { strict_min_version: "7.0", strict_max_version: "11.*" } } }] } } });
   assert.equal(JSON.parse(readZipFile(buf, "manifest.json").toString()).version, pkg.version);
   assert.ok(readZipFile(buf, "LICENSE").toString().startsWith("MIT License"));
   // 再打一次:逐字节相同
