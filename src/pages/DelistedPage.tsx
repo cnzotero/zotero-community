@@ -27,7 +27,8 @@ function Row({ r }: { r: DelistedRecord }) {
       <div className="delisted-head">
         <b>{r.name}</b>
         <span className="meta">作者 {r.author}</span>
-        <a href={r.homepage} target="_blank" rel="noopener noreferrer" className="inline-link">{r.id}</a>
+        {r.reason === "manual" ? <span className="meta">{r.id}</span> :
+          <a href={r.homepage} target="_blank" rel="noopener noreferrer" className="inline-link">{r.id}</a>}
       </div>
       <p className="delisted-reason">{r.reasonText}</p>
       <p className="meta">

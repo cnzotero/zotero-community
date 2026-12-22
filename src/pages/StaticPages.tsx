@@ -17,6 +17,8 @@ export function Rules() {
       <h1 className="page-title">{pageMeta("/rules").h1}</h1>
       <p className="lead">插件广场收录什么、不收录什么、怎么排序、怎么申请收录或下架。规则对所有插件一视同仁。</p>
 
+      <h2>如何核对 Zotero 插件来源和兼容性？</h2>
+      <p>打开<Link to="/plugins" className="inline-link">在架插件目录</Link>，先看作者和项目名称，再核对作者声明的版本范围。下载前，对照发布说明核实文件名和版本号。没有明确适配信息时，先等作者确认。目录收录不代表安全认证。</p>
       <h2>1. 收录范围</h2>
       <p>收录面向 Zotero 7 及以上版本的插件,即以 <code>.xpi</code> 安装包发布、可在 Zotero 的「工具 → 插件」里安装的扩展。仅适配 Zotero 6 及更早版本的插件不再收录。</p>
 
@@ -42,7 +44,8 @@ export function Rules() {
         <li><b>下架记录公开:</b>每个下架插件的原因、最近一次发布日期与下架日期列在<Link to="/delisted" className="inline-link">已下架插件与原因</Link>里。{delisted ? <>目前在架 {delisted.listed} 款,已下架 {delisted.records.length} 款。</> : null}</li>
         <li>「距今」按本站更新数据、重新生成页面的日期计算;仓库已归档本身不是下架理由。</li>
       </ul>
-      <p><b>人工下架。</b>以下情形经核实后下架:</p>
+      <p><b>人工下架。</b>社区管理决定可涉及单个项目或同一维护者的项目。人工下架记录与自动判断分开，发布新版本不会自动解除管理决定。可按<a href="#correction" className="inline-link">更正步骤</a>提交依据申请复核。仅凭下架状态不能推断插件有安全问题。</p>
+      <p>可提交复核的情形包括以下几种。</p>
       <ul>
         <li>存在恶意行为,或经核实有严重的安全问题且作者长期未处理。</li>
         <li>侵犯他人权利,且权利人提出有效的投诉。</li>
@@ -50,7 +53,7 @@ export function Rules() {
         <li>作者本人提出下架,并能证明其对该项目的所有权(例如从该仓库的账号提出)。</li>
         <li>将本站用于推广与插件功能无关的内容。</li>
       </ul>
-      <p>下架会在本站公开记录原因(涉及投诉人隐私的细节除外)。除上述情形外,我们不会因为某个插件和其他插件功能相近、或与本站运营者有竞争关系而拒绝收录。</p>
+      <p>请以公开记录列出的实际原因为准。记录只写明管理决定时，不代表认定了上述任一具体情形。</p>
 
       <h2>4. 一视同仁:排序、标签与推荐</h2>
       <ul>
@@ -70,7 +73,7 @@ export function Rules() {
 
       <h2>5. 数据来源与更新</h2>
       <ul>
-        <li>初始收录名单与中文摘要整理自 zotero-chinese/zotero-plugins 项目的公开插件目录(MIT 协议),署名与许可证见仓库中的 <Ext href={`${REPO}/blob/main/THIRD_PARTY_NOTICES.md`}>第三方声明</Ext>。</li>
+        <li>初始收录名单与中文摘要整理自采用 MIT 协议的第三方开源插件目录，原始项目名称、作者署名与完整许可证见本站仓库的 <Ext href={`${REPO}/blob/main/THIRD_PARTY_NOTICES.md`}>第三方声明</Ext>。</li>
         <li>星标数、版本号、发布日期、安装包地址来自各项目在 GitHub 上的公开页面。</li>
         <li>数据由维护者定期更新,页面上方会显示「数据更新于」的日期。两次更新之间,星标和版本可能与项目主页略有出入,以项目主页为准。</li>
         <li><b>本站不托管任何安装包。</b>下载按钮是指向作者发布页的直链,下载时请留意域名是 github.com 或 gitee.com。</li>
@@ -78,7 +81,7 @@ export function Rules() {
         <li>目录数据也以 JSON 公开:<a href="/data/catalog.json" target="_blank" rel="noopener noreferrer" className="inline-link">/data/catalog.json</a>,欢迎自由引用,请注明来源。</li>
       </ul>
 
-      <h2>6. 如何申请收录、更正或下架</h2>
+      <h2 id="correction" style={{ scrollMarginTop: 96 }}>6. 如何申请收录、更正或下架</h2>
       <p>请在公开仓库提交 Issue:<Ext href={`${REPO}/issues/new`}>{REPO}/issues/new</Ext>。请写清楚:</p>
       <ul>
         <li>申请收录:插件名称、仓库地址、适配的 Zotero 版本、一两句用途说明。</li>
@@ -108,8 +111,10 @@ export function About() {
   return (
     <article className="section prose">
       <h1 className="page-title">{pageMeta("/about").h1}</h1>
-      <p className="lead">Zotero 中文社区是一个由社区自发运营的非官方站点,把 Zotero 用顺手所需要的东西放在一起。</p>
+      <p className="lead">Zotero中文社区（zoterocn）由中文用户独立维护，站点域名为 zoterocn.org。本站不代表 Zotero 官方，也不代表其他中文用户组织。</p>
 
+      <h2>怎样核实插件信息？</h2>
+      <p>在<Link to="/plugins" className="inline-link">Zotero 插件商店</Link>查当前在架项目，在<Link to="/rules" className="inline-link">收录规则</Link>查筛选和排序方法，在<Link to="/open-data" className="inline-link">公开数据</Link>核对目录快照。本站维护的<Link to="/plugin" className="inline-link">桌面插件市场</Link>单独展示，不参与目录排名。</p>
       <h2>这里有什么</h2>
       <ul>
         <li><b>教程:</b>从安装到日常使用的中文教程整理。</li>

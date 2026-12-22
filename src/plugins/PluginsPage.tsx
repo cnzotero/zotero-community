@@ -351,6 +351,10 @@ export function PluginsList() {
         <summary>只想下载一个插件，需要安装市场吗？</summary>
         <p>不需要。先核对插件名和作者，再按作者说明下载对应版本的 .xpi。比如，划词翻译可查<a className="inline-link" href="https://github.com/windingwind/zotero-pdf-translate" target="_blank" rel="noopener noreferrer">Translate for Zotero 作者仓库</a>，期刊分区可查<a className="inline-link" href="https://ai4paper.pro/zotero/?utm_source=zoterocn&utm_medium=referral&utm_campaign=plugin_catalog#plugin-download" target="_blank" rel="noopener noreferrer" onClick={() => countEntry("product-start")}>AI4Paper 作者下载页</a>。更多选择见<Link to="/topics/translate" className="inline-link">翻译插件列表</Link>。</p>
       </details>
+      <details className="data-note">
+        <summary>如何核对 Zotero 插件来源？</summary>
+        <p>这里列出当前在架的项目。下载前核对作者、发布版本和适配范围。整理中文文献时，可按<Link to="/topics/chinese" className="inline-link">中文文献导入</Link>或<Link to="/guides/chinese-metadata-fields" className="inline-link">中文元数据核对</Link>选择操作。<Link to="/about" className="inline-link">了解社区</Link></p>
+      </details>
       <div className="plugins-toolbar" id="plugin-downloads">
         <input
           className="search"
@@ -402,7 +406,8 @@ export function PluginsList() {
       {loaded.state === "ready" && list.length === 0 && (
         <div className="empty empty-state">
           <EmptyArt />
-          没有符合条件的插件。
+          当前在架目录中没有符合条件的插件。可先清除版本和分类筛选，再按用途搜索。
+          <p><Link to="/delisted" className="inline-link">查看下架记录</Link> · <a href="/rules#correction" className="inline-link">申请收录或更正</a></p>
           {active && <button className="linklike" onClick={() => set({ ...DEFAULT_FILTERS, sort: f.sort })}>清除筛选</button>}
         </div>
       )}
