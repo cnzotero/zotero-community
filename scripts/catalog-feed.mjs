@@ -85,6 +85,7 @@ export function feedPlugin(p, addonIds, history, dropped = null) {
     ...(p.updated && DAY_RE.test(p.updated) ? { updated: p.updated } : {}),
     ...(c ? { cadence: { ...(typeof c.days12 === "number" ? { days12: c.days12 } : {}), r12: c.r12, last: c.last } } : {}),
     ...(p.dl ? { dl: { total: p.dl.total, at: p.dl.at } } : {}),
+    ...(p.siteDl && isCount(p.siteDl.total) && isDay(p.siteDl.at) ? { siteDl: { total: p.siteDl.total, ...(isCount(p.siteDl.today) ? { today: p.siteDl.today } : {}), at: p.siteDl.at } } : {}),
     dlWeek: weeklyDownloads(history?.[p.id]),
     ...(p.archived === true ? { archived: true } : {}),
     zotero: { declared: p.zotero.declared, majors: [...p.zotero.majors] },
@@ -111,7 +112,7 @@ export function buildFeed({ listed, day, addonIds = {}, history = {}, dropped = 
 const isStr = (v) => typeof v === "string" && v.length > 0;
 const isDay = (v) => typeof v === "string" && DAY_RE.test(v);
 const isCount = (v) => Number.isInteger(v) && v >= 0;
-export const PLUGIN_KEYS = new Set(["id", "name", "summary", "category", "author", "homepage", "stars", "updated", "cadence", "dl", "dlWeek", "archived", "zotero", "releases"]);
+export const PLUGIN_KEYS = new Set(["id", "name", "summary", "category", "author", "homepage", "stars", "updated", "cadence", "dl", "siteDl", "dlWeek", "archived", "zotero", "releases"]);
 export const RELEASE_KEYS = new Set(["t", "v", "u", "i", "min", "max", "d"]);
 
 /** 校验目录源;返回问题清单(空数组表示通过)。excludedIds:不得出现的插件(下架的)。 */
@@ -150,6 +151,7 @@ export function validateFeed(feed, { excludedIds = [] } = {}) {
     if ("updated" in p && !isDay(p.updated)) bad(`${at} updated 不是日期`);
     if ("cadence" in p && (!isCount(p.cadence?.r12) || !isDay(p.cadence?.last) || ("days12" in p.cadence && !isCount(p.cadence.days12)))) bad(`${at} cadence 格式不对`);
     if ("dl" in p && (!isCount(p.dl?.total) || !isDay(p.dl?.at))) bad(`${at} dl 格式不对`);
+    if ("siteDl" in p && (!isCount(p.siteDl?.total) || !isDay(p.siteDl?.at) || ("today" in p.siteDl && !isCount(p.siteDl.today)))) bad(`${at} siteDl 格式不对`);
     if ("dlWeek" in p && p.dlWeek !== null && !isCount(p.dlWeek)) bad(`${at} dlWeek 格式不对`);
     if ("archived" in p && p.archived !== true) bad(`${at} archived 只能为 true`);
     if (typeof p?.zotero?.declared !== "boolean" || !Array.isArray(p.zotero.majors) || p.zotero.majors.some((m) => !Number.isInteger(m))) bad(`${at} zotero 格式不对`);

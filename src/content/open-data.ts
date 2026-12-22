@@ -33,6 +33,7 @@ export const CATALOG_PLUGIN: FieldDoc[] = [
   { name: "updated", type: "日期 YYYY-MM-DD", empty: "没有发布记录时整个字段省略", desc: "本站记录到的最近一次发布日期。", source: GH },
   { name: "cadence", type: "对象", empty: "读不到发布记录时整个字段省略", desc: "更新节奏:r12 是近 12 个月(按每月 30 天计)的正式发布次数,days12 是其中有发布的天数(同一天发布多次只算一天,可能省略),last 是最近一次正式发布日期。预发布与草稿不计。", source: GH },
   { name: "dl", type: "对象", empty: "没有下载数据时整个字段省略", desc: "安装包下载:total 是发布页上全部 .xpi 安装包的累计下载次数之和,at 是统计日期。", source: GH },
+  { name: "siteDl", type: "对象", empty: "暂无本站下载记录时整个字段省略", desc: "本站与插件商店内的下载统计:total 是累计下载次数,today 是当日下载次数(可能省略),at 是统计日期。", source: "本站下载统计(每日刷新)" },
   { name: "dlWeek", type: "整数或 null", empty: "算不出时为 null", desc: "近 7 天新增下载:最近一次统计与恰好 7 天前的统计之差。两次统计缺一,或累计数变小,就是 null,不推算。", source: "由每日统计算出" },
   { name: "archived", type: "true", empty: "仓库未归档时整个字段省略", desc: "代码仓库已在 GitHub 上归档时出现,值只会是 true。归档本身不是下架理由。", source: GH },
   { name: "zotero", type: "对象", empty: "不会缺省", desc: "适配范围:declared 表示作者是否声明了适配的 Zotero 版本;majors 是声明范围覆盖的 Zotero 大版本(如 [7, 8, 9, 10])。未声明不等于不兼容。", source: "作者发布信息" },

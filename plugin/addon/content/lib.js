@@ -228,6 +228,7 @@
       if (typeof p.cadence.last === "string" && DAY_RE.test(p.cadence.last)) out.cadence.last = p.cadence.last;
     }
     if (p.dl && isCount(p.dl.total)) out.dl = { total: p.dl.total };
+    if (p.siteDl && isCount(p.siteDl.total)) out.siteDl = { total: p.siteDl.total };
     if (p.archived === true) out.archived = true;
     return out;
   }
@@ -344,7 +345,10 @@
     const out = list.slice();
     out.sort((a, b) => {
       if (sort === "updated") return (b.updated || "").localeCompare(a.updated || "") || byName(a, b);
-      if (sort === "downloads") return (b.dl ? b.dl.total : -1) - (a.dl ? a.dl.total : -1) || b.stars - a.stars || byName(a, b);
+      if (sort === "downloads") {
+        const sd = (p) => (p.siteDl ? p.siteDl.total : 0);
+        return sd(b) - sd(a) || (b.dl ? b.dl.total : -1) - (a.dl ? a.dl.total : -1) || b.stars - a.stars || byName(a, b);
+      }
       if (sort === "cadence") {
         const d = (p) => (p.cadence && typeof p.cadence.days12 === "number" ? p.cadence.days12 : -1);
         const r = (p) => (p.cadence ? p.cadence.r12 : -1);

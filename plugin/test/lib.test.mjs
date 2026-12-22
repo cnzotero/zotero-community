@@ -216,6 +216,11 @@ test("排序:与站点同一套口径,同分按名称;缺数据的排在后面",
   assert.deepEqual(order("updated"), ["b/b", "d/d", "a/a", "c/c"]);
   assert.deepEqual(order("cadence"), ["d/d", "a/a", "b/b", "c/c"]); // 先比有发布的天数,再比次数
   assert.deepEqual(order("downloads"), ["a/a", "d/d", "c/c", "b/b"]); // 同下载数比星标
+  const withSite = [
+    plugin({ id: "x/gh", name: "BigGH", stars: 500, dl: { total: 999999 }, siteDl: { total: 10 } }),
+    plugin({ id: "x/site", name: "BigSite", stars: 10, dl: { total: 100 }, siteDl: { total: 500 } }),
+  ];
+  assert.deepEqual(L.sortPlugins(withSite, "downloads").map((p) => p.id), ["x/site", "x/gh"]); // 本站下载优先于 GitHub 下载
   assert.deepEqual(list.map((p) => p.id), ["a/a", "b/b", "c/c", "d/d"]); // 不改原数组
   assert.deepEqual(L.SORTS.map((s) => s.key), ["stars", "updated", "cadence", "downloads"]);
 });
