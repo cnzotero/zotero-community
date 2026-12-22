@@ -9,7 +9,8 @@ import { daysSince, declaredMajors, isAllowedXpiUrl, type Plugin } from "./lib.t
  * 默认 null:取数据集中所有插件声明过的最大大版本(见 currentZoteroMajor)。
  * 只有自动取值明显不对时(例如数据里出现了尚未正式发布的大版本),才在这里写一个具体数字。
  */
-export const ZOTERO_CURRENT_MAJOR: number | null = null;
+// 2026-12-22 Zotero 11 正式版刚发布，过渡期暂锁 10，避免 1 年以上未发版的 Zotero 10 插件被提前批量自动下架；待主流插件适配覆盖后再改回 null 或 11。
+export const ZOTERO_CURRENT_MAJOR: number | null = 10;
 
 /** 超过这么多天没有发布就下架(2 年)。 */
 export const STALE_DAYS = 730;

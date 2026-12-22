@@ -17,7 +17,7 @@ export const CATEGORIES: { key: CategoryKey; label: string }[] = [
   { key: "visualization", label: "可视化" },
 ];
 
-export const ZOTERO_VERSIONS = [7, 8, 9, 10] as const;
+export const ZOTERO_VERSIONS = [7, 8, 9, 10, 11] as const;
 
 export interface Plugin {
   id: string; // owner/repo(小写)

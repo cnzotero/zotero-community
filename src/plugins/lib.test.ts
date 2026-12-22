@@ -11,7 +11,7 @@ const NOW = new Date("2026-11-10T00:00:00Z");
 function mk(o: Partial<Plugin> & { id: string }): Plugin {
   return {
     name: o.id, summary: "", category: "reading", author: "a", homepage: "https://github.com/" + o.id,
-    stars: 0, updated: "2026-11-01", zotero: { declared: true, majors: [7, 8, 9, 10] }, ...o,
+    stars: 0, updated: "2026-11-01", zotero: { declared: true, majors: [7, 8, 9, 10, 11] }, ...o,
   };
 }
 
@@ -90,7 +90,7 @@ test("相对时间与新旧提示", () => {
 });
 
 test("兼容徽标", () => {
-  assert.deepEqual(compatSummary(A), { kind: "full", text: "适配 Zotero 7–10" });
+  assert.deepEqual(compatSummary(A), { kind: "full", text: "适配 Zotero 7–11" });
   assert.deepEqual(compatSummary(B), { kind: "partial", text: "适配 Zotero 7–8" });
   assert.deepEqual(compatSummary(C), { kind: "undeclared", text: "兼容范围未声明" });
   assert.deepEqual(compatSummary(mk({ id: "y/z", zotero: { declared: true, majors: [7, 9] } })), { kind: "partial", text: "适配 Zotero 7/9" });
@@ -212,8 +212,8 @@ test("更新速度:次数文案、平均间隔文案、柱高与按更新频率�
 });
 
 test("版本兼容页目录:只列有插件声明的大版本,成员只含声明支持的插件,排序与分类页相同", () => {
-  assert.deepEqual(declaredMajors(ALL), [7, 8, 9, 10]);
-  assert.deepEqual(compatIndex(ALL), [{ major: 10, count: 2 }, { major: 9, count: 2 }, { major: 8, count: 3 }, { major: 7, count: 3 }]);
+  assert.deepEqual(declaredMajors(ALL), [7, 8, 9, 10, 11]);
+  assert.deepEqual(compatIndex(ALL), [{ major: 11, count: 2 }, { major: 10, count: 2 }, { major: 9, count: 2 }, { major: 8, count: 3 }, { major: 7, count: 3 }]);
   assert.deepEqual(compatList(ALL, 8).map((p) => p.id), ["x/b", "x/a", "x/d"]); // 星标排序;未声明的 x/c 不计入
   assert.deepEqual(compatIndex([C]), []); // 全部未声明:不生成任何版本页
 });

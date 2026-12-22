@@ -1,22 +1,22 @@
 ---
-title: "Zotero 8 / 10 更新后插件提示不兼容怎么办：备份与排查步骤"
-description: "升级 Zotero 7、8、10 主版本后插件变灰或提示不兼容时，先备份本地数据目录，再按版本兼容清单逐项区分更新、暂缓或替换。"
+title: "Zotero 10 / 11 更新后插件提示不兼容怎么办：备份与排查步骤"
+description: "升级 Zotero 7、8、10、11 主版本后插件变灰或提示不兼容时，先备份本地数据目录，再按版本兼容清单逐项区分更新、暂缓或替换。"
 slug: "zotero-upgrade-plugin-incompatible"
 category: "plugins"
 order: 220
 published: "2026-11-27"
-updated: "2026-11-27"
+updated: "2026-12-22"
 sources:
   - "https://www.zotero.org/support/plugins"
   - "https://www.zotero.org/support/zotero_data"
   - "https://www.zotero.org/support/getting_help"
 ---
 
-# Zotero 8 / 10 更新后插件提示不兼容怎么办：备份与排查步骤
+# Zotero 10 / 11 更新后插件提示不兼容怎么办：备份与排查步骤
 
-适用 Zotero 版本：桌面版 7、8、9、10，具体以官方说明与各插件发布页为准。
+适用 Zotero 版本：桌面版 7、8、9、10、11，具体以官方说明与各插件发布页为准。
 
-最后核对于 2026-11-27。核对方式：Zotero 官方帮助文档与社区公开插件目录口径。
+最后核对于 2026-12-22。核对方式：Zotero 官方帮助文档与社区公开插件目录口径。
 
 ## 你要解决什么
 
@@ -34,7 +34,7 @@ sources:
 
 ### 2. 对照版本兼容清单给失效插件分类
 
-把插件管理页里被禁用的插件名字列出来，按你当前使用的 Zotero 主版本，到本站对应的兼容清单逐项核对：[Zotero 10 兼容插件](/compat/zotero-10)、[Zotero 8 兼容插件](/compat/zotero-8) 或 [Zotero 7 兼容插件](/compat/zotero-7)。兼容页只依据作者公开发布说明统计，未声明的不作推定。
+把插件管理页里被禁用的插件名字列出来，按你当前使用的 Zotero 主版本，到本站[插件广场](/plugins)的「Zotero 版本」下拉筛选（已覆盖 Zotero 7 至 11）或对应兼容清单逐项核对：[Zotero 10 兼容插件](/compat/zotero-10)、[Zotero 8 兼容插件](/compat/zotero-8) 或 [Zotero 7 兼容插件](/compat/zotero-7)（声明适配 Zotero 11 的插件同步实时汇总）。兼容页只依据作者公开发布说明统计，未声明的不作推定。准备从 10 升到 11 的读者，也可以先看[Zotero 10 要不要升 11：升级前兼容核对清单](/guides/zotero-11-upgrade-checklist)。
 
 核对结果通常分为三类：
 

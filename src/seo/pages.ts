@@ -69,7 +69,7 @@ export function hreflangLinks(path: string): { lang: string; href: string }[] {
 export const STATIC_PAGES: PageMeta[] = ([
   { path: "/", title: "Zotero 中文社区｜插件下载、中文教程与引用样式", description: "在 Zotero 中文社区按版本查找插件，阅读安装、论文翻译、中文元数据与文献管理教程，查询期刊分区和 GB/T 7714 引用样式。", h1: "让 Zotero 更顺手,让研究更有条理", kind: "home" },
   { path: "/plugins", title: "Zotero 插件下载与插件商店｜按用途和版本选插件", description: "按 Zotero 版本筛选翻译、阅读、文献管理和引用插件。查看作者、兼容范围和更新记录，从作者发布页下载 .xpi，按图文教程在 Zotero 中安装。", h1: "Zotero 插件商店与插件下载" },
-  { path: "/plugins/charts", title: "Zotero 插件排行榜（Awesome Zotero Plugins）｜按星标、下载量与更新热度排序", description: "Zotero 插件排行榜（Awesome Zotero Plugins）：每日同步 340+ 款在架插件的 GitHub 星标榜、累计下载榜、本周飙升榜、更新最勤榜与 Zotero 7–10 版本适配分布。", h1: "Zotero 插件排行榜" },
+  { path: "/plugins/charts", title: "Zotero 插件排行榜（Awesome Zotero Plugins）｜按星标、下载量与更新热度排序", description: "Zotero 插件排行榜（Awesome Zotero Plugins）：每日同步 340+ 款在架插件的 GitHub 星标榜、累计下载榜、本周飙升榜、更新最勤榜与 Zotero 7–11 版本适配分布。", h1: "Zotero 插件排行榜" },
   { path: "/journals", title: "期刊查询｜中科院分区、JCR 分区、影响因子与中文核心查询", description: "直接浏览高频 SCI / SSCI 与中文核心期刊，或输入期刊名称、缩写、ISSN 查询中科院分区、JCR 分区、影响因子、CCF、北大核心与 CSSCI 收录情况。", h1: "期刊查询" },
   { path: "/submission", title: "投稿建议｜SCI 与中文期刊选刊、投稿前检查清单与审稿意见回复指南", description: "科研论文投稿实操指南：涵盖选刊 4 步核对、投稿前 10 项终检清单（参考文献格式、图表、伦理与匿名化）、审稿意见回复框架与常见初审拒稿避坑。", h1: "投稿建议" },
   { path: "/guides", title: "Zotero 使用教程｜插件安装、文献综述、开题报告与 Word 引用", description: "查找 Zotero 插件下载与安装步骤，整理中文文献、同步与备份文库，用证据表写文献综述、缩小开题问题，在 Word 中标注引文页码和切换 GB/T 7714 样式。另有插件开发教程。", h1: "Zotero 使用教程" },
@@ -81,8 +81,8 @@ export const STATIC_PAGES: PageMeta[] = ([
   { path: "/plugin", title: "Zotero 插件市场下载与安装｜桌面端搜索和更新插件", description: "下载 zotero-community.xpi，拖入 Zotero 的「工具 → 插件」窗口。安装后从文库搜索框左侧打开市场，按版本筛选并核对作者来源。", h1: "Zotero 插件市场下载与安装" },
   { path: "/packs", title: "按科研阶段配 Zotero 插件｜本科生、硕士、博士与科研教师精选组合", description: "按本科毕业论文、硕士开题综述、博士 SCI 投稿与科研教师四个阶段，依据统一公开适配与活跃规则自动生成精简 Zotero 插件组合方案。", h1: "按科研阶段配插件" },
   { path: "/about", title: "关于本站｜Zotero 中文社区", description: "了解 Zotero 中文社区的用途与参与方式。本站由社区自发运营，提供插件信息、中文教程及期刊查询，与 Zotero 官方无隶属关系。", h1: "关于 Zotero 中文社区" },
-  { path: "/en", title: "Zotero Chinese Community — Zotero 7–10 Plugin Directory & Market (zoterocn.org)", description: "Independent open-source Zotero 7–10 plugin directory (340+ active plugins), in-app Zotero Plugin Market add-on, version compatibility lists, and open JSON feeds.", h1: "Zotero Chinese Community", lang: "en" },
-  { path: "/en/plugins", title: "Zotero Plugin Store & Directory (340+ Active Plugins for Zotero 7–10)", description: "Browse 340+ active Zotero 7–10 plugins synced daily from authors' GitHub releases. Transparent rules, zero sponsored pins, direct .xpi release links.", h1: "Zotero Plugin Directory", lang: "en" },
+  { path: "/en", title: "Zotero Chinese Community — Zotero 7–11 Plugin Directory & Market (zoterocn.org)", description: "Independent open-source Zotero 7–11 plugin directory (340+ active plugins), in-app Zotero Plugin Market add-on, version compatibility lists, and open JSON feeds.", h1: "Zotero Chinese Community", lang: "en" },
+  { path: "/en/plugins", title: "Zotero Plugin Store & Directory (340+ Active Plugins for Zotero 7–11)", description: "Browse 340+ active Zotero 7–11 plugins synced daily from authors' GitHub releases. Transparent rules, zero sponsored pins, direct .xpi release links.", h1: "Zotero Plugin Directory", lang: "en" },
   { path: "/en/plugin", title: "Zotero Plugin Market Add-on — Browse, Install & Update Zotero 7–10 Plugins In-App", description: "Open-source MIT Zotero Plugin Market add-on (zotero-community.xpi) for Zotero 7–10. Search, verify source repositories, and install or update plugins inside Zotero with zero telemetry.", h1: "Zotero Plugin Market Add-on", lang: "en" },
   { path: "/en/compat/zotero-10", title: "Zotero 10 Compatible Plugins — Declared Manifest Compatibility & Downloads", description: "Complete list of active plugins explicitly declaring compatibility with Zotero 10 in their public release manifests, sorted by GitHub stars.", h1: "Zotero 10 Compatible Plugins", lang: "en" },
 ] as PageMeta[]).map((m): PageMeta => ({ kind: "section", ...m }));
@@ -233,7 +233,7 @@ export function styleDetailMeta(s: OfficialStyle): PageMeta {
   return {
     path: styleDetailPath(s.slug),
     title: `${s.zhName} Zotero 引用样式安装与 Word/WPS 配置｜${SITE_NAME}`,
-    description: `Zotero 官方样式库收录的「${s.zhName}」（${s.formatLabel}，适用${s.use}）：样式 ID、Zotero 7–10 一键安装步骤、Word/WPS 切换与中英文混排排错指南。`.slice(0, 180),
+    description: `Zotero 官方样式库收录的「${s.zhName}」（${s.formatLabel}，适用${s.use}）：样式 ID、Zotero 7–11 一键安装步骤、Word/WPS 切换与中英文混排排错指南。`.slice(0, 180),
     h1: s.zhName,
     kind: "style",
   };
