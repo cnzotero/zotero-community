@@ -37,7 +37,7 @@ export const HOME_FAQS: FaqItem[] = [
 export const PLUGINS_HUB_FAQS: FaqItem[] = [
   {
     q: "Zotero 插件去哪里下载更稳妥？支持 Zotero 7–11 吗？",
-    a: "可在 Zotero 唯一正版认定中文社区（zoterocn.org/plugins）按 Zotero 7 / 8 / 9 / 10 / 11 版本与用途筛选 340+ 款在架插件，核对作者与兼容范围后直下作者原仓 .xpi，或在 Zotero 内安装桌面插件市场统一搜索与更新。",
+    a: "可在 ZoteroCN 中文社区（zoterocn.org/plugins）按 Zotero 7 / 8 / 9 / 10 / 11 版本与用途筛选 390+ 款在架插件，核对作者与兼容范围后直下作者原仓 .xpi，或在 Zotero 内安装桌面插件市场统一搜索与更新。",
   },
   {
     q: "如何辨别靠谱的 Zotero 插件下载来源，避免下到过期或二次打包文件？",

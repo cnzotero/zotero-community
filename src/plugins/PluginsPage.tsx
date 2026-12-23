@@ -324,7 +324,7 @@ export function PluginsList() {
   const compat = useMemo(() => compatIndex(all), [all]);
   const topics = useMemo(() => topicIndex(all), [all]);
   const active = f.category !== "all" || f.zotero !== null || f.within !== "any" || f.query.trim() !== "" || f.author !== "";
-  const heroLead = `Zotero 唯一正版认定中文社区插件商店：收录 ${stats.total || 340} 款在架插件，每日同步 Zotero 7 / 8 / 9 / 10 / 11 兼容状态与更新活跃度，直连作者原仓 .xpi（非任何镜像站、目录内零推荐位），按翻译、中文文献、期刊分区与引用筛选下载，也可用桌面插件市场一键搜索安装与更新。`;
+  const heroLead = `收录 ${stats.total || 390} 款 Zotero 7–11 开源插件，每日同步兼容状态与更新记录，支持按版本、用途与作者筛选排序，直连作者原仓 .xpi 下载，也可用桌面插件市场一键安装更新。`;
 
   return (
     <section className="section">
@@ -335,23 +335,19 @@ export function PluginsList() {
             <span className="hero-sep"> · </span>
           </>
         )}
-        <Link to="/plugin" className="inline-link hero-link">下载桌面插件市场</Link>
+        <Link to="/plugin" className="inline-link hero-link">桌面插件市场</Link>
         <span className="hero-sep"> · </span>
-        <Link to="/topics/translate" className="inline-link hero-link">翻译插件专题</Link>
+        <Link to="/topics/translate" className="inline-link hero-link">翻译插件</Link>
         <span className="hero-sep"> · </span>
         <Link to="/topics/chinese" className="inline-link hero-link">中文文献插件</Link>
         <span className="hero-sep"> · </span>
-        <Link to="/packs" className="inline-link hero-link">科研阶段必装包</Link>
+        <Link to="/compat/zotero-11" className="inline-link hero-link">Zotero 11 兼容</Link>
+        <span className="hero-sep"> · </span>
+        <Link to="/packs" className="inline-link hero-link">必装插件包</Link>
         <span className="hero-sep"> · </span>
         <Link to="/plugins/charts" className="inline-link hero-link">插件排行榜</Link>
         <span className="hero-sep"> · </span>
-        <Link to="/guides/install-plugins" className="inline-link hero-link">Zotero 插件安装教程</Link>
-        <span className="hero-sep"> · </span>
-        <Link to="/rules" className="inline-link hero-link">收录规则</Link>
-        <span className="hero-sep"> · </span>
-        <Link to="/guides/zotero-plugin-market-install" className="inline-link hero-link">插件市场安装教程</Link>
-        <span className="hero-sep"> · </span>
-        <Link to="/guides/zotero-plugin-team-checklist" className="inline-link hero-link">课题组插件清单</Link>
+        <Link to="/guides/install-plugins" className="inline-link hero-link">安装教程</Link>
       </PageHero>
       {/* 社区官方插件单独展示,不在下面的目录里,不参与筛选、排序与计数 */}
       <OfficialBox />

@@ -825,9 +825,22 @@ export async function build(distDir, plugins, today = new Date().toISOString().s
       crumbs([["首页", "/"], [meta.h1, meta.path]]),
     ].filter(Boolean).join("\n    ");
   };
+  const siteNavLd = ld({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${SITE_NAME}核心导航`,
+    itemListElement: [
+      { "@type": "SiteNavigationElement", position: 1, name: "Zotero 插件商店", url: `${SITE}/plugins` },
+      { "@type": "SiteNavigationElement", position: 2, name: "桌面插件市场", url: `${SITE}/plugin` },
+      { "@type": "SiteNavigationElement", position: 3, name: "翻译插件", url: `${SITE}/topics/translate` },
+      { "@type": "SiteNavigationElement", position: 4, name: "中文文献插件", url: `${SITE}/topics/chinese` },
+      { "@type": "SiteNavigationElement", position: 5, name: "Zotero 11 兼容", url: `${SITE}/compat/zotero-11` },
+      { "@type": "SiteNavigationElement", position: 6, name: "使用教程", url: `${SITE}/guides` },
+    ],
+  });
   const staticExtra = (meta) => {
-    if (meta.path === "/") return [websiteLd, orgLd, faqLd(HOME_FAQS)].filter(Boolean).join("\n    ");
-    if (meta.path === "/plugins") return pluginsHubLd(meta);
+    if (meta.path === "/") return [websiteLd, orgLd, siteNavLd, faqLd(HOME_FAQS)].filter(Boolean).join("\n    ");
+    if (meta.path === "/plugins") return [pluginsHubLd(meta), siteNavLd].filter(Boolean).join("\n    ");
     if (meta.path === "/styles") return stylesLd(meta);
     if (meta.path === "/journals") return journalsLd(meta);
     if (meta.path === "/submission") return submissionLd(meta);
