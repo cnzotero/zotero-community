@@ -83,7 +83,7 @@ function Header({ route }: { route: Route }) {
             <source media="(prefers-color-scheme: dark)" srcSet="/brand/logo-mark-dark.png" />
             <img src="/brand/logo-mark-light.png" alt="" width="32" height="32" decoding="async" />
           </picture>
-          <span>Zotero 中文社区</span>
+          <span>ZoteroCN 中文社区</span>
         </Link>
         <nav aria-label="主导航" className="nav">
           {ROUTES.filter((r) => !r.footer).map((r) => (

@@ -189,7 +189,7 @@ test("真实数据:在架 + 下架 = 全部;结果不退化;每条下架都有�
   // 只做健全性检查,不绑定具体数字(数据每天变化):下架的不到一半,且不是全部在架或全部下架
   assert.ok(listed.length > 0, "全部下架");
   assert.ok(delisted.length >= 0 && delisted.length < data.plugins.length / 2, `下架 ${delisted.length} 个,超过总数的一半`);
-  assert.equal(currentMajor, Math.max(...data.plugins.flatMap((p) => (p.zotero.declared ? p.zotero.majors : []))));
+  assert.equal(currentMajor, ZOTERO_CURRENT_MAJOR ?? Math.max(...data.plugins.flatMap((p) => (p.zotero.declared ? p.zotero.majors : []))));
   const ids = new Set(listed.map((p) => p.id));
   for (const d of delisted) {
     assert.ok(!ids.has(d.plugin.id));

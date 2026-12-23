@@ -28,7 +28,13 @@ export function OfficialPluginPage() {
         <span>截至 {downloads.date}</span>
       </p>
       <p>统计两个 GitHub 发布仓库的正式版安装包，含重复下载和更新。插件不收集用户身份，无法据此统计独立安装人数。</p>
-      <p>只需要一个插件？到<Link to="/plugins" className="inline-link">网页插件商店</Link>选取安装包，再按<Link to="/guides/install-plugins" className="inline-link">Zotero 插件安装教程</Link>操作，无需另装市场。</p>
+      <div className="intent-split" style={{ margin: "16px 0", padding: "14px 16px", borderRadius: 10, border: "1px solid var(--line, #e2e8f0)", background: "var(--surface-2, #f8fafc)" }}>
+        <p style={{ margin: "0 0 8px", fontWeight: 600 }}>怎么选下载入口？两条路径按需直达：</p>
+        <ul style={{ margin: 0, paddingLeft: 20 }}>
+          <li><strong>想在 Zotero 内搜索、安装并统一更新多款插件</strong>：下载上方 <code>zotero-community.xpi</code> 桌面插件市场。</li>
+          <li><strong>只想找某一个扩展直接下载 <code>.xpi</code></strong>：无需先装市场，直接前往 <Link to="/plugins" className="inline-link">插件广场（340+ 款按 Zotero 7–11 版本与用途筛选）</Link>，再按 <Link to="/guides/install-plugins" className="inline-link">Zotero 插件安装教程</Link> 操作。</li>
+        </ul>
+      </div>
 
       <h2>安装四步</h2>
       <ol className="steps" id="market-install">
@@ -70,7 +76,7 @@ export function OfficialPluginPage() {
             <tr>
               <td>筛选当前版本可用插件</td>
               <td>逐个点开仓库 Release 或查看说明，容易下错 Zotero 6 旧版</td>
-              <td>默认自动按你本机 Zotero 7–10 版本过滤，只列声明适配的版本</td>
+              <td>默认自动按你本机 Zotero 7–11 版本过滤，只列声明适配的版本</td>
             </tr>
             <tr>
               <td>发现已有插件的新版本</td>
@@ -102,7 +108,7 @@ export function OfficialPluginPage() {
 
       <h2>适配版本</h2>
       <p>适配 Zotero {OFFICIAL.minMajor} 至 {OFFICIAL.maxMajor} 的桌面版(Windows / macOS / Linux)。Zotero 发布新的大版本后,我们验证通过再发布新版本把适配范围放宽;插件会通过 Zotero 自带的更新检查收到新版本。</p>
-      <p>想先在网页上按大版本查看兼容清单？直接查看 <Link to="/compat/zotero-10" className="inline-link">Zotero 10 兼容插件清单</Link>、<Link to="/compat/zotero-8" className="inline-link">Zotero 8 兼容插件清单</Link> 或 <Link to="/packs" className="inline-link">按本科/硕士/博士阶段配插件</Link>。</p>
+      <p>想先在网页上按大版本查看兼容清单？直接查看 <Link to="/compat/zotero-11" className="inline-link">Zotero 11 兼容插件清单</Link>、<Link to="/compat/zotero-10" className="inline-link">Zotero 10 兼容插件清单</Link>、<Link to="/compat/zotero-8" className="inline-link">Zotero 8 兼容插件清单</Link> 或 <Link to="/packs" className="inline-link">按本科/硕士/博士阶段配插件</Link>。</p>
 
       <h2>安全校验</h2>
       <ul>
@@ -119,6 +125,7 @@ export function OfficialPluginPage() {
 
       <h2>版本更新记录</h2>
       <ul>
+        <li><b>v1.1.0 / v1.1.1</b>：完整适配 Zotero 7–11，同步接入下载榜数据与 Zotero 11 兼容筛选。</li>
         <li><b>v1.0.0</b>:正式版发布，支持 Zotero 7–10，完整接入每日同步公开目录、原仓 <code>.xpi</code> 严格校验、离线 30 天目录备份与插件标识安装前复核。</li>
         <li><b>v0.1.0</b>:首个社区公开测试版，支持 Zotero 客户端内按分类、关键词和适配版本搜索与一键安装插件。</li>
       </ul>

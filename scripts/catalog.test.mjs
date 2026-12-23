@@ -145,7 +145,7 @@ test("下架记录页:完整正文进静态页面、noindex、不进 sitemap 与
   const entries = await build(dir, c.listed, "2026-11-10", [], { dateOf: () => null, generatedAt: c.generatedAt, delisted: c.delistedData });
   const html = readFileSync(join(dir, "delisted/index.html"), "utf8");
   assert.match(html, /<meta name="robots" content="noindex,follow" \/>/);
-  assert.match(html, /<title>已下架插件与原因｜Zotero 中文社区<\/title>/);
+  assert.match(html, /<title>已下架插件与原因｜ZoteroCN 中文社区<\/title>/);
   assert.match(html, /<div id="root" data-ssr="\/delisted" data-now="2026-11-10">/);
   assert.match(html, /<h1 class="page-title">已下架插件与原因<\/h1>/);
   for (const h of ["判断口径", "如何恢复", "已下架的插件"]) assert.ok(html.includes(`<h2>${h}</h2>`), h);

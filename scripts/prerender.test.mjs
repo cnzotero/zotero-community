@@ -160,7 +160,7 @@ test("教程文章:全文进入静态页面、带作者与日期的 TechArticle�
     assert.match(html, new RegExp(`发布于 <time dateTime="${a.published}">`));
     assert.match(html, new RegExp(`更新于 <time dateTime="${a.updated}">`));
     const art = jsonLd(html).find((j) => j["@type"] === "TechArticle");
-    assert.deepEqual(art.author, { "@type": "Organization", name: "Zotero 中文社区", url: "https://zoterocn.org/" });
+    assert.deepEqual(art.author, { "@type": "Organization", name: "ZoteroCN 中文社区", url: "https://zoterocn.org/" });
     assert.equal(art.datePublished, a.published);
     assert.equal(art.dateModified, a.updated);
     for (const m of html.matchAll(/<a\b[^>]*href="https?:\/\/[^"]*"[^>]*>/g)) assert.match(m[0], /rel="noopener noreferrer"/);
@@ -372,7 +372,7 @@ test("引用样式页:正文完整、每段注明来源、外链都新标签打�
 test("llms.txt:站点介绍、主要栏目、全部分类与教程,链接都指向可收录页面,不逐个列插件", async () => {
   const { dir, entries } = await run(PLUGINS, ARTICLES);
   const llms = readFileSync(join(dir, "llms.txt"), "utf8");
-  assert.match(llms, /^# Zotero 中文社区\n\n> /);
+  assert.match(llms, /^# ZoteroCN 中文社区\n\n> /);
   const links = [...llms.matchAll(/\]\((https:\/\/zoterocn\.org[^)]*)\)/g)].map((m) => m[1].replace("https://zoterocn.org", "") || "/");
   const listed = new Set(entries.map((e) => e.path));
   for (const l of links) assert.ok(listed.has(l), `llms.txt 链接到了不可收录的页面:${l}`);
@@ -453,7 +453,7 @@ test("预加载:每种页面预加载自己要用的代码块与数据块,没有
 test("SEO/GEO 全面增强:llms-full.txt、FAQPage/Dataset 结构化数据、article OG、sitemap/llms head 发现与爬虫放行", async () => {
   const { dir } = await run(PLUGINS, ARTICLES);
   const full = readFileSync(join(dir, "llms-full.txt"), "utf8");
-  assert.match(full, /^# Zotero 中文社区（zoterocn\.org）完整说明/);
+  assert.match(full, /^# ZoteroCN 中文社区（zoterocn\.org）完整说明/);
   assert.match(full, /当前在架插件：3 款/);
   assert.match(full, /https:\/\/zoterocn\.org\/data\/catalog\.json/);
   assert.ok(!/ai4paper|阅读宇宙|\/Users\//i.test(full), "llms-full.txt 严禁出现敏感或关联品牌字样");
@@ -463,7 +463,11 @@ test("SEO/GEO 全面增强:llms-full.txt、FAQPage/Dataset 结构化数据、art
   assert.match(home, /<link rel="sitemap" type="application\/xml" title="Sitemap" href="https:\/\/zoterocn\.org\/sitemap\.xml" \/>/);
   assert.match(home, /<link rel="alternate" type="text\/plain" title="LLMs" href="https:\/\/zoterocn\.org\/llms\.txt" \/>/);
   const homeLd = jsonLd(home);
-  assert.ok(homeLd.some((j) => j["@type"] === "Organization" && Array.isArray(j.sameAs) && j.sameAs.includes("https://github.com/cnzotero/zotero-community")));
+  const ws = homeLd.find((j) => j["@type"] === "WebSite");
+  assert.equal(ws?.name, "ZoteroCN 中文社区");
+  assert.ok(Array.isArray(ws?.alternateName) && !ws.alternateName.includes("zoterocn.org"), "WebSite.alternateName 不得包含裸域名 zoterocn.org");
+  assert.match(home, /property="og:site_name" content="ZoteroCN 中文社区"/);
+  assert.ok(homeLd.some((j) => j["@type"] === "Organization" && j.name === "ZoteroCN 中文社区" && Array.isArray(j.sameAs) && j.sameAs.includes("https://github.com/cnzotero/zotero-community")));
   assert.ok(homeLd.some((j) => j["@type"] === "FAQPage" && j.mainEntity.length >= 4));
 
   // /plugin、/journals、/styles、/submission、/forum 均有 FAQPage;/open-data 有 Dataset;/plugins 有 CollectionPage
