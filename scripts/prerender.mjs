@@ -107,12 +107,13 @@ const ROUTE_CHUNKS = {
   enPlugins: ["EnglishPages", ...PLUGIN_DATA],
   enPlugin: ["EnglishPages", "official"],
   enCompat: ["EnglishPages", ...PLUGIN_DATA],
+  enCompat11: ["EnglishPages", ...PLUGIN_DATA],
 };
 
 /** 页面路径 → 页面类型(与 src/router.ts 的 routeFromPath 对应;这里不引入它,免得把前端路由模块带进构建脚本)。 */
 function routeOf(path) {
   const p = path.replace(/\/+$/, "") || "/";
-  const exact = { "/": "home", "/guides": "guides", "/plugins": "plugins", "/plugins/charts": "charts", "/journals": "journals", "/styles": "styles", "/rules": "rules", "/about": "about", "/submission": "submission", "/open-data": "openData", "/delisted": "delisted", "/plugin": "official", "/packs": "packs", "/en": "enHome", "/en/plugins": "enPlugins", "/en/plugin": "enPlugin", "/en/compat/zotero-10": "enCompat" };
+  const exact = { "/": "home", "/guides": "guides", "/plugins": "plugins", "/plugins/charts": "charts", "/journals": "journals", "/styles": "styles", "/rules": "rules", "/about": "about", "/submission": "submission", "/open-data": "openData", "/delisted": "delisted", "/plugin": "official", "/packs": "packs", "/en": "enHome", "/en/plugins": "enPlugins", "/en/plugin": "enPlugin", "/en/compat/zotero-10": "enCompat", "/en/compat/zotero-11": "enCompat11" };
   if (exact[p]) return exact[p];
   if (/^\/guides\/[^/]+$/.test(p)) return "guide";
   if (/^\/styles\/[a-z0-9-]+$/.test(p)) return "styleDetail";

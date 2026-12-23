@@ -1,6 +1,6 @@
 // Fixed anonymous counters, independent of the catalogue's /api/dl totals.
 // Never forward search terms, document URLs, visitor IDs or cookies.
-type Action = "product-start" | "product-translate" | "market-xpi" | "product-xpi" | "product-guide" | "enabled-login" | "market-guide" | "first-use";
+type Action = "page-view" | "product-start" | "product-translate" | "market-xpi" | "product-xpi" | "product-guide" | "enabled-login" | "market-guide" | "first-use";
 
 export function entryPath(action: Action, path: string) {
   const page = path.replace(/\/+$/, "");

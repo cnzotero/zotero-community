@@ -51,6 +51,7 @@ export const HREFLANG_PAIRS: { zh: string; en: string }[] = [
   { zh: "/", en: "/en" },
   { zh: "/plugins", en: "/en/plugins" },
   { zh: "/plugin", en: "/en/plugin" },
+  { zh: "/compat/zotero-11", en: "/en/compat/zotero-11" },
   { zh: "/compat/zotero-10", en: "/en/compat/zotero-10" },
 ];
 
@@ -84,6 +85,7 @@ export const STATIC_PAGES: PageMeta[] = ([
   { path: "/en", title: "Zotero Chinese Community — Zotero 7–11 Plugin Directory & Market (zoterocn.org)", description: "Independent open-source Zotero 7–11 plugin directory (340+ active plugins), in-app Zotero Plugin Market add-on, version compatibility lists, and open JSON feeds.", h1: "Zotero Chinese Community", lang: "en" },
   { path: "/en/plugins", title: "Zotero Plugin Store & Directory (340+ Active Plugins for Zotero 7–11)", description: "Browse 340+ active Zotero 7–11 plugins synced daily from authors' GitHub releases. Transparent rules, zero sponsored pins, direct .xpi release links.", h1: "Zotero Plugin Directory", lang: "en" },
   { path: "/en/plugin", title: "Zotero Plugin Market Add-on — Browse, Install & Update Zotero 7–11 Plugins In-App", description: "Open-source MIT Zotero Plugin Market add-on (zotero-community.xpi) for Zotero 7–11. Search, verify source repositories, and install or update plugins inside Zotero with zero telemetry.", h1: "Zotero Plugin Market Add-on", lang: "en" },
+  { path: "/en/compat/zotero-11", title: "Zotero 11 Compatible Plugins — Declared Manifest Compatibility & Downloads", description: "Complete list of active plugins explicitly declaring compatibility with Zotero 11 in their public release manifests, sorted by GitHub stars.", h1: "Zotero 11 Compatible Plugins", lang: "en" },
   { path: "/en/compat/zotero-10", title: "Zotero 10 Compatible Plugins — Declared Manifest Compatibility & Downloads", description: "Complete list of active plugins explicitly declaring compatibility with Zotero 10 in their public release manifests, sorted by GitHub stars.", h1: "Zotero 10 Compatible Plugins", lang: "en" },
 ] as PageMeta[]).map((m): PageMeta => ({ kind: "section", ...m }));
 

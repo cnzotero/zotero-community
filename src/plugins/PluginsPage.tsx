@@ -100,6 +100,24 @@ function Avatar({ p, big = false }: { p: Plugin; big?: boolean }) {
   );
 }
 
+function CopyUrlButton({ url }: { url: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.prompt("复制作者原仓 .xpi 下载地址：", url);
+    }
+  };
+  return (
+    <button type="button" className="btn btn-ghost btn-sm" onClick={copy} title="复制作者原仓 .xpi 直链">
+      {copied ? "已复制直链" : "复制直链"}
+    </button>
+  );
+}
+
 function ShareButton({ p, label = false }: { p: Plugin; label?: boolean }) {
   const [done, setDone] = useState(false);
   const share = async () => {
@@ -573,7 +591,10 @@ export function PluginDetail() {
               <p className="meta">作者 {authorOf(p.id)} · <Link to={categoryPath(p.category)} className="inline-link">{CATEGORY_LABEL[p.category]}类插件</Link></p>
               <div className="detail-actions">
                 {headerDl ? (
-                  <a className="btn" href={headerDl.u} target="_blank" rel="noopener noreferrer nofollow ugc" {...followup.handlers}><DownloadIcon size={15} /> 下载 v{headerDl.v}</a>
+                  <>
+                    <a className="btn" href={headerDl.u} target="_blank" rel="noopener noreferrer nofollow ugc" {...followup.handlers}><DownloadIcon size={15} /> 下载 v{headerDl.v}</a>
+                    <CopyUrlButton url={headerDl.u} />
+                  </>
                 ) : null}
                 <a className={headerDl ? "btn btn-ghost" : "btn"} href={p.homepage} target="_blank" rel="noopener noreferrer nofollow ugc"><GithubIcon size={15} /> GitHub 仓库</a>
                 {p.latest && (
@@ -587,6 +608,12 @@ export function PluginDetail() {
               </div>
             </div>
           </header>
+          {headerDl && (
+            <details className="data-note" style={{ marginTop: 8 }}>
+              <summary>GitHub 下载缓慢或打不开？30 秒排查</summary>
+              <p>本站所有下载均直连作者原仓（不托管、不二次打包）。若校园网直连超时，可：① 点上方「复制直链」粘贴至下载工具或浏览器重试，或打开「发布页」核对其他版本；② 使用开源<Link to="/plugin" className="inline-link">桌面插件市场</Link>在 Zotero 内校验并安装；③ 下载后的 <code>.xpi</code> 无需解压，直接在 Zotero「工具 → 插件 → 从文件安装附加组件」打开。</p>
+            </details>
+          )}
           {followup.panel}
           {p.id === "wdcpclover/ai4paper" && (
             <p id="author-first-use">已启用插件？用一篇有期刊名的文献，按作者说明<a className="inline-link" href="https://ai4paper.pro/zotero/?utm_source=zoterocn&utm_medium=referral&utm_campaign=plugin_detail_start#first-use" target="_blank" rel="noopener noreferrer" onClick={() => countEntry("product-start")}>显示分区列</a>。打开英文 PDF 后，也可以<a className="inline-link" href="https://ai4paper.pro/zotero/?utm_source=zoterocn&utm_medium=referral&utm_campaign=plugin_detail_translate#translate-first" target="_blank" rel="noopener noreferrer" onClick={() => countEntry("product-translate")}>试译一句摘要</a>。</p>

@@ -8,7 +8,7 @@ import { prefetch, waitUpTo } from "./prefetch.ts";
 const CATEGORY_SET = new Set(["ai", "reading", "metadata", "interface", "attachment", "integration", "notes", "utility", "writing", "visualization"]);
 const STYLE_SLUG_SET = new Set(OFFICIAL_STYLE_SLUGS);
 
-export type Route = "home" | "guides" | "plugins" | "plugin" | "official" | "journals" | "submission" | "styles" | "styleDetail" | "forum" | "rules" | "openData" | "about" | "charts" | "guide" | "category" | "compat" | "topic" | "packs" | "pack" | "delisted" | "enHome" | "enPlugins" | "enPlugin" | "enCompat" | "notfound";
+export type Route = "home" | "guides" | "plugins" | "plugin" | "official" | "journals" | "submission" | "styles" | "styleDetail" | "forum" | "rules" | "openData" | "about" | "charts" | "guide" | "category" | "compat" | "topic" | "packs" | "pack" | "delisted" | "enHome" | "enPlugins" | "enPlugin" | "enCompat" | "enCompat11" | "notfound";
 
 export const ROUTES: { route: Route; path: string; label: string; footer?: boolean }[] = [
   { route: "home", path: "/", label: "首页" },
@@ -32,6 +32,7 @@ export const UNLISTED_ROUTES: { route: Route; path: string }[] = [
   { route: "enHome", path: "/en" },
   { route: "enPlugins", path: "/en/plugins" },
   { route: "enPlugin", path: "/en/plugin" },
+  { route: "enCompat11", path: "/en/compat/zotero-11" },
   { route: "enCompat", path: "/en/compat/zotero-10" },
 ];
 

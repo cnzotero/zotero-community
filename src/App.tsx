@@ -4,6 +4,7 @@ import { GithubIcon } from "./icons.tsx";
 import { lazyRoute } from "./lazy.ts";
 import { setPrefetchLoader } from "./prefetch.ts";
 import { loadDelisted, loadHistory, loadPluginData } from "./plugins/data.ts";
+import { countEntry } from "./plugins/entry-count.ts";
 import { ROUTES, routePath, useRoute, type Route } from "./router.ts";
 import { formatCount, useVisitBeacon, useVisitStats } from "./visits.ts";
 import { applyMeta } from "./seo/head.ts";
@@ -35,6 +36,7 @@ const EnglishHomePage = lazyRoute(() => import("./pages/EnglishPages.tsx").then(
 const EnglishPluginsPage = lazyRoute(() => import("./pages/EnglishPages.tsx").then((m) => m.EnglishPluginsPage));
 const EnglishPluginMarketPage = lazyRoute(() => import("./pages/EnglishPages.tsx").then((m) => m.EnglishPluginMarketPage));
 const EnglishCompatPage = lazyRoute(() => import("./pages/EnglishPages.tsx").then((m) => m.EnglishCompatPage));
+const EnglishCompat11Page = lazyRoute(() => import("./pages/EnglishPages.tsx").then((m) => m.EnglishCompat11Page));
 
 const SKINS = [
   { key: "indigo", label: "靛蓝", color: "#3451b2" },
@@ -145,9 +147,10 @@ const VIEWS: Record<Route, ComponentType & { preload?: () => Promise<void> }> = 
   enPlugins: EnglishPluginsPage,
   enPlugin: EnglishPluginMarketPage,
   enCompat: EnglishCompatPage,
+  enCompat11: EnglishCompat11Page,
 };
 
-const NEEDS_PLUGIN_DATA = new Set<Route>(["plugins", "plugin", "category", "compat", "topic", "pack", "charts", "enHome", "enPlugins", "enCompat"]);
+const NEEDS_PLUGIN_DATA = new Set<Route>(["plugins", "plugin", "category", "compat", "topic", "pack", "charts", "enHome", "enPlugins", "enCompat", "enCompat11"]);
 
 /** 预先加载某个页面需要的代码与数据(浏览器接管静态页面前调用,避免出现「加载中」)。 */
 export function preloadRoute(route: Route): Promise<unknown> {
@@ -168,6 +171,9 @@ export const preloadAllRoutes = (): Promise<unknown> => Promise.all(Object.value
 export function App() {
   const route = useRoute();
   useVisitBeacon();
+  useEffect(() => {
+    countEntry("page-view");
+  }, [route]);
   useEffect(() => {
     if (route === "plugin" || route === "guide" || route === "styleDetail" || route === "category" || route === "compat" || route === "topic" || route === "pack" || route === "notfound") return; // 详情类页面自己设置标题
     applyMeta(pageMeta(routePath(route) ?? "/"));
@@ -190,7 +196,7 @@ export function App() {
             <a href="https://github.com/cnzotero/zotero-plugin-market" target="_blank" rel="noopener noreferrer">Plugin Market</a>
             <a href="https://github.com/cnzotero/zotero-community" target="_blank" rel="noopener noreferrer">GitHub</a>
           </nav>
-          Zotero 中文社区 · 社区自发运营 · 本站与 Zotero 官方无隶属关系
+          ZoteroCN 中文社区 · 社区自发运营 · 本站与 Zotero 官方无隶属关系
           <SkinSwitch />
         </div>
       </footer>

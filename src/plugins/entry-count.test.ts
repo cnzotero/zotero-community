@@ -24,3 +24,9 @@ test("author guides have their own anonymous counts, separate from XPI clicks", 
     }
   }
 });
+
+test("anonymous page-view denominator separates home, catalog, market, translate, and detail", () => {
+  for (const [path, surface] of [["/", "home"], ["/plugins", "catalog"], ["/plugin", "market"], ["/topics/translate", "translate"], ["/plugins/wdcpclover/ai4paper", "detail"]]) {
+    assert.equal(entryPath("page-view", path), `/entry-count.txt?action=page-view&surface=${surface}`);
+  }
+});

@@ -30,17 +30,19 @@ const CAT_EN: Record<string, string> = {
   visualization: "Knowledge Graphs & Charts",
 };
 
-function EnNav({ current }: { current: "/en" | "/en/plugins" | "/en/plugin" | "/en/compat/zotero-10" }) {
+function EnNav({ current }: { current: "/en" | "/en/plugins" | "/en/plugin" | "/en/compat/zotero-11" | "/en/compat/zotero-10" }) {
   const items: { to: string; label: string }[] = [
     { to: "/en", label: "Overview" },
     { to: "/en/plugins", label: "Plugin Directory" },
     { to: "/en/plugin", label: "Plugin Market Add-on" },
+    { to: "/en/compat/zotero-11", label: "Zotero 11 Compatibility" },
     { to: "/en/compat/zotero-10", label: "Zotero 10 Compatibility" },
   ];
   const zhMap: Record<typeof current, string> = {
     "/en": "/",
     "/en/plugins": "/plugins",
     "/en/plugin": "/plugin",
+    "/en/compat/zotero-11": "/compat/zotero-11",
     "/en/compat/zotero-10": "/compat/zotero-10",
   };
   return (
@@ -128,7 +130,7 @@ export function EnglishHomePage() {
           Browse, search, verify, install, and update plugins directly inside Zotero 7–10. Installs only official <code>.xpi</code> packages directly from each author&apos;s own GitHub repository with strict add-on ID verification and zero telemetry.
         </li>
         <li>
-          <strong><Link to="/en/compat/zotero-10" className="inline-link">Zotero Version Compatibility Lists</Link>:</strong>{" "}
+          <strong><Link to="/en/compat/zotero-11" className="inline-link">Zotero 11 &amp; 10 Compatibility Lists</Link>:</strong>{" "}
           Real-time counts based strictly on each plugin&apos;s declared manifest range — currently {z11 > 0 ? `${z11} plugins declare Zotero 11 support, ` : ""}{z10} declare Zotero 10, {z8} declare Zotero 8, and {z7} declare Zotero 7.
         </li>
         <li>
@@ -176,6 +178,7 @@ export function EnglishPluginsPage() {
       <p>
         <Link to="/en/plugin" className="btn"><DownloadIcon size={14} /> Install In-App Plugin Market</Link>{" "}
         <Link to="/plugins" className="btn btn-ghost">Interactive Filter (中文版)</Link>{" "}
+        <Link to="/en/compat/zotero-11" className="btn btn-ghost">Zotero 11 Compatible</Link>{" "}
         <Link to="/en/compat/zotero-10" className="btn btn-ghost">Zotero 10 Compatible</Link>
       </p>
 
@@ -280,26 +283,36 @@ export function EnglishPluginMarketPage() {
   );
 }
 
-export function EnglishCompatPage() {
+function EnglishCompatVersionPage({ major }: { major: 10 | 11 }) {
   const plugins = useListedPlugins();
-  const z10 = compatList(plugins, 10);
+  const list = compatList(plugins, major);
+  const path = major === 11 ? "/en/compat/zotero-11" : "/en/compat/zotero-10";
+  const zhPath = major === 11 ? "/compat/zotero-11" : "/compat/zotero-10";
 
   return (
     <article className="section prose" lang="en">
-      <EnNav current="/en/compat/zotero-10" />
-      <h1 className="page-title">{pageMeta("/en/compat/zotero-10").h1}</h1>
+      <EnNav current={path} />
+      <h1 className="page-title">{pageMeta(path).h1}</h1>
       <p className="lead">
-        {z10.length} active plugins explicitly declare compatibility with Zotero 10 in their public release manifests (<code>strict_min_version</code> / <code>strict_max_version</code>).
+        {list.length} active plugins explicitly declare compatibility with Zotero {major} in their public release manifests (<code>strict_min_version</code> / <code>strict_max_version</code>).
         Plugins without declared compatibility ranges are excluded rather than guessed.
       </p>
 
       <p>
         <Link to="/en/plugin" className="btn"><DownloadIcon size={14} /> Install via Plugin Market</Link>{" "}
-        <Link to="/compat/zotero-10" className="btn btn-ghost">查看中文完整列表</Link>
+        <Link to={zhPath} className="btn btn-ghost">查看中文完整列表</Link>
       </p>
 
-      <h2>Verified Zotero 10 Compatible Plugins</h2>
-      {z10.length > 0 ? <PluginPreviewTable plugins={z10} limit={50} /> : <p className="empty">Loading compatibility data…</p>}
+      <h2>Verified Zotero {major} Compatible Plugins</h2>
+      {list.length > 0 ? <PluginPreviewTable plugins={list} limit={50} /> : <p className="empty">Loading compatibility data…</p>}
     </article>
   );
+}
+
+export function EnglishCompatPage() {
+  return <EnglishCompatVersionPage major={10} />;
+}
+
+export function EnglishCompat11Page() {
+  return <EnglishCompatVersionPage major={11} />;
 }

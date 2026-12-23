@@ -508,7 +508,7 @@ test("SEO/GEO 全面增强:llms-full.txt、FAQPage/Dataset 结构化数据、art
   assert.match(sm, /hreflang="en" href="https:\/\/zoterocn\.org\/en\/plugins"/);
   assert.match(home, /<link rel="alternate" hreflang="en" href="https:\/\/zoterocn\.org\/en" \/>/);
   assert.match(home, /<link rel="alternate" hreflang="x-default" href="https:\/\/zoterocn\.org\/" \/>/);
-  for (const enPath of ["/en", "/en/plugins", "/en/plugin", "/en/compat/zotero-10"]) {
+  for (const enPath of ["/en", "/en/plugins", "/en/plugin", "/en/compat/zotero-11", "/en/compat/zotero-10"]) {
     const enHtml = read(dir, enPath);
     assert.match(enHtml, /<html lang="en"/, enPath);
     assert.match(enHtml, /property="og:locale" content="en_US"/, enPath);
