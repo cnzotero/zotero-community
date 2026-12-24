@@ -161,7 +161,22 @@ export function GuideArticle() {
             {toc.map(item => <a key={item.id} href={`#${item.id}`}>{item.text}</a>)}
           </details>
         )}
-        {a.blocks.map((b, k) => <BlockView key={k} b={b} headingId={headingIds.get(k)} highlight={highlightIdx.has(k)} />)}
+        {a.blocks.map((b, k) => (
+          <Fragment key={k}>
+            <BlockView b={b} headingId={headingIds.get(k)} highlight={highlightIdx.has(k)} />
+            {a.slug === "chinese-metadata-fields" && headingIds.get(k) === "sec-1" && (
+              <nav className="related-guides" aria-label="Zotero 中文元数据补全">
+                <strong>Zotero 中文元数据怎么补全？</strong>
+                <ul>
+                  <li>知网页面保存失败，<Link className="inline-link" to="/guides/zotero-connector-troubleshoot#sec-4">换用题录导入</Link>。</li>
+                  <li>扫描件只显示文件名，<Link className="inline-link" to="/guides/chinese-pdf-plugin-check#sec-3">查找原文记录并关联 PDF</Link>。</li>
+                  <li>已有条目，先核对<a className="inline-link" href="#sec-3">作者姓名</a>，再补齐<a className="inline-link" href="#sec-6">刊名、卷期和页码</a>。</li>
+                </ul>
+                <Link className="inline-link" to="/topics/chinese">查看中文文献处理插件及适用场景</Link>
+              </nav>
+            )}
+          </Fragment>
+        ))}
         {steps && (
           <nav className="related-guides" id="related-steps" aria-label="下一步操作">
             <strong>接下来可以做什么</strong>
