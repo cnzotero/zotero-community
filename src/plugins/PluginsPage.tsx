@@ -371,7 +371,7 @@ export function PluginsList() {
       <OfficialBox />
       <details id="author-downloads">
         <summary>只想下载一个插件，需要安装市场吗？</summary>
-        <p>不需要。先核对插件名和作者，再按作者说明下载对应版本的 .xpi。比如，划词翻译可查<a className="inline-link" href="https://github.com/windingwind/zotero-pdf-translate" target="_blank" rel="noopener noreferrer">Translate for Zotero 作者仓库</a>，期刊分区可查<a className="inline-link" href="https://ai4paper.pro/zotero/?utm_source=zoterocn&utm_medium=referral&utm_campaign=plugin_catalog#plugin-download" target="_blank" rel="noopener noreferrer" onClick={() => countEntry("product-start")}>AI4Paper 作者下载页</a>。更多选择见<Link to="/topics/translate" className="inline-link">翻译插件列表</Link>。</p>
+        <p>不需要。先核对插件名和作者，再按作者说明下载对应版本的 .xpi。比如，划词翻译可查<a className="inline-link" href="https://github.com/windingwind/zotero-pdf-translate" target="_blank" rel="noopener noreferrer">Translate for Zotero 作者仓库</a>，期刊分区可查<a className="inline-link" href="https://ai4paper.pro/zotero/?utm_source=zoterocn&utm_medium=referral&utm_campaign=plugin_catalog#plugin-download" target="_blank" rel="noopener noreferrer" onClick={() => countEntry("product-start")}>爱为学术（AI4Paper）作者下载页</a>。更多选择见<Link to="/topics/translate" className="inline-link">翻译插件列表</Link>。</p>
       </details>
       <details className="data-note">
         <summary>如何核对 Zotero 插件来源？</summary>
@@ -602,7 +602,7 @@ export function PluginDetail() {
                 )}
                 <ShareButton p={p} label />
                 {p.id === "wdcpclover/ai4paper" && (
-                  <a className="inline-link" target="_blank" rel="noopener noreferrer" href="https://ai4paper.pro/zotero/?utm_source=zoterocn&utm_medium=referral&utm_campaign=plugin_detail"
+                  <a className="inline-link" target="_blank" rel="noopener noreferrer" href="https://ai4paper.pro/zotero/?utm_source=zoterocn&utm_medium=referral&utm_campaign=plugin_detail#plugin-download"
                     onClick={() => countEntry("product-guide")}>爱为学术（AI4Paper）安装与使用说明</a>
                 )}
               </div>
