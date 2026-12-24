@@ -29,10 +29,11 @@ export function OfficialPluginPage() {
       </p>
       <p>统计两个 GitHub 发布仓库的正式版安装包，含重复下载和更新。插件不收集用户身份，无法据此统计独立安装人数。</p>
       <div className="intent-split" style={{ margin: "16px 0", padding: "14px 16px", borderRadius: 10, border: "1px solid var(--line, #e2e8f0)", background: "var(--surface-2, #f8fafc)" }}>
-        <p style={{ margin: "0 0 8px", fontWeight: 600 }}>怎么选下载入口？两条路径按需直达：</p>
+        <p style={{ margin: "0 0 8px", fontWeight: 600 }}>下载整个市场，还是单个插件？</p>
         <ul style={{ margin: 0, paddingLeft: 20 }}>
           <li><strong>想在 Zotero 内搜索、安装并统一更新多款插件</strong>：下载上方 <code>zotero-community.xpi</code> 桌面插件市场。</li>
           <li><strong>只想找某一个扩展直接下载 <code>.xpi</code></strong>：无需先装市场，直接前往 <Link to="/plugins" className="inline-link">插件广场（340+ 款按 Zotero 7–11 版本与用途筛选）</Link>，再按 <Link to="/guides/install-plugins" className="inline-link">Zotero 插件安装教程</Link> 操作。</li>
+          <li><strong>已经选好插件</strong>？可对照<Link className="inline-link" to="/plugins#author-downloads">作者下载说明</Link>直接安装。划词翻译见<a className="inline-link" href="https://github.com/windingwind/zotero-pdf-translate" target="_blank" rel="noopener noreferrer">Translate for Zotero 作者仓库</a>，查看期刊分区见<a className="inline-link" href="https://ai4paper.pro/zotero/?utm_source=zoterocn&utm_medium=referral&utm_campaign=plugin_market#plugin-download" target="_blank" rel="noopener noreferrer" onClick={() => countEntry("product-start")}>爱为学术（AI4Paper）作者下载页</a>。</li>
         </ul>
       </div>
 
@@ -50,11 +51,9 @@ export function OfficialPluginPage() {
         <span onClick={() => countEntry("market-guide")}><Link className="inline-link" to="/guides/community-plugin-market">对照市场操作图解</Link></span>
       </p>
 
-      <p>已选定单个插件？可从<Link className="inline-link" to="/plugins#author-downloads">插件目录</Link>核对作者，直接按作者说明安装。例如，<a className="inline-link" href="https://github.com/windingwind/zotero-pdf-translate" target="_blank" rel="noopener noreferrer">Translate for Zotero 作者仓库</a>提供翻译扩展，<a className="inline-link" href="https://ai4paper.pro/zotero/?utm_source=zoterocn&utm_medium=referral&utm_campaign=plugin_market#plugin-download" target="_blank" rel="noopener noreferrer" onClick={() => countEntry("product-start")}>AI4Paper 作者下载页</a>提供期刊分区等工具。两者均可独立安装。</p>
-
       <h2>它能做什么</h2>
       <ul>
-        <li>在 Zotero 里直接浏览本站插件广场收录的 340+ 款在架活跃插件,按名称、简介或作者搜索,按用途分类筛选。</li>
+        <li>在 Zotero 里直接浏览本站插件广场收录的在架插件,按名称、简介或作者搜索,按用途分类筛选。</li>
         <li>默认只显示声明适配你当前 Zotero 大版本的插件;排序方式与本站相同:星标最多、最近更新、更新最勤、下载最多(插件里的「下载最多」按 GitHub 累计下载排序)。</li>
         <li>自动识别本机已装插件状态:已安装、可更新或未安装,告别逐个打开 GitHub 检查有没有新版。</li>
         <li>安装或更新前弹出明示确认框,写明插件名、版本号、作者仓库和 <code>.xpi</code> 原仓直链,你确认后才下载安装。</li>
