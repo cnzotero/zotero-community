@@ -68,7 +68,7 @@ export function hreflangLinks(path: string): { lang: string; href: string }[] {
 // 标题与描述由独立的文案调研产出,逐条核对过字数与事实;不夸大、不给任何插件特殊对待。
 // h1 就是页面上显示的大标题,页面组件直接读这里,保证静态页面与浏览器里看到的一致。
 export const STATIC_PAGES: PageMeta[] = ([
-  { path: "/", title: "Zotero 中文社区｜插件下载、中文教程与引用样式", description: "ZoteroCN 由中文用户独立维护。按 Zotero 版本和用途选择插件，从作者发布页下载安装包，查看中文安装教程、期刊分区和 GB/T 7714 引用样式。", h1: "让 Zotero 更顺手,让研究更有条理", kind: "home" },
+  { path: "/", title: "ZoteroCN 中文社区｜Zotero 插件下载、插件商店与中文教程", description: "在 ZoteroCN 中文社区按 Zotero 7–11 版本与用途筛选插件，直达作者发布页下载 .xpi 安装包，或使用桌面插件市场在文库中更新，配套中文安装教程、期刊分区与 GB/T 7714 引用样式。", h1: "让 Zotero 更顺手,让研究更有条理", kind: "home" },
   { path: "/plugins", title: "Zotero 插件商店与插件下载｜ZoteroCN 中文社区", description: "收录 390+ 款 Zotero 7–11 开源插件，支持按 Zotero 版本、翻译/中文文献/期刊分区等用途筛选排序，直连作者原仓 .xpi 下载，并提供桌面插件市场一键更新。", h1: "Zotero 插件商店与插件下载" },
   { path: "/plugins/charts", title: "Zotero 插件排行榜（Awesome Zotero Plugins）｜按星标、下载量与更新热度排序", description: "Zotero 插件排行榜（Awesome Zotero Plugins）：每日同步 340+ 款在架插件的 GitHub 星标榜、累计下载榜、本周飙升榜、更新最勤榜与 Zotero 7–11 版本适配分布。", h1: "Zotero 插件排行榜" },
   { path: "/journals", title: "期刊查询｜中科院分区、JCR 分区、影响因子与中文核心查询", description: "直接浏览高频 SCI / SSCI 与中文核心期刊，或输入期刊名称、缩写、ISSN 查询中科院分区、JCR 分区、影响因子、CCF、北大核心与 CSSCI 收录情况。", h1: "期刊查询" },
