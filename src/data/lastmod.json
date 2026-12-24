@@ -1,5 +1,5 @@
 {
-  "/": {"hash":"21cbbf8decd50f55","lastmod":"2026-12-24"},
+  "/": {"hash":"8221e2a7cc81c6cf","lastmod":"2026-12-24"},
   "/about": {"hash":"a7302b33b8da9490","lastmod":"2026-12-23"},
   "/categories/ai": {"hash":"e044ebceaffcb389","lastmod":"2026-12-23"},
   "/categories/attachment": {"hash":"548811891866d627","lastmod":"2026-12-23"},
@@ -103,8 +103,8 @@
   "/packs/phd": {"hash":"0c2442f96e52ccef","lastmod":"2026-12-23"},
   "/packs/researcher": {"hash":"94465a5236bdd0a0","lastmod":"2026-12-23"},
   "/packs/undergrad": {"hash":"a840d2293f6796c0","lastmod":"2026-12-23"},
-  "/plugin": {"hash":"b251c0c1ace46598","lastmod":"2026-12-24"},
-  "/plugins": {"hash":"48240a93fde13863","lastmod":"2026-12-24"},
+  "/plugin": {"hash":"82d742cbff582aba","lastmod":"2026-12-24"},
+  "/plugins": {"hash":"6bc1b4cbef6835e2","lastmod":"2026-12-24"},
   "/plugins/018/zotcard": {"hash":"3b244db2fe763c95","lastmod":"2026-10-12"},
   "/plugins/018/zotero-excalidraw": {"hash":"b4e0dfbfe2aa8cb1","lastmod":"2026-10-12"},
   "/plugins/1654842532/zotero-ai-assistant": {"hash":"c290a7aaca5afe57","lastmod":"2026-06-01"},
