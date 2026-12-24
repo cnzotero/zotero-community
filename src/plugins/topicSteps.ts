@@ -7,7 +7,7 @@ export const topicSteps: Partial<Record<string, { to: string; label: string }[]>
   ],
   "chinese": [
     { to: "/guides/zotero-connector-troubleshoot#sec-4", label: "从知网导入 Zotero" },
-    { to: "/guides/chinese-metadata-fields#sec-2", label: "Zotero 中文元数据怎么补全" },
+    { to: "/guides/chinese-metadata-fields#sec-1", label: "Zotero 中文元数据怎么补全" },
     { to: "/guides/chinese-metadata-fields#sec-6", label: "核对中文文献格式" },
     { to: "/guides/chinese-pdf-plugin-check#sec-3", label: "扫描件怎么补中文题录" },
   ],
