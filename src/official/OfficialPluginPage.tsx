@@ -47,6 +47,7 @@ export function OfficialPluginPage() {
 
       <h2 id="market-first">第一次打开插件市场</h2>
       <p>先搜一个用途，例如「翻译」。保留当前版本筛选，打开一个结果，核对作者、支持的版本和安装状态。选中「已安装」的插件时，先看有没有更新，无需重复安装。</p>
+      <p>想整理知网文献？还没导入时，先按版本挑选<Link to="/topics/chinese" className="inline-link">中文文献插件</Link>。条目已经入库但作者或卷期不对，可以直接按<Link to="/guides/chinese-metadata-fields" className="inline-link">Zotero 中文元数据核对步骤</Link>修正。</p>
       <p>文库里还没有「插件市场」？在「工具 → 插件」确认市场已启用，再回到文库窗口。
         <span onClick={() => countEntry("market-guide")}><Link className="inline-link" to="/guides/community-plugin-market">对照市场操作图解</Link></span>
       </p>

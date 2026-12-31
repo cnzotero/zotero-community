@@ -92,6 +92,10 @@ test("介绍页 /plugin:进 sitemap,带 SoftwareApplication 结构化数据,版�
   assert.equal(app.softwareVersion, manifest.version);
   assert.equal(app.downloadUrl, `https://github.com/cnzotero/zotero-community/releases/download/plugin-v${manifest.version}/zotero-community.xpi`);
   assert.equal(app.installUrl, OFFICIAL.releaseUrl);
+  assert.ok(html.includes('id="market-first"'));
+  for (const target of ["/topics/chinese", "/guides/chinese-metadata-fields"]) {
+    assert.ok(html.includes(`href="${target}"`), target);
+  }
   for (const h of ["它能做什么", "安装四步", "适配版本", "隐私", "常见问题"]) assert.match(html, new RegExp(`<h2>${h}</h2>`), h);
   assert.match(html, /src="\/images\/plugin\/install-flow\.webp"/);
   assert.ok(readFileSync(join(root, "public/images/plugin/install-flow.webp")).length > 0);
