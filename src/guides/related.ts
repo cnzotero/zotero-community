@@ -20,9 +20,14 @@ export const relatedSteps: Partial<Record<string, { to: string; label: string }[
     { to: "/categories/ai", label: "比较 AI 插件用途" },
     { to: "/guides/chinese-pdf-plugin-check#sec-4", label: "Zotero 插件合集怎样比较" },
   ],
+  "zotero-plugin-market-install": [
+    { to: "/plugin#market-first", label: "首次打开桌面插件市场" },
+    { to: "/plugins", label: "按版本查找可下载的 Zotero 插件" },
+  ],
   "install-plugins": [
     { to: "/guides/zotero-where-to-download-plugins#sec-3", label: "核对插件下载地址" },
     { to: "/plugins", label: "浏览中文社区插件目录" },
+    { to: "/plugin#market-first", label: "在 Zotero 插件市场检查安装状态" },
   ],
   "zotero-connector-troubleshoot": [
     { to: "/guides/literature-search-connector#sec-4", label: "从论文详情页保存文献" },
