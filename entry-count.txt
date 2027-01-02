@@ -1,0 +1,1 @@
+Anonymous aggregate navigation counts. No visitor identifier.
